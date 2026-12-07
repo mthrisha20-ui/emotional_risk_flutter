@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:fl_chart/fl_chart.dart';
 
 import 'auth_gate.dart';
+import 'auth_service.dart';
+import 'splash_screen.dart';
 
 import 'face_camera_screen.dart'
     if (dart.library.html) 'face_camera_screen_stub.dart';
@@ -13,24 +15,28 @@ import 'questionnaire_screen.dart';
 import 'questionnaire_history_screen.dart';
 import 'progress_report_screen.dart';
 import 'clinical_parameters_screen.dart';
+import 'overall_prediction_card.dart';
 
 // ============================================================
-// APP COLORS
+// LIGHT THEME COLORS
 // ============================================================
 
 class AppColors {
-  static const background = Color(0xFF0D0E20);
-  static const panel = Color(0xFF191A31);
-  static const panelLight = Color(0xFF22243F);
+  static const background = Color(0xFFF7F5FF);
+  static const panel = Colors.white;
+  static const panelLight = Color(0xFFEAE7F5);
 
   static const purple = Color(0xFF6558D3);
-  static const cyan = Color(0xFF08B9E9);
-  static const green = Color(0xFF21B99A);
-  static const orange = Color(0xFFFF9C25);
-  static const coral = Color(0xFFFF563F);
+  static const cyan = Color(0xFF079FC7);
+  static const green = Color(0xFF159D83);
+  static const orange = Color(0xFFDB8518);
+  static const coral = Color(0xFFE45D54);
 
-  static const white = Colors.white;
-  static const muted = Color(0xFF9A9BB5);
+  static const white = Color(0xFF29263D);
+  static const muted = Color(0xFF77748D);
+
+  static const lavender = Color(0xFFEDEAFF);
+  static const border = Color(0xFFEAE7F3);
 }
 
 // ============================================================
@@ -51,18 +57,27 @@ class MindCareApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: 'MindCare AI',
       theme: ThemeData(
-        brightness: Brightness.dark,
+        brightness: Brightness.light,
         scaffoldBackgroundColor: AppColors.background,
         primaryColor: AppColors.purple,
-        colorScheme: const ColorScheme.dark(
+        colorScheme: const ColorScheme.light(
           primary: AppColors.purple,
           secondary: AppColors.cyan,
           surface: AppColors.panel,
         ),
         useMaterial3: true,
+        fontFamily: 'Roboto',
+        appBarTheme: const AppBarTheme(
+          backgroundColor: AppColors.background,
+          foregroundColor: AppColors.white,
+          elevation: 0,
+          centerTitle: false,
+        ),
       ),
-      home: AuthGate(
-        child: const HomeDashboard(),
+      home: SplashScreen(
+        nextScreen: AuthGate(
+          child: const HomeDashboard(),
+        ),
       ),
     );
   }
@@ -81,7 +96,6 @@ class HomeDashboard extends StatefulWidget {
 
 class _HomeDashboardState extends State<HomeDashboard> {
   int selectedIndex = 0;
-
   bool isLoading = true;
 
   List<Map<String, dynamic>> emotionRecords = [];
@@ -112,7 +126,6 @@ class _HomeDashboardState extends State<HomeDashboard> {
       });
     } catch (e) {
       if (!mounted) return;
-
       setState(() {
         isLoading = false;
       });
@@ -157,14 +170,101 @@ class _HomeDashboardState extends State<HomeDashboard> {
   }
 
   // ==========================================================
+  // PROFILE ACTIONS
+  // ==========================================================
+
+  Future<void> openMyHistory() async {
+    await loadHistory();
+
+    if (!mounted) return;
+
+    await openScreen(
+      MyHistoryScreen(
+        emotionRecords: emotionRecords,
+        questionnaireRecords: questionnaireRecords,
+        clinicalRecords: clinicalRecords,
+      ),
+    );
+  }
+
+  Future<void> openSettings() async {
+    await openScreen(const SettingsScreen());
+  }
+
+  Future<void> openAboutApp() async {
+    await openScreen(const AboutAppScreen());
+  }
+
+  Future<void> confirmLogout() async {
+    final shouldLogout = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) {
+        return AlertDialog(
+          backgroundColor: Colors.white,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(20),
+          ),
+          title: const Text(
+            'Logout',
+            style: TextStyle(
+              color: AppColors.white,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          content: const Text(
+            'Are you sure you want to logout from MindCare AI?',
+            style: TextStyle(color: AppColors.muted),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () {
+                Navigator.pop(dialogContext, false);
+              },
+              child: const Text(
+                'Cancel',
+                style: TextStyle(color: AppColors.muted),
+              ),
+            ),
+            ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: AppColors.coral,
+                foregroundColor: Colors.white,
+              ),
+              onPressed: () {
+                Navigator.pop(dialogContext, true);
+              },
+              child: const Text('Logout'),
+            ),
+          ],
+        );
+      },
+    );
+
+    if (shouldLogout != true || !mounted) return;
+
+    await AuthService.logout();
+
+    if (!mounted) return;
+
+    Navigator.pushAndRemoveUntil(
+      context,
+      MaterialPageRoute(
+        builder: (_) => AuthGate(
+          child: const HomeDashboard(),
+        ),
+      ),
+      (route) => false,
+    );
+  }
+
+  // ==========================================================
   // DATA HELPERS
   // ==========================================================
 
-  int get totalRecords {
-    return emotionRecords.length +
-        questionnaireRecords.length +
-        clinicalRecords.length;
-  }
+  int get totalRecords =>
+      emotionRecords.length +
+      questionnaireRecords.length +
+      clinicalRecords.length;
 
   int get faceCount {
     return emotionRecords.where((record) {
@@ -188,7 +288,9 @@ class _HomeDashboardState extends State<HomeDashboard> {
     final Map<String, int> counts = {};
 
     for (final record in emotionRecords) {
-      final emotion = (record['emotion'] ?? 'Unknown').toString();
+      final emotion =
+          (record['emotion'] ?? 'Unknown').toString();
+
       counts[emotion] = (counts[emotion] ?? 0) + 1;
     }
 
@@ -200,7 +302,8 @@ class _HomeDashboardState extends State<HomeDashboard> {
       return 'No analysis yet';
     }
 
-    return (emotionRecords.first['emotion'] ?? 'Unknown').toString();
+    return (emotionRecords.first['emotion'] ?? 'Unknown')
+        .toString();
   }
 
   String formatDate(dynamic value) {
@@ -267,7 +370,7 @@ class _HomeDashboardState extends State<HomeDashboard> {
       case 2:
         return 'Analytics';
       case 3:
-        return 'Intelligent Support';
+        return 'Emotional Support';
       case 4:
         return 'My Profile';
       default:
@@ -288,14 +391,18 @@ class _HomeDashboardState extends State<HomeDashboard> {
         title: Text(
           pageTitle,
           style: const TextStyle(
+            color: AppColors.white,
             fontWeight: FontWeight.bold,
-            fontSize: 21,
+            fontSize: 22,
           ),
         ),
         actions: [
           IconButton(
             onPressed: loadHistory,
-            icon: const Icon(Icons.refresh),
+            icon: const Icon(
+              Icons.refresh_rounded,
+              color: AppColors.purple,
+            ),
             tooltip: 'Refresh',
           ),
           const SizedBox(width: 8),
@@ -315,8 +422,9 @@ class _HomeDashboardState extends State<HomeDashboard> {
               ),
             ),
       bottomNavigationBar: NavigationBar(
-        backgroundColor: AppColors.panel,
-        indicatorColor: AppColors.purple.withValues(alpha: 0.25),
+        backgroundColor: Colors.white,
+        elevation: 8,
+        indicatorColor: AppColors.lavender,
         selectedIndex: selectedIndex,
         onDestinationSelected: (index) {
           setState(() {
@@ -330,27 +438,42 @@ class _HomeDashboardState extends State<HomeDashboard> {
         destinations: const [
           NavigationDestination(
             icon: Icon(Icons.home_outlined),
-            selectedIcon: Icon(Icons.home),
+            selectedIcon: Icon(
+              Icons.home_rounded,
+              color: AppColors.purple,
+            ),
             label: 'Home',
           ),
           NavigationDestination(
             icon: Icon(Icons.analytics_outlined),
-            selectedIcon: Icon(Icons.analytics),
+            selectedIcon: Icon(
+              Icons.analytics_rounded,
+              color: AppColors.purple,
+            ),
             label: 'Analysis',
           ),
           NavigationDestination(
             icon: Icon(Icons.bar_chart_outlined),
-            selectedIcon: Icon(Icons.bar_chart),
+            selectedIcon: Icon(
+              Icons.bar_chart_rounded,
+              color: AppColors.purple,
+            ),
             label: 'Analytics',
           ),
           NavigationDestination(
             icon: Icon(Icons.favorite_outline),
-            selectedIcon: Icon(Icons.favorite),
+            selectedIcon: Icon(
+              Icons.favorite_rounded,
+              color: AppColors.purple,
+            ),
             label: 'Support',
           ),
           NavigationDestination(
             icon: Icon(Icons.person_outline),
-            selectedIcon: Icon(Icons.person),
+            selectedIcon: Icon(
+              Icons.person_rounded,
+              color: AppColors.purple,
+            ),
             label: 'Profile',
           ),
         ],
@@ -362,9 +485,15 @@ class _HomeDashboardState extends State<HomeDashboard> {
   // COMMON WIDGETS
   // ==========================================================
 
-  Widget sectionHeading(String title, {String? subtitle}) {
+  Widget sectionHeading(
+    String title, {
+    String? subtitle,
+  }) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 14, top: 12),
+      padding: const EdgeInsets.only(
+        bottom: 14,
+        top: 12,
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -372,7 +501,7 @@ class _HomeDashboardState extends State<HomeDashboard> {
             title,
             style: const TextStyle(
               color: AppColors.white,
-              fontSize: 18,
+              fontSize: 19,
               fontWeight: FontWeight.bold,
             ),
           ),
@@ -393,17 +522,22 @@ class _HomeDashboardState extends State<HomeDashboard> {
 
   Widget appCard({
     required Widget child,
-    EdgeInsets padding = const EdgeInsets.all(16),
+    EdgeInsets padding = const EdgeInsets.all(17),
   }) {
     return Container(
       width: double.infinity,
       padding: padding,
       decoration: BoxDecoration(
         color: AppColors.panel,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(
-          color: Colors.white.withValues(alpha: 0.05),
-        ),
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: AppColors.border),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.purple.withValues(alpha: 0.045),
+            blurRadius: 12,
+            offset: const Offset(0, 4),
+          ),
+        ],
       ),
       child: child,
     );
@@ -417,16 +551,24 @@ class _HomeDashboardState extends State<HomeDashboard> {
   }) {
     return Expanded(
       child: Container(
-        padding: const EdgeInsets.all(14),
+        padding: const EdgeInsets.all(13),
         decoration: BoxDecoration(
-          color: AppColors.panel,
-          borderRadius: BorderRadius.circular(16),
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(18),
+          border: Border.all(color: AppColors.border),
+          boxShadow: [
+            BoxShadow(
+              color: AppColors.purple.withValues(alpha: 0.04),
+              blurRadius: 10,
+              offset: const Offset(0, 3),
+            ),
+          ],
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Icon(icon, color: color, size: 25),
-            const SizedBox(height: 12),
+            const SizedBox(height: 13),
             Text(
               value,
               style: const TextStyle(
@@ -435,12 +577,13 @@ class _HomeDashboardState extends State<HomeDashboard> {
                 color: AppColors.white,
               ),
             ),
-            const SizedBox(height: 4),
+            const SizedBox(height: 5),
             Text(
               title,
+              maxLines: 2,
               style: const TextStyle(
                 color: AppColors.muted,
-                fontSize: 11,
+                fontSize: 10,
               ),
             ),
           ],
@@ -458,26 +601,31 @@ class _HomeDashboardState extends State<HomeDashboard> {
   }) {
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(17),
+      borderRadius: BorderRadius.circular(19),
       child: Container(
         padding: const EdgeInsets.all(17),
         decoration: BoxDecoration(
-          color: AppColors.panel,
-          borderRadius: BorderRadius.circular(17),
-          border: Border.all(
-            color: Colors.white.withValues(alpha: 0.05),
-          ),
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(19),
+          border: Border.all(color: AppColors.border),
+          boxShadow: [
+            BoxShadow(
+              color: AppColors.purple.withValues(alpha: 0.035),
+              blurRadius: 10,
+              offset: const Offset(0, 3),
+            ),
+          ],
         ),
         child: Row(
           children: [
             Container(
-              height: 48,
-              width: 48,
+              height: 50,
+              width: 50,
               decoration: BoxDecoration(
-                color: color.withValues(alpha: 0.15),
-                borderRadius: BorderRadius.circular(14),
+                color: color.withValues(alpha: 0.12),
+                borderRadius: BorderRadius.circular(15),
               ),
-              child: Icon(icon, color: color, size: 25),
+              child: Icon(icon, color: color, size: 26),
             ),
             const SizedBox(width: 14),
             Expanded(
@@ -489,7 +637,7 @@ class _HomeDashboardState extends State<HomeDashboard> {
                     style: const TextStyle(
                       color: AppColors.white,
                       fontWeight: FontWeight.bold,
-                      fontSize: 15,
+                      fontSize: 14,
                     ),
                   ),
                   const SizedBox(height: 5),
@@ -497,16 +645,70 @@ class _HomeDashboardState extends State<HomeDashboard> {
                     subtitle,
                     style: const TextStyle(
                       color: AppColors.muted,
-                      fontSize: 12,
+                      fontSize: 11,
                     ),
                   ),
                 ],
               ),
             ),
             const Icon(
-              Icons.arrow_forward_ios,
+              Icons.arrow_forward_ios_rounded,
               color: AppColors.muted,
               size: 16,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  // ==========================================================
+  // HOME DASHBOARD GRID CARD
+  // ==========================================================
+
+  Widget homeFeatureCard({
+    required String title,
+    required IconData icon,
+    required Color color,
+    required VoidCallback onTap,
+  }) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(22),
+      child: Container(
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(22),
+          border: Border.all(color: AppColors.border),
+          boxShadow: [
+            BoxShadow(
+              color: AppColors.purple.withValues(alpha: 0.07),
+              blurRadius: 12,
+              offset: const Offset(0, 4),
+            ),
+          ],
+        ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Container(
+              height: 55,
+              width: 55,
+              decoration: BoxDecoration(
+                color: color.withValues(alpha: 0.12),
+                borderRadius: BorderRadius.circular(17),
+              ),
+              child: Icon(icon, color: color, size: 30),
+            ),
+            const SizedBox(height: 12),
+            Text(
+              title,
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                color: AppColors.white,
+                fontSize: 14,
+                fontWeight: FontWeight.bold,
+              ),
             ),
           ],
         ),
@@ -519,179 +721,445 @@ class _HomeDashboardState extends State<HomeDashboard> {
   // ==========================================================
 
   Widget buildHomePage() {
+    final emotion = latestEmotion();
+
     return ListView(
-      padding: const EdgeInsets.all(18),
+      padding: const EdgeInsets.fromLTRB(18, 12, 18, 25),
       children: [
         Container(
-          padding: const EdgeInsets.all(22),
+          height: 190,
+          padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(
             gradient: const LinearGradient(
               colors: [
-                AppColors.purple,
-                Color(0xFF393078),
+                Color(0xFF5145C8),
+                Color(0xFF7770E8),
+                Color(0xFF9B8FEF),
               ],
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
             ),
-            borderRadius: BorderRadius.circular(22),
+            borderRadius: BorderRadius.circular(25),
+            boxShadow: [
+              BoxShadow(
+                color: AppColors.purple.withValues(alpha: 0.20),
+                blurRadius: 16,
+                offset: const Offset(0, 6),
+              ),
+            ],
           ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+          child: Row(
             children: [
-              const Text(
-                'Welcome to MindCare AI',
-                style: TextStyle(
-                  fontSize: 22,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.white,
+              Expanded(
+                flex: 6,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    FutureBuilder<String>(
+                      future: AuthService.getUserName(),
+                      builder: (context, snapshot) {
+                        final name = snapshot.data ?? 'User';
+
+                        return Text(
+                          'Hello, $name!',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 25,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        );
+                      },
+                    ),
+                    const SizedBox(height: 12),
+                    const Text(
+                      'A little for you 🌷',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 17,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    const SizedBox(height: 9),
+                    Text(
+                      'Take a moment for yourself. You deserve care, peace and happiness.',
+                      style: TextStyle(
+                        color: Colors.white.withValues(alpha: 0.9),
+                        fontSize: 12,
+                        height: 1.5,
+                      ),
+                    ),
+                  ],
                 ),
               ),
-              const SizedBox(height: 10),
-              const Text(
-                'Understand your emotional patterns and take a step towards better well-being.',
-                style: TextStyle(
-                  color: Colors.white70,
-                  height: 1.5,
-                  fontSize: 13,
-                ),
-              ),
-              const SizedBox(height: 20),
-              ElevatedButton.icon(
-                onPressed: () {
-                  setState(() {
-                    selectedIndex = 1;
-                  });
-                },
-                icon: const Icon(Icons.play_arrow),
-                label: const Text('Start Analysis'),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.white,
-                  foregroundColor: AppColors.purple,
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 20,
-                    vertical: 12,
+              Expanded(
+                flex: 4,
+                child: Center(
+                  child: Container(
+                    height: 125,
+                    width: 125,
+                    decoration: BoxDecoration(
+                      color: Colors.white.withValues(alpha: 0.15),
+                      shape: BoxShape.circle,
+                      border: Border.all(
+                        color: Colors.white.withValues(alpha: 0.25),
+                        width: 2,
+                      ),
+                    ),
+                    child: Stack(
+                      alignment: Alignment.center,
+                      children: [
+                        const Icon(
+                          Icons.psychology_alt_rounded,
+                          size: 88,
+                          color: Colors.white,
+                        ),
+                        Positioned(
+                          right: 12,
+                          top: 15,
+                          child: Container(
+                            height: 38,
+                            width: 38,
+                            decoration: const BoxDecoration(
+                              color: Color(0xFFFFD5E5),
+                              shape: BoxShape.circle,
+                            ),
+                            child: const Icon(
+                              Icons.favorite_rounded,
+                              color: Color(0xFFE75A91),
+                              size: 22,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),
             ],
           ),
         ),
-        const SizedBox(height: 22),
-        sectionHeading('Your Overview'),
-        Row(
+
+        const SizedBox(height: 25),
+
+        const Text(
+          'Explore MindCare AI',
+          style: TextStyle(
+            color: AppColors.white,
+            fontSize: 19,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        const SizedBox(height: 6),
+        const Text(
+          'Choose a feature to get started',
+          style: TextStyle(
+            color: AppColors.muted,
+            fontSize: 12,
+          ),
+        ),
+        const SizedBox(height: 17),
+
+        GridView.count(
+          crossAxisCount: 2,
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          crossAxisSpacing: 13,
+          mainAxisSpacing: 13,
+          childAspectRatio: 1.35,
           children: [
-            statCard(
-              title: 'Total Records',
-              value: totalRecords.toString(),
-              icon: Icons.folder_open,
-              color: AppColors.cyan,
-            ),
-            const SizedBox(width: 10),
-            statCard(
+            homeFeatureCard(
               title: 'Face Analysis',
-              value: faceCount.toString(),
-              icon: Icons.face,
+              icon: Icons.face_retouching_natural,
               color: AppColors.purple,
+              onTap: openFaceAnalysis,
             ),
-            const SizedBox(width: 10),
-            statCard(
+            homeFeatureCard(
               title: 'Voice Analysis',
-              value: voiceCount.toString(),
-              icon: Icons.mic,
+              icon: Icons.mic_rounded,
+              color: AppColors.cyan,
+              onTap: openVoiceAnalysis,
+            ),
+            homeFeatureCard(
+              title: 'Questionnaire',
+              icon: Icons.assignment_rounded,
+              color: const Color(0xFF6478DB),
+              onTap: openQuestionnaire,
+            ),
+            homeFeatureCard(
+              title: 'Clinical Parameters',
+              icon: Icons.monitor_heart_rounded,
               color: AppColors.green,
+              onTap: openClinicalParameters,
             ),
           ],
         ),
-        const SizedBox(height: 22),
-        sectionHeading('Quick Analysis'),
-        featureCard(
-          title: 'Facial Emotion Analysis',
-          subtitle: 'Analyse facial expressions using camera',
-          icon: Icons.face_retouching_natural,
-          color: AppColors.purple,
-          onTap: openFaceAnalysis,
+
+        const SizedBox(height: 27),
+
+        OverallPredictionCard(
+          emotionRecords: emotionRecords,
+          questionnaireRecords: questionnaireRecords,
+          clinicalRecords: clinicalRecords,
         ),
-        const SizedBox(height: 12),
-        featureCard(
-          title: 'Voice Emotion Analysis',
-          subtitle: 'Analyse emotion through voice recordings',
-          icon: Icons.mic,
-          color: AppColors.cyan,
-          onTap: openVoiceAnalysis,
+
+        const SizedBox(height: 27),
+
+        const Text(
+          'Your Emotional Status',
+          style: TextStyle(
+            color: AppColors.white,
+            fontSize: 19,
+            fontWeight: FontWeight.bold,
+          ),
         ),
-        const SizedBox(height: 22),
-        sectionHeading('Latest Emotion'),
-        appCard(
+        const SizedBox(height: 14),
+
+        Container(
+          padding: const EdgeInsets.all(18),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(22),
+            border: Border.all(color: AppColors.border),
+            boxShadow: [
+              BoxShadow(
+                color: AppColors.purple.withValues(alpha: 0.05),
+                blurRadius: 12,
+                offset: const Offset(0, 4),
+              ),
+            ],
+          ),
           child: Row(
             children: [
-              Text(
-                getEmotionIcon(latestEmotion()),
-                style: const TextStyle(fontSize: 40),
+              Container(
+                height: 62,
+                width: 62,
+                decoration: BoxDecoration(
+                  color: const Color(0xFFFFF2C9),
+                  borderRadius: BorderRadius.circular(18),
+                ),
+                alignment: Alignment.center,
+                child: Text(
+                  getEmotionIcon(emotion),
+                  style: const TextStyle(fontSize: 34),
+                ),
               ),
-              const SizedBox(width: 16),
+              const SizedBox(width: 15),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     const Text(
-                      'Latest detected emotion',
+                      'Latest recorded emotion',
                       style: TextStyle(
                         color: AppColors.muted,
-                        fontSize: 12,
+                        fontSize: 11,
                       ),
                     ),
                     const SizedBox(height: 6),
                     Text(
-                      latestEmotion(),
+                      emotion,
                       style: const TextStyle(
-                        color: AppColors.white,
+                        color: AppColors.green,
                         fontSize: 19,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
-                    if (emotionRecords.isNotEmpty)
-                      Text(
-                        formatDate(emotionRecords.first['date']),
-                        style: const TextStyle(
-                          color: AppColors.muted,
-                          fontSize: 11,
-                        ),
+                    const SizedBox(height: 4),
+                    Text(
+                      emotionRecords.isEmpty
+                          ? 'Start your first analysis'
+                          : 'Keep taking care of yourself!',
+                      style: const TextStyle(
+                        color: AppColors.muted,
+                        fontSize: 11,
                       ),
+                    ),
                   ],
+                ),
+              ),
+              const Icon(
+                Icons.show_chart_rounded,
+                color: AppColors.purple,
+                size: 32,
+              ),
+            ],
+          ),
+        ),
+
+        const SizedBox(height: 25),
+
+        const Text(
+          'Your Activity',
+          style: TextStyle(
+            color: AppColors.white,
+            fontSize: 19,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        const SizedBox(height: 14),
+
+        Row(
+          children: [
+            statCard(
+              title: 'Total Records',
+              value: totalRecords.toString(),
+              icon: Icons.folder_open_rounded,
+              color: AppColors.cyan,
+            ),
+            const SizedBox(width: 10),
+            statCard(
+              title: 'Questionnaires',
+              value: questionnaireRecords.length.toString(),
+              icon: Icons.assignment_rounded,
+              color: AppColors.orange,
+            ),
+            const SizedBox(width: 10),
+            statCard(
+              title: 'Clinical Records',
+              value: clinicalRecords.length.toString(),
+              icon: Icons.monitor_heart_rounded,
+              color: AppColors.green,
+            ),
+          ],
+        ),
+
+        const SizedBox(height: 25),
+
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            const Text(
+              'Recent Analysis',
+              style: TextStyle(
+                color: AppColors.white,
+                fontSize: 19,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            TextButton(
+              onPressed: () {
+                setState(() {
+                  selectedIndex = 2;
+                });
+              },
+              child: const Text(
+                'View All',
+                style: TextStyle(
+                  color: AppColors.purple,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 8),
+
+        if (emotionRecords.isEmpty)
+          appCard(
+            child: const Center(
+              child: Padding(
+                padding: EdgeInsets.all(12),
+                child: Text(
+                  'Your analysis records will appear here.',
+                  style: TextStyle(
+                    color: AppColors.muted,
+                    fontSize: 13,
+                  ),
+                ),
+              ),
+            ),
+          )
+        else
+          ...emotionRecords.take(3).map((record) {
+            final recordedEmotion =
+                (record['emotion'] ?? 'Unknown').toString();
+            final source =
+                (record['source'] ?? 'Unknown').toString();
+
+            return Container(
+              margin: const EdgeInsets.only(bottom: 10),
+              padding: const EdgeInsets.all(14),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(17),
+                border: Border.all(color: AppColors.border),
+              ),
+              child: Row(
+                children: [
+                  Text(
+                    getEmotionIcon(recordedEmotion),
+                    style: const TextStyle(fontSize: 27),
+                  ),
+                  const SizedBox(width: 13),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          recordedEmotion,
+                          style: const TextStyle(
+                            color: AppColors.white,
+                            fontWeight: FontWeight.bold,
+                            fontSize: 14,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          source,
+                          style: const TextStyle(
+                            color: AppColors.muted,
+                            fontSize: 11,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Text(
+                    formatDate(record['date']),
+                    style: const TextStyle(
+                      color: AppColors.muted,
+                      fontSize: 10,
+                    ),
+                  ),
+                ],
+              ),
+            );
+          }),
+
+        const SizedBox(height: 20),
+
+        Container(
+          padding: const EdgeInsets.all(19),
+          decoration: BoxDecoration(
+            color: AppColors.lavender,
+            borderRadius: BorderRadius.circular(20),
+          ),
+          child: const Row(
+            children: [
+              Icon(
+                Icons.favorite_rounded,
+                color: AppColors.purple,
+                size: 28,
+              ),
+              SizedBox(width: 13),
+              Expanded(
+                child: Text(
+                  'You are not alone. Your mental health matters.',
+                  style: TextStyle(
+                    color: AppColors.white,
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                    height: 1.5,
+                  ),
                 ),
               ),
             ],
           ),
         ),
-        const SizedBox(height: 22),
-        sectionHeading('Other Features'),
-        featureCard(
-          title: 'Questionnaire',
-          subtitle: 'Complete an emotional assessment',
-          icon: Icons.assignment_outlined,
-          color: AppColors.orange,
-          onTap: openQuestionnaire,
-        ),
-        const SizedBox(height: 12),
-        featureCard(
-          title: 'Clinical Parameters',
-          subtitle: 'Record your clinical measurements',
-          icon: Icons.monitor_heart_outlined,
-          color: AppColors.coral,
-          onTap: openClinicalParameters,
-        ),
-        const SizedBox(height: 20),
-        appCard(
-          child: const Text(
-            'MindCare AI provides supportive insights based on recorded information. It is not a medical diagnosis or a replacement for professional mental health care.',
-            style: TextStyle(
-              color: AppColors.muted,
-              fontSize: 12,
-              height: 1.6,
-            ),
-          ),
-        ),
-        const SizedBox(height: 20),
+        const SizedBox(height: 15),
       ],
     );
   }
@@ -712,6 +1180,7 @@ class _HomeDashboardState extends State<HomeDashboard> {
           ),
         ),
         const SizedBox(height: 18),
+
         featureCard(
           title: 'Face Emotion Detection',
           subtitle: 'Detect facial emotions using the camera',
@@ -720,6 +1189,7 @@ class _HomeDashboardState extends State<HomeDashboard> {
           onTap: openFaceAnalysis,
         ),
         const SizedBox(height: 14),
+
         featureCard(
           title: 'Voice Emotion Detection',
           subtitle: 'Detect emotions from voice recordings',
@@ -728,6 +1198,7 @@ class _HomeDashboardState extends State<HomeDashboard> {
           onTap: openVoiceAnalysis,
         ),
         const SizedBox(height: 14),
+
         featureCard(
           title: 'Emotional Questionnaire',
           subtitle: 'Answer questions about your emotional state',
@@ -736,6 +1207,7 @@ class _HomeDashboardState extends State<HomeDashboard> {
           onTap: openQuestionnaire,
         ),
         const SizedBox(height: 14),
+
         featureCard(
           title: 'Clinical Parameters',
           subtitle: 'Add heart rate, SpO2 and other measurements',
@@ -743,8 +1215,10 @@ class _HomeDashboardState extends State<HomeDashboard> {
           color: AppColors.coral,
           onTap: openClinicalParameters,
         ),
+
         const SizedBox(height: 25),
         sectionHeading('Saved Assessments'),
+
         appCard(
           child: Column(
             children: [
@@ -753,19 +1227,19 @@ class _HomeDashboardState extends State<HomeDashboard> {
                 faceCount.toString(),
                 Icons.face,
               ),
-              const Divider(color: AppColors.panelLight),
+              const Divider(color: AppColors.border),
               measurementRow(
                 'Voice records',
                 voiceCount.toString(),
                 Icons.mic,
               ),
-              const Divider(color: AppColors.panelLight),
+              const Divider(color: AppColors.border),
               measurementRow(
                 'Questionnaire records',
                 questionnaireRecords.length.toString(),
                 Icons.assignment,
               ),
-              const Divider(color: AppColors.panelLight),
+              const Divider(color: AppColors.border),
               measurementRow(
                 'Clinical records',
                 clinicalRecords.length.toString(),
@@ -774,7 +1248,9 @@ class _HomeDashboardState extends State<HomeDashboard> {
             ],
           ),
         ),
+
         const SizedBox(height: 20),
+
         featureCard(
           title: 'Questionnaire History',
           subtitle: 'View your previous questionnaire responses',
@@ -793,10 +1269,10 @@ class _HomeDashboardState extends State<HomeDashboard> {
     IconData icon,
   ) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 9),
+      padding: const EdgeInsets.symmetric(vertical: 10),
       child: Row(
         children: [
-          Icon(icon, color: AppColors.cyan, size: 20),
+          Icon(icon, color: AppColors.purple, size: 21),
           const SizedBox(width: 12),
           Expanded(
             child: Text(
@@ -810,7 +1286,7 @@ class _HomeDashboardState extends State<HomeDashboard> {
           Text(
             value,
             style: const TextStyle(
-              color: AppColors.white,
+              color: AppColors.purple,
               fontWeight: FontWeight.bold,
               fontSize: 15,
             ),
@@ -840,14 +1316,14 @@ class _HomeDashboardState extends State<HomeDashboard> {
               icon: Icons.dataset,
               color: AppColors.cyan,
             ),
-            const SizedBox(width: 10),
+            const SizedBox(width: 9),
             statCard(
               title: 'Questionnaires',
               value: questionnaireRecords.length.toString(),
               icon: Icons.assignment,
               color: AppColors.orange,
             ),
-            const SizedBox(width: 10),
+            const SizedBox(width: 9),
             statCard(
               title: 'Clinical',
               value: clinicalRecords.length.toString(),
@@ -924,7 +1400,6 @@ class _HomeDashboardState extends State<HomeDashboard> {
     ];
 
     final sections = <PieChartSectionData>[];
-
     int index = 0;
 
     counts.forEach((emotion, count) {
@@ -941,7 +1416,6 @@ class _HomeDashboardState extends State<HomeDashboard> {
           ),
         ),
       );
-
       index++;
     });
 
@@ -999,7 +1473,8 @@ class _HomeDashboardState extends State<HomeDashboard> {
   // ==========================================================
 
   Widget buildSourceComparison() {
-    final highest = faceCount > voiceCount ? faceCount : voiceCount;
+    final highest =
+        faceCount > voiceCount ? faceCount : voiceCount;
 
     return appCard(
       child: Column(
@@ -1073,7 +1548,16 @@ class _HomeDashboardState extends State<HomeDashboard> {
                   ),
                 ),
                 borderData: FlBorderData(show: false),
-                gridData: const FlGridData(show: false),
+                gridData: FlGridData(
+                  show: true,
+                  drawVerticalLine: false,
+                  getDrawingHorizontalLine: (value) {
+                    return FlLine(
+                      color: AppColors.border,
+                      strokeWidth: 1,
+                    );
+                  },
+                ),
               ),
             ),
           ),
@@ -1083,11 +1567,17 @@ class _HomeDashboardState extends State<HomeDashboard> {
             children: [
               Text(
                 'Face: $faceCount',
-                style: const TextStyle(color: AppColors.purple),
+                style: const TextStyle(
+                  color: AppColors.purple,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
               Text(
                 'Voice: $voiceCount',
-                style: const TextStyle(color: AppColors.cyan),
+                style: const TextStyle(
+                  color: AppColors.cyan,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
             ],
           ),
@@ -1118,24 +1608,33 @@ class _HomeDashboardState extends State<HomeDashboard> {
       children: records.map((record) {
         final emotion =
             (record['emotion'] ?? 'Unknown').toString();
-
         final source =
             (record['source'] ?? 'Unknown').toString();
 
         return Container(
           margin: const EdgeInsets.only(bottom: 10),
-          padding: const EdgeInsets.all(14),
+          padding: const EdgeInsets.all(15),
           decoration: BoxDecoration(
-            color: AppColors.panel,
-            borderRadius: BorderRadius.circular(15),
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(17),
+            border: Border.all(color: AppColors.border),
           ),
           child: Row(
             children: [
-              Text(
-                getEmotionIcon(emotion),
-                style: const TextStyle(fontSize: 28),
+              Container(
+                height: 48,
+                width: 48,
+                decoration: BoxDecoration(
+                  color: AppColors.lavender,
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                alignment: Alignment.center,
+                child: Text(
+                  getEmotionIcon(emotion),
+                  style: const TextStyle(fontSize: 26),
+                ),
               ),
-              const SizedBox(width: 12),
+              const SizedBox(width: 13),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -1166,98 +1665,143 @@ class _HomeDashboardState extends State<HomeDashboard> {
   }
 
   // ==========================================================
-  // PROFILE PAGE
+  // UPDATED PROFILE PAGE
   // ==========================================================
 
   Widget buildProfilePage() {
     return ListView(
       padding: const EdgeInsets.all(18),
       children: [
+        // USER PROFILE HEADER
+
         Container(
-          padding: const EdgeInsets.all(22),
+          padding: const EdgeInsets.all(25),
           decoration: BoxDecoration(
-            color: AppColors.panel,
-            borderRadius: BorderRadius.circular(20),
+            gradient: const LinearGradient(
+              colors: [
+                Color(0xFF7669E8),
+                Color(0xFF5142B4),
+              ],
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+            ),
+            borderRadius: BorderRadius.circular(23),
           ),
-          child: const Column(
+          child: Column(
             children: [
-              CircleAvatar(
-                radius: 40,
-                backgroundColor: AppColors.purple,
+              const CircleAvatar(
+                radius: 42,
+                backgroundColor: Colors.white,
                 child: Icon(
                   Icons.person,
                   size: 45,
-                  color: Colors.white,
+                  color: AppColors.purple,
                 ),
               ),
-              SizedBox(height: 14),
-              Text(
-                'MindCare User',
-                style: TextStyle(
-                  fontSize: 20,
-                  color: AppColors.white,
-                  fontWeight: FontWeight.bold,
-                ),
+              const SizedBox(height: 14),
+
+              FutureBuilder<String>(
+                future: AuthService.getUserName(),
+                builder: (context, snapshot) {
+                  return Text(
+                    snapshot.data ?? 'Loading...',
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      fontSize: 21,
+                      color: Colors.white,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  );
+                },
               ),
-              SizedBox(height: 5),
-              Text(
+
+              const SizedBox(height: 5),
+
+              FutureBuilder<String>(
+                future: AuthService.getUserEmail(),
+                builder: (context, snapshot) {
+                  return Text(
+                    snapshot.data ?? '',
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      color: Colors.white70,
+                      fontSize: 12,
+                    ),
+                  );
+                },
+              ),
+
+              const SizedBox(height: 7),
+
+              const Text(
                 'Your personal dashboard',
                 style: TextStyle(
-                  color: AppColors.muted,
+                  color: Colors.white70,
                   fontSize: 12,
                 ),
               ),
             ],
           ),
         ),
+
         const SizedBox(height: 25),
-        sectionHeading('My Records'),
+
+        sectionHeading('My Account'),
+
         featureCard(
-          title: 'Emotion History',
-          subtitle: 'View your face and voice analysis history',
-          icon: Icons.history,
+          title: 'My History',
+          subtitle: 'View all your saved assessments and records',
+          icon: Icons.history_rounded,
           color: AppColors.purple,
-          onTap: () {
-            setState(() {
-              selectedIndex = 2;
-            });
-          },
+          onTap: openMyHistory,
         ),
-        const SizedBox(height: 12),
+
+        const SizedBox(height: 14),
+
         featureCard(
-          title: 'Questionnaire History',
-          subtitle: 'View previous questionnaire assessments',
-          icon: Icons.assignment_outlined,
-          color: AppColors.orange,
-          onTap: openQuestionnaireHistory,
-        ),
-        const SizedBox(height: 12),
-        featureCard(
-          title: 'Clinical Parameters',
-          subtitle: 'View and add clinical measurements',
-          icon: Icons.monitor_heart_outlined,
-          color: AppColors.coral,
-          onTap: openClinicalParameters,
-        ),
-        const SizedBox(height: 25),
-        sectionHeading('Reports'),
-        featureCard(
-          title: 'Progress Report',
-          subtitle: 'Generate and save your PDF report',
-          icon: Icons.picture_as_pdf,
+          title: 'Download Report',
+          subtitle: 'View and save your assessment PDF report',
+          icon: Icons.picture_as_pdf_rounded,
           color: AppColors.green,
           onTap: openProgressReport,
         ),
+
         const SizedBox(height: 25),
-        sectionHeading('Account'),
+
+        sectionHeading('Application'),
+
         featureCard(
-          title: 'Refresh Data',
-          subtitle: 'Reload your saved records',
-          icon: Icons.refresh,
+          title: 'Settings',
+          subtitle: 'View application settings and information',
+          icon: Icons.settings_rounded,
           color: AppColors.cyan,
-          onTap: loadHistory,
+          onTap: openSettings,
         ),
+
+        const SizedBox(height: 14),
+
+        featureCard(
+          title: 'About App',
+          subtitle: 'Learn more about MindCare AI',
+          icon: Icons.info_outline_rounded,
+          color: AppColors.orange,
+          onTap: openAboutApp,
+        ),
+
         const SizedBox(height: 25),
+
+        sectionHeading('Account'),
+
+        featureCard(
+          title: 'Logout',
+          subtitle: 'Securely sign out of your account',
+          icon: Icons.logout_rounded,
+          color: AppColors.coral,
+          onTap: confirmLogout,
+        ),
+
+        const SizedBox(height: 25),
+
         const Center(
           child: Text(
             'MindCare AI • Emotional Support System',
@@ -1268,7 +1812,549 @@ class _HomeDashboardState extends State<HomeDashboard> {
             ),
           ),
         ),
+
+        const SizedBox(height: 15),
       ],
+    );
+  }
+}
+
+// ============================================================
+// MY HISTORY SCREEN
+// ============================================================
+
+class MyHistoryScreen extends StatelessWidget {
+  final List<Map<String, dynamic>> emotionRecords;
+  final List<Map<String, dynamic>> questionnaireRecords;
+  final List<Map<String, dynamic>> clinicalRecords;
+
+  const MyHistoryScreen({
+    super.key,
+    required this.emotionRecords,
+    required this.questionnaireRecords,
+    required this.clinicalRecords,
+  });
+
+  String formatDate(dynamic value) {
+    if (value == null) return 'Date unavailable';
+
+    try {
+      final date = DateTime.parse(value.toString());
+      return '${date.day}/${date.month}/${date.year}';
+    } catch (_) {
+      return value.toString();
+    }
+  }
+
+  Widget historyCard({
+    required String title,
+    required String subtitle,
+    required IconData icon,
+    required Color color,
+  }) {
+    return Container(
+      margin: const EdgeInsets.only(bottom: 11),
+      padding: const EdgeInsets.all(15),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(17),
+        border: Border.all(color: AppColors.border),
+      ),
+      child: Row(
+        children: [
+          Container(
+            height: 45,
+            width: 45,
+            decoration: BoxDecoration(
+              color: color.withValues(alpha: 0.12),
+              borderRadius: BorderRadius.circular(13),
+            ),
+            child: Icon(icon, color: color),
+          ),
+          const SizedBox(width: 13),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: const TextStyle(
+                    color: AppColors.white,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 14,
+                  ),
+                ),
+                const SizedBox(height: 5),
+                Text(
+                  subtitle,
+                  style: const TextStyle(
+                    color: AppColors.muted,
+                    fontSize: 11,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: AppColors.background,
+      appBar: AppBar(
+        title: const Text('My History'),
+      ),
+      body: ListView(
+        padding: const EdgeInsets.all(18),
+        children: [
+          // EMOTION HISTORY
+
+          const Text(
+            'Face and Voice Analysis',
+            style: TextStyle(
+              color: AppColors.white,
+              fontWeight: FontWeight.bold,
+              fontSize: 18,
+            ),
+          ),
+          const SizedBox(height: 13),
+
+          if (emotionRecords.isEmpty)
+            historyCard(
+              title: 'No emotion records',
+              subtitle: 'Your face and voice results will appear here.',
+              icon: Icons.face,
+              color: AppColors.purple,
+            )
+          else
+            ...emotionRecords.map((record) {
+              final emotion =
+                  (record['emotion'] ?? 'Unknown').toString();
+              final source =
+                  (record['source'] ?? 'Unknown').toString();
+              final confidence = record['confidence'];
+
+              return historyCard(
+                title: '$source • $emotion',
+                subtitle:
+                    '${formatDate(record['date'])}'
+                    '${confidence != null ? ' • Confidence: $confidence' : ''}',
+                icon: source.toLowerCase().contains('voice')
+                    ? Icons.mic
+                    : Icons.face,
+                color: AppColors.purple,
+              );
+            }),
+
+          const SizedBox(height: 22),
+
+          // QUESTIONNAIRE HISTORY
+
+          const Text(
+            'Questionnaire History',
+            style: TextStyle(
+              color: AppColors.white,
+              fontWeight: FontWeight.bold,
+              fontSize: 18,
+            ),
+          ),
+          const SizedBox(height: 13),
+
+          if (questionnaireRecords.isEmpty)
+            historyCard(
+              title: 'No questionnaire records',
+              subtitle: 'Your completed assessments will appear here.',
+              icon: Icons.assignment,
+              color: AppColors.orange,
+            )
+          else
+            ...questionnaireRecords.map((record) {
+              final score =
+                  record['totalScore'] ?? 'N/A';
+              final maximum =
+                  record['maximumScore'] ?? 'N/A';
+
+              return historyCard(
+                title: 'Questionnaire Assessment',
+                subtitle:
+                    'Score: $score / $maximum'
+                    ' • ${formatDate(record['date'])}',
+                icon: Icons.assignment_rounded,
+                color: AppColors.orange,
+              );
+            }),
+
+          const SizedBox(height: 22),
+
+          // CLINICAL HISTORY
+
+          const Text(
+            'Clinical Parameters History',
+            style: TextStyle(
+              color: AppColors.white,
+              fontWeight: FontWeight.bold,
+              fontSize: 18,
+            ),
+          ),
+          const SizedBox(height: 13),
+
+          if (clinicalRecords.isEmpty)
+            historyCard(
+              title: 'No clinical records',
+              subtitle: 'Your saved clinical measurements will appear here.',
+              icon: Icons.monitor_heart,
+              color: AppColors.green,
+            )
+          else
+            ...clinicalRecords.map((record) {
+              final details = record.entries
+                  .where((entry) =>
+                      entry.key.toLowerCase() != 'date')
+                  .map((entry) => '${entry.key}: ${entry.value}')
+                  .join(' • ');
+
+              return historyCard(
+                title: 'Clinical Assessment',
+                subtitle:
+                    '$details\n${formatDate(record['date'])}',
+                icon: Icons.monitor_heart_rounded,
+                color: AppColors.green,
+              );
+            }),
+
+          const SizedBox(height: 25),
+        ],
+      ),
+    );
+  }
+}
+
+// ============================================================
+// SETTINGS SCREEN
+// ============================================================
+
+class SettingsScreen extends StatelessWidget {
+  const SettingsScreen({super.key});
+
+  Widget settingsItem({
+    required IconData icon,
+    required String title,
+    required String subtitle,
+  }) {
+    return Container(
+      margin: const EdgeInsets.only(bottom: 13),
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(17),
+        border: Border.all(color: AppColors.border),
+      ),
+      child: Row(
+        children: [
+          Container(
+            height: 45,
+            width: 45,
+            decoration: BoxDecoration(
+              color: AppColors.lavender,
+              borderRadius: BorderRadius.circular(13),
+            ),
+            child: Icon(icon, color: AppColors.purple),
+          ),
+          const SizedBox(width: 13),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: const TextStyle(
+                    color: AppColors.white,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 14,
+                  ),
+                ),
+                const SizedBox(height: 5),
+                Text(
+                  subtitle,
+                  style: const TextStyle(
+                    color: AppColors.muted,
+                    fontSize: 11,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: AppColors.background,
+      appBar: AppBar(
+        title: const Text('Settings'),
+      ),
+      body: ListView(
+        padding: const EdgeInsets.all(18),
+        children: [
+          const Text(
+            'Application Information',
+            style: TextStyle(
+              color: AppColors.white,
+              fontSize: 18,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          const SizedBox(height: 15),
+
+          settingsItem(
+            icon: Icons.person_outline,
+            title: 'Account',
+            subtitle: 'Your account information is managed securely.',
+          ),
+
+          settingsItem(
+            icon: Icons.lock_outline,
+            title: 'Privacy and Security',
+            subtitle: 'Your login credentials are stored securely on this device.',
+          ),
+
+          settingsItem(
+            icon: Icons.notifications_none,
+            title: 'Notifications',
+            subtitle: 'Notification preferences are not configured yet.',
+          ),
+
+          settingsItem(
+            icon: Icons.palette_outlined,
+            title: 'Appearance',
+            subtitle: 'MindCare AI currently uses its default light theme.',
+          ),
+
+          const SizedBox(height: 15),
+
+          Container(
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: AppColors.lavender,
+              borderRadius: BorderRadius.circular(17),
+            ),
+            child: const Text(
+              'Settings information is displayed here. '
+              'Additional preferences can be implemented in a future version.',
+              style: TextStyle(
+                color: AppColors.white,
+                fontSize: 12,
+                height: 1.5,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+// ============================================================
+// ABOUT APP SCREEN
+// ============================================================
+
+class AboutAppScreen extends StatelessWidget {
+  const AboutAppScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: AppColors.background,
+      appBar: AppBar(
+        title: const Text('About App'),
+      ),
+      body: ListView(
+        padding: const EdgeInsets.all(20),
+        children: [
+          Container(
+            padding: const EdgeInsets.all(25),
+            decoration: BoxDecoration(
+              gradient: const LinearGradient(
+                colors: [
+                  Color(0xFF7669E8),
+                  Color(0xFF5142B4),
+                ],
+              ),
+              borderRadius: BorderRadius.circular(23),
+            ),
+            child: const Column(
+              children: [
+                Icon(
+                  Icons.psychology_alt_rounded,
+                  color: Colors.white,
+                  size: 75,
+                ),
+                SizedBox(height: 15),
+                Text(
+                  'MindCare AI',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 25,
+                  ),
+                ),
+                SizedBox(height: 8),
+                Text(
+                  'Emotional Difficulty Risk Detection and Support System',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 13,
+                    height: 1.5,
+                  ),
+                ),
+              ],
+            ),
+          ),
+
+          const SizedBox(height: 25),
+
+          const Text(
+            'About the Project',
+            style: TextStyle(
+              color: AppColors.white,
+              fontWeight: FontWeight.bold,
+              fontSize: 19,
+            ),
+          ),
+
+          const SizedBox(height: 12),
+
+          Container(
+            padding: const EdgeInsets.all(18),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(18),
+              border: Border.all(color: AppColors.border),
+            ),
+            child: const Text(
+              'MindCare AI is an AI-based student project designed '
+              'to identify possible emotional difficulties using '
+              'facial expression analysis, voice analysis, '
+              'questionnaire responses and clinical parameters.\n\n'
+              'The application combines assessment information '
+              'to provide an overview and suggest supportive '
+              'activities that may help users take care of their '
+              'emotional well-being.',
+              style: TextStyle(
+                color: AppColors.muted,
+                fontSize: 13,
+                height: 1.7,
+              ),
+            ),
+          ),
+
+          const SizedBox(height: 22),
+
+          const Text(
+            'Main Features',
+            style: TextStyle(
+              color: AppColors.white,
+              fontWeight: FontWeight.bold,
+              fontSize: 19,
+            ),
+          ),
+
+          const SizedBox(height: 12),
+
+          _aboutFeature(
+            Icons.face_retouching_natural,
+            'Facial Emotion Detection',
+          ),
+          _aboutFeature(
+            Icons.mic,
+            'Voice Emotion Detection',
+          ),
+          _aboutFeature(
+            Icons.assignment,
+            'Emotional Questionnaire',
+          ),
+          _aboutFeature(
+            Icons.monitor_heart,
+            'Clinical Parameters',
+          ),
+          _aboutFeature(
+            Icons.bar_chart,
+            'Assessment Analytics and Reports',
+          ),
+          _aboutFeature(
+            Icons.favorite,
+            'Emotional Support Suggestions',
+          ),
+
+          const SizedBox(height: 22),
+
+          Container(
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: const Color(0xFFFFF2E8),
+              borderRadius: BorderRadius.circular(16),
+            ),
+            child: const Text(
+              'Important Notice\n\n'
+              'MindCare AI is an educational project and is not '
+              'a medical diagnostic tool. Its predictions and '
+              'suggestions should not replace professional '
+              'medical advice, assessment or treatment.',
+              style: TextStyle(
+                color: AppColors.white,
+                fontSize: 12,
+                height: 1.6,
+              ),
+            ),
+          ),
+
+          const SizedBox(height: 25),
+
+          const Center(
+            child: Text(
+              'MindCare AI\nVersion 1.0',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: AppColors.muted,
+                fontSize: 12,
+                height: 1.6,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+    static Widget _aboutFeature(IconData icon, String title) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Row(
+        children: [
+          Icon(
+            icon,
+            color: AppColors.purple,
+            size: 22,
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Text(
+              title,
+              style: const TextStyle(
+                color: AppColors.white,
+                fontSize: 13,
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

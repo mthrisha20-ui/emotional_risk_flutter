@@ -5,14 +5,17 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'emotion_history.dart';
 
-const Color supportBackground = Color(0xFF0D0E20);
-const Color supportPanel = Color(0xFF191A31);
+// Lavender theme
+const Color supportBackground = Color(0xFFF7F5FF);
+const Color supportPanel = Colors.white;
 const Color supportPurple = Color(0xFF6558D3);
-const Color supportCyan = Color(0xFF08B9E9);
-const Color supportGreen = Color(0xFF21B99A);
-const Color supportOrange = Color(0xFFFF9C25);
+const Color supportCyan = Color(0xFF08A8D6);
+const Color supportGreen = Color(0xFF21A987);
+const Color supportOrange = Color(0xFFE99A39);
 const Color supportWhite = Colors.white;
-const Color supportMuted = Color(0xFF9A9BB5);
+const Color supportMuted = Color(0xFF85819C);
+const Color supportDark = Color(0xFF292641);
+const Color supportLavender = Color(0xFFEDEAFF);
 
 class SupportData {
   final List<Map<String, dynamic>> emotions;
@@ -68,7 +71,6 @@ class PersonalizedSupportPage extends StatefulWidget {
 
 class _PersonalizedSupportPageState
     extends State<PersonalizedSupportPage> {
-
   late Future<SupportData> historyFuture;
 
   final TextEditingController journalController =
@@ -104,11 +106,27 @@ class _PersonalizedSupportPageState
           'color': const Color(0xFF8B70DB),
           'icon': Icons.favorite,
           'activities': [
-            ['Talk to Someone', 'Connect with someone you trust.', Icons.people, supportGreen],
-            ['Listen to Music', 'Enjoy music that lifts your mood.', Icons.music_note, supportPurple],
-            ['Write Your Thoughts', 'Express your feelings in your journal.', Icons.edit_note, supportCyan],
+            [
+              'Talk to Someone',
+              'Connect with someone you trust.',
+              Icons.people,
+              supportGreen
+            ],
+            [
+              'Listen to Music',
+              'Enjoy music that lifts your mood.',
+              Icons.music_note,
+              supportPurple
+            ],
+            [
+              'Write Your Thoughts',
+              'Express your feelings in your journal.',
+              Icons.edit_note,
+              supportCyan
+            ],
           ],
-          'quote': 'You are stronger than you think. Take one step at a time.',
+          'quote':
+              'You are stronger than you think. Take one step at a time.',
         };
 
       case 'angry':
@@ -119,9 +137,24 @@ class _PersonalizedSupportPageState
           'color': supportOrange,
           'icon': Icons.spa,
           'activities': [
-            ['Deep Breathing', 'Try gentle and comfortable breathing.', Icons.air, supportGreen],
-            ['Take a Walk', 'Walk slowly in a peaceful place.', Icons.directions_walk, supportOrange],
-            ['Relax Your Body', 'Try gentle stretching.', Icons.self_improvement, supportPurple],
+            [
+              'Deep Breathing',
+              'Try gentle and comfortable breathing.',
+              Icons.air,
+              supportGreen
+            ],
+            [
+              'Take a Walk',
+              'Walk slowly in a peaceful place.',
+              Icons.directions_walk,
+              supportOrange
+            ],
+            [
+              'Relax Your Body',
+              'Try gentle stretching.',
+              Icons.self_improvement,
+              supportPurple
+            ],
           ],
           'quote': 'Pause. Breathe. Give yourself a moment.',
         };
@@ -135,9 +168,24 @@ class _PersonalizedSupportPageState
           'color': supportPurple,
           'icon': Icons.spa,
           'activities': [
-            ['5-4-3-2-1 Exercise', 'Notice your surroundings using your senses.', Icons.visibility, supportCyan],
-            ['Slow Breathing', 'Take gentle, comfortable breaths.', Icons.air, supportGreen],
-            ['Talk to Someone', 'Connect with a trusted person.', Icons.people, supportPurple],
+            [
+              '5-4-3-2-1 Exercise',
+              'Notice your surroundings using your senses.',
+              Icons.visibility,
+              supportCyan
+            ],
+            [
+              'Slow Breathing',
+              'Take gentle, comfortable breaths.',
+              Icons.air,
+              supportGreen
+            ],
+            [
+              'Talk to Someone',
+              'Connect with a trusted person.',
+              Icons.people,
+              supportPurple
+            ],
           ],
           'quote': 'Take things one moment at a time.',
         };
@@ -150,11 +198,27 @@ class _PersonalizedSupportPageState
           'color': supportGreen,
           'icon': Icons.sentiment_very_satisfied,
           'activities': [
-            ['Gratitude Journal', 'Write three things you appreciate.', Icons.book, supportGreen],
-            ['Share Happiness', 'Spend time with people you love.', Icons.favorite, supportPurple],
-            ['Stay Active', 'Enjoy your favourite activity.', Icons.directions_run, supportOrange],
+            [
+              'Gratitude Journal',
+              'Write three things you appreciate.',
+              Icons.book,
+              supportGreen
+            ],
+            [
+              'Share Happiness',
+              'Spend time with people you love.',
+              Icons.favorite,
+              supportPurple
+            ],
+            [
+              'Stay Active',
+              'Enjoy your favourite activity.',
+              Icons.directions_run,
+              supportOrange
+            ],
           ],
-          'quote': 'Celebrate the little things that make you smile.',
+          'quote':
+              'Celebrate the little things that make you smile.',
         };
 
       case 'disgust':
@@ -165,11 +229,27 @@ class _PersonalizedSupportPageState
           'color': supportGreen,
           'icon': Icons.park,
           'activities': [
-            ['Fresh Air', 'Spend a few minutes somewhere comfortable.', Icons.park, supportGreen],
-            ['Mindful Breathing', 'Focus gently on your breathing.', Icons.air, supportCyan],
-            ['Relaxing Music', 'Listen to something peaceful.', Icons.music_note, supportPurple],
+            [
+              'Fresh Air',
+              'Spend a few minutes somewhere comfortable.',
+              Icons.park,
+              supportGreen
+            ],
+            [
+              'Mindful Breathing',
+              'Focus gently on your breathing.',
+              Icons.air,
+              supportCyan
+            ],
+            [
+              'Relaxing Music',
+              'Listen to something peaceful.',
+              Icons.music_note,
+              supportPurple
+            ],
           ],
-          'quote': 'A fresh start can begin with a small pause.',
+          'quote':
+              'A fresh start can begin with a small pause.',
         };
 
       case 'surprise':
@@ -180,11 +260,27 @@ class _PersonalizedSupportPageState
           'color': supportOrange,
           'icon': Icons.lightbulb,
           'activities': [
-            ['Reflect', 'Write down what is on your mind.', Icons.edit_note, supportCyan],
-            ['Take a Break', 'Give yourself a few quiet minutes.', Icons.coffee, supportOrange],
-            ['Mindfulness', 'Focus on the present moment.', Icons.self_improvement, supportPurple],
+            [
+              'Reflect',
+              'Write down what is on your mind.',
+              Icons.edit_note,
+              supportCyan
+            ],
+            [
+              'Take a Break',
+              'Give yourself a few quiet minutes.',
+              Icons.coffee,
+              supportOrange
+            ],
+            [
+              'Mindfulness',
+              'Focus on the present moment.',
+              Icons.self_improvement,
+              supportPurple
+            ],
           ],
-          'quote': 'It is okay to pause and understand your feelings.',
+          'quote':
+              'It is okay to pause and understand your feelings.',
         };
 
       default:
@@ -195,11 +291,27 @@ class _PersonalizedSupportPageState
           'color': supportCyan,
           'icon': Icons.favorite,
           'activities': [
-            ['Breathing Exercise', 'Try slow and comfortable breathing.', Icons.air, supportGreen],
-            ['Stay Hydrated', 'Drink water and take a short break.', Icons.water_drop, supportCyan],
-            ['Mindfulness', 'Spend a few minutes relaxing.', Icons.self_improvement, supportPurple],
+            [
+              'Breathing Exercise',
+              'Try slow and comfortable breathing.',
+              Icons.air,
+              supportGreen
+            ],
+            [
+              'Stay Hydrated',
+              'Drink water and take a short break.',
+              Icons.water_drop,
+              supportCyan
+            ],
+            [
+              'Mindfulness',
+              'Spend a few minutes relaxing.',
+              Icons.self_improvement,
+              supportPurple
+            ],
           ],
-          'quote': 'Your well-being matters. Make time for yourself.',
+          'quote':
+              'Your well-being matters. Make time for yourself.',
         };
     }
   }
@@ -236,6 +348,34 @@ class _PersonalizedSupportPageState
     return (latest['summary'] ?? 'Assessment completed').toString();
   }
 
+  Widget sectionTitle(String title, String subtitle) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            title,
+            style: const TextStyle(
+              color: supportDark,
+              fontSize: 20,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          const SizedBox(height: 5),
+          Text(
+            subtitle,
+            style: const TextStyle(
+              color: supportMuted,
+              fontSize: 12,
+              height: 1.5,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget informationCard({
     required String title,
     required IconData icon,
@@ -244,33 +384,50 @@ class _PersonalizedSupportPageState
   }) {
     return Container(
       width: double.infinity,
-      margin: const EdgeInsets.only(bottom: 17),
+      margin: const EdgeInsets.only(bottom: 16),
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
         color: supportPanel,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(20),
         border: Border.all(
-          color: color.withValues(alpha: 0.25),
+          color: const Color(0xFFEAE7F5),
         ),
+        boxShadow: [
+          BoxShadow(
+            color: supportPurple.withValues(alpha: 0.045),
+            blurRadius: 12,
+            offset: const Offset(0, 4),
+          ),
+        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              Icon(icon, color: color),
-              const SizedBox(width: 10),
-              Text(
-                title,
-                style: const TextStyle(
-                  color: supportWhite,
-                  fontSize: 16,
-                  fontWeight: FontWeight.bold,
+              CircleAvatar(
+                radius: 19,
+                backgroundColor: color.withValues(alpha: 0.12),
+                child: Icon(
+                  icon,
+                  color: color,
+                  size: 21,
+                ),
+              ),
+              const SizedBox(width: 11),
+              Expanded(
+                child: Text(
+                  title,
+                  style: const TextStyle(
+                    color: supportDark,
+                    fontSize: 15,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 15),
+          const SizedBox(height: 17),
           ...children,
         ],
       ),
@@ -279,26 +436,27 @@ class _PersonalizedSupportPageState
 
   Widget dataRow(String title, dynamic value) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 10),
+      padding: const EdgeInsets.only(bottom: 12),
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Expanded(
             child: Text(
               title,
               style: const TextStyle(
                 color: supportMuted,
-                fontSize: 13,
+                fontSize: 12,
               ),
             ),
           ),
+          const SizedBox(width: 10),
           Flexible(
             child: Text(
               value?.toString() ?? '-',
               textAlign: TextAlign.end,
               style: const TextStyle(
-                color: supportWhite,
-                fontSize: 13,
+                color: supportDark,
+                fontSize: 12,
                 fontWeight: FontWeight.w600,
               ),
             ),
@@ -320,15 +478,10 @@ class _PersonalizedSupportPageState
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
+        sectionTitle(
           'Your Assessment Overview',
-          style: TextStyle(
-            color: supportWhite,
-            fontSize: 20,
-            fontWeight: FontWeight.bold,
-          ),
+          'A summary of your latest saved assessment information.',
         ),
-        const SizedBox(height: 15),
 
         informationCard(
           title: 'Emotion Analysis',
@@ -358,7 +511,10 @@ class _PersonalizedSupportPageState
             if (questionnaire == null)
               const Text(
                 'No questionnaire completed yet.',
-                style: TextStyle(color: supportMuted),
+                style: TextStyle(
+                  color: supportMuted,
+                  fontSize: 13,
+                ),
               )
             else ...[
               dataRow(
@@ -385,7 +541,10 @@ class _PersonalizedSupportPageState
             if (clinical == null)
               const Text(
                 'No clinical measurements recorded yet.',
-                style: TextStyle(color: supportMuted),
+                style: TextStyle(
+                  color: supportMuted,
+                  fontSize: 13,
+                ),
               )
             else ...[
               dataRow(
@@ -417,7 +576,8 @@ class _PersonalizedSupportPageState
     if (records.isEmpty) return const SizedBox.shrink();
 
     final latest = records.first;
-    final score = int.tryParse(
+
+    final score = num.tryParse(
           latest['totalScore']?.toString() ?? '',
         ) ??
         0;
@@ -426,12 +586,13 @@ class _PersonalizedSupportPageState
     String title;
     Color color;
 
-    if (score > 30) {
-      title = 'Make Space for Additional Support';
+    // Questionnaire maximum score is 20.
+    if (score > 15) {
+      title = 'Consider Additional Support';
       message =
           'Your latest questionnaire indicates a higher frequency of reported difficulties. Consider talking with someone you trust or a qualified mental health professional.';
       color = supportOrange;
-    } else if (score > 20) {
+    } else if (score > 10) {
       title = 'Give Yourself Some Extra Care';
       message =
           'Your latest questionnaire indicates some emotional difficulties. Taking breaks, journaling and connecting with someone you trust may be helpful.';
@@ -487,7 +648,6 @@ class _PersonalizedSupportPageState
           '4. Breathe out slowly for 6 seconds.\n\n'
           '5. Repeat comfortably for 2 minutes.\n\n'
           'Stop if you feel uncomfortable.';
-
     } else if (title.toLowerCase().contains('music')) {
       instructions =
           'RELAXING MUSIC\n\n'
@@ -496,7 +656,6 @@ class _PersonalizedSupportPageState
           '3. Sit comfortably and relax.\n\n'
           '4. Focus on the music.\n\n'
           '5. Enjoy a peaceful break.';
-
     } else if (title.toLowerCase().contains('mindful') ||
         title.toLowerCase().contains('5-4-3-2-1')) {
       instructions =
@@ -506,7 +665,6 @@ class _PersonalizedSupportPageState
           '3. Notice 3 things you can hear.\n\n'
           '4. Notice 2 things you can smell.\n\n'
           '5. Notice 1 thing you can taste.';
-
     } else if (title.toLowerCase().contains('walk') ||
         title.toLowerCase().contains('active')) {
       instructions =
@@ -516,7 +674,6 @@ class _PersonalizedSupportPageState
           '3. Relax your body.\n\n'
           '4. Enjoy your surroundings.\n\n'
           '5. Stop whenever you need to.';
-
     } else if (title.toLowerCase().contains('talk')) {
       instructions =
           'CONNECT WITH SOMEONE\n\n'
@@ -524,7 +681,6 @@ class _PersonalizedSupportPageState
           '2. Send them a message or call them.\n\n'
           '3. Share what you feel comfortable sharing.\n\n'
           '4. Asking for support is okay.';
-
     } else {
       instructions =
           '$title\n\n$subtitle\n\n'
@@ -536,16 +692,23 @@ class _PersonalizedSupportPageState
       builder: (dialogContext) {
         return AlertDialog(
           backgroundColor: supportPanel,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(22),
+          ),
           title: Text(
             title,
-            style: const TextStyle(color: supportWhite),
+            style: const TextStyle(
+              color: supportDark,
+              fontWeight: FontWeight.bold,
+            ),
           ),
           content: SingleChildScrollView(
             child: Text(
               instructions,
               style: const TextStyle(
-                color: supportWhite,
+                color: supportMuted,
                 height: 1.7,
+                fontSize: 14,
               ),
             ),
           ),
@@ -554,7 +717,10 @@ class _PersonalizedSupportPageState
               onPressed: () => Navigator.pop(dialogContext),
               child: const Text(
                 'Done',
-                style: TextStyle(color: supportCyan),
+                style: TextStyle(
+                  color: supportPurple,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
             ),
           ],
@@ -571,23 +737,40 @@ class _PersonalizedSupportPageState
       builder: (dialogContext) {
         return AlertDialog(
           backgroundColor: supportPanel,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(22),
+          ),
           title: const Text(
             'My Mood Journal',
-            style: TextStyle(color: supportWhite),
+            style: TextStyle(
+              color: supportDark,
+              fontWeight: FontWeight.bold,
+            ),
           ),
           content: TextField(
             controller: journalController,
             maxLines: 6,
-            style: const TextStyle(color: supportWhite),
+            style: const TextStyle(
+              color: supportDark,
+            ),
             decoration: InputDecoration(
               hintText: 'Write your thoughts here...',
-              hintStyle: const TextStyle(color: supportMuted),
+              hintStyle: const TextStyle(
+                color: supportMuted,
+              ),
+              filled: true,
+              fillColor: supportBackground,
               enabledBorder: OutlineInputBorder(
-                borderSide: const BorderSide(color: supportPurple),
+                borderSide: const BorderSide(
+                  color: Color(0xFFE2DDF5),
+                ),
                 borderRadius: BorderRadius.circular(12),
               ),
               focusedBorder: OutlineInputBorder(
-                borderSide: const BorderSide(color: supportCyan),
+                borderSide: const BorderSide(
+                  color: supportPurple,
+                  width: 1.5,
+                ),
                 borderRadius: BorderRadius.circular(12),
               ),
             ),
@@ -632,18 +815,249 @@ class _PersonalizedSupportPageState
 
                 ScaffoldMessenger.of(context).showSnackBar(
                   const SnackBar(
-                    content: Text('Your journal entry has been saved!'),
+                    content: Text(
+                      'Your journal entry has been saved!',
+                    ),
+                    backgroundColor: supportGreen,
                   ),
                 );
               },
               style: ElevatedButton.styleFrom(
                 backgroundColor: supportPurple,
+                foregroundColor: Colors.white,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
               ),
               child: const Text('Save Entry'),
             ),
           ],
         );
       },
+    );
+  }
+
+  Widget buildEmotionBanner(
+    String latestEmotion,
+    Map<String, dynamic> support,
+  ) {
+    final emotionColor = support['color'] as Color;
+
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(23),
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          colors: [
+            emotionColor.withValues(alpha: 0.85),
+            supportPurple,
+          ],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        ),
+        borderRadius: BorderRadius.circular(25),
+        boxShadow: [
+          BoxShadow(
+            color: supportPurple.withValues(alpha: 0.16),
+            blurRadius: 15,
+            offset: const Offset(0, 6),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            width: 55,
+            height: 55,
+            decoration: BoxDecoration(
+              color: Colors.white.withValues(alpha: 0.2),
+              borderRadius: BorderRadius.circular(17),
+            ),
+            child: Icon(
+              support['icon'] as IconData,
+              color: Colors.white,
+              size: 30,
+            ),
+          ),
+          const SizedBox(height: 18),
+          Text(
+            'Latest detected expression: $latestEmotion',
+            style: const TextStyle(
+              color: Colors.white70,
+              fontSize: 12,
+            ),
+          ),
+          const SizedBox(height: 10),
+          Text(
+            support['title'] as String,
+            style: const TextStyle(
+              color: Colors.white,
+              fontSize: 22,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          const SizedBox(height: 12),
+          Text(
+            support['message'] as String,
+            style: const TextStyle(
+              color: Colors.white,
+              height: 1.6,
+              fontSize: 14,
+            ),
+          ),
+          const SizedBox(height: 16),
+          Container(
+            padding: const EdgeInsets.symmetric(
+              horizontal: 12,
+              vertical: 8,
+            ),
+            decoration: BoxDecoration(
+              color: Colors.white.withValues(alpha: 0.17),
+              borderRadius: BorderRadius.circular(20),
+            ),
+            child: const Text(
+              'A little care goes a long way ✨',
+              style: TextStyle(
+                color: Colors.white,
+                fontSize: 11,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget buildActivityCard({
+    required String title,
+    required String subtitle,
+    required IconData icon,
+    required Color color,
+  }) {
+    return InkWell(
+      borderRadius: BorderRadius.circular(18),
+      onTap: () => openActivity(title, subtitle),
+      child: Container(
+        margin: const EdgeInsets.only(bottom: 13),
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: supportPanel,
+          borderRadius: BorderRadius.circular(18),
+          border: Border.all(
+            color: const Color(0xFFEAE7F5),
+          ),
+          boxShadow: [
+            BoxShadow(
+              color: supportPurple.withValues(alpha: 0.035),
+              blurRadius: 9,
+              offset: const Offset(0, 3),
+            ),
+          ],
+        ),
+        child: Row(
+          children: [
+            CircleAvatar(
+              radius: 26,
+              backgroundColor: color.withValues(alpha: 0.12),
+              child: Icon(
+                icon,
+                color: color,
+                size: 25,
+              ),
+            ),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    style: const TextStyle(
+                      color: supportDark,
+                      fontSize: 14,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  const SizedBox(height: 5),
+                  Text(
+                    subtitle,
+                    style: const TextStyle(
+                      color: supportMuted,
+                      fontSize: 12,
+                      height: 1.5,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 8),
+            Icon(
+              Icons.arrow_forward_ios,
+              color: color,
+              size: 15,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget buildJournalButton() {
+    return SizedBox(
+      width: double.infinity,
+      child: ElevatedButton.icon(
+        onPressed: openJournal,
+        icon: const Icon(Icons.edit_note, size: 22),
+        label: const Text(
+          'Write in My Mood Journal',
+          style: TextStyle(
+            fontSize: 14,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        style: ElevatedButton.styleFrom(
+          backgroundColor: supportPurple,
+          foregroundColor: Colors.white,
+          padding: const EdgeInsets.symmetric(vertical: 17),
+          elevation: 0,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(15),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget buildDisclaimer() {
+    return Container(
+      padding: const EdgeInsets.all(15),
+      decoration: BoxDecoration(
+        color: supportLavender,
+        borderRadius: BorderRadius.circular(15),
+      ),
+      child: const Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(
+            Icons.info_outline,
+            color: supportPurple,
+            size: 20,
+          ),
+          SizedBox(width: 10),
+          Expanded(
+            child: Text(
+              'Important: Facial and voice emotion predictions are experimental estimates. Questionnaire scores are self-reported information. Clinical measurements are displayed as recorded and are not used to diagnose emotional or mental-health conditions. These activities are general well-being suggestions, not medical treatment.',
+              style: TextStyle(
+                color: supportMuted,
+                fontSize: 11,
+                height: 1.6,
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -656,7 +1070,36 @@ class _PersonalizedSupportPageState
           if (snapshot.connectionState == ConnectionState.waiting) {
             return const Center(
               child: CircularProgressIndicator(
-                color: supportCyan,
+                color: supportPurple,
+              ),
+            );
+          }
+
+          if (snapshot.hasError) {
+            return Center(
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(
+                      Icons.error_outline,
+                      color: supportOrange,
+                      size: 40,
+                    ),
+                    const SizedBox(height: 12),
+                    const Text(
+                      'Unable to load your support information.',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(color: supportDark),
+                    ),
+                    const SizedBox(height: 12),
+                    ElevatedButton(
+                      onPressed: refreshHistory,
+                      child: const Text('Try Again'),
+                    ),
+                  ],
+                ),
               ),
             );
           }
@@ -676,136 +1119,87 @@ class _PersonalizedSupportPageState
 
           return RefreshIndicator(
             color: supportPurple,
-            backgroundColor: supportPanel,
+            backgroundColor: Colors.white,
             onRefresh: refreshHistory,
             child: SingleChildScrollView(
               physics: const AlwaysScrollableScrollPhysics(),
-              padding: const EdgeInsets.all(20),
+              padding: const EdgeInsets.fromLTRB(20, 18, 20, 25),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  // Page heading
                   Row(
                     children: [
                       const Expanded(
-                        child: Text(
-                          'Intelligent Support',
-                          style: TextStyle(
-                            color: supportWhite,
-                            fontSize: 25,
-                            fontWeight: FontWeight.bold,
-                          ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Support & Self-Care',
+                              style: TextStyle(
+                                color: supportDark,
+                                fontSize: 24,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            SizedBox(height: 5),
+                            Text(
+                              'A little time for yourself matters 🌷',
+                              style: TextStyle(
+                                color: supportMuted,
+                                fontSize: 12,
+                              ),
+                            ),
+                          ],
                         ),
                       ),
-                      IconButton(
-                        onPressed: refreshHistory,
-                        icon: const Icon(
-                          Icons.refresh,
-                          color: supportCyan,
+                      Container(
+                        decoration: BoxDecoration(
+                          color: supportLavender,
+                          borderRadius: BorderRadius.circular(13),
+                        ),
+                        child: IconButton(
+                          onPressed: refreshHistory,
+                          icon: const Icon(
+                            Icons.refresh,
+                            color: supportPurple,
+                          ),
+                          tooltip: 'Refresh information',
                         ),
                       ),
                     ],
                   ),
 
-                  const SizedBox(height: 5),
-
-                  const Text(
-                    'Support suggestions based on your saved assessments.',
-                    style: TextStyle(
-                      color: supportMuted,
-                      fontSize: 13,
-                    ),
-                  ),
-
-                  const SizedBox(height: 22),
+                  const SizedBox(height: 23),
 
                   // Emotion-based support
-                  Container(
-                    width: double.infinity,
-                    padding: const EdgeInsets.all(22),
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        colors: [
-                          (support['color'] as Color)
-                              .withValues(alpha: 0.65),
-                          supportPurple,
-                          const Color(0xFF29235C),
-                        ],
-                      ),
-                      borderRadius: BorderRadius.circular(24),
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Icon(
-                          support['icon'] as IconData,
-                          color: Colors.white,
-                          size: 32,
-                        ),
-                        const SizedBox(height: 18),
-                        Text(
-                          'Latest expression: $latestEmotion',
-                          style: const TextStyle(
-                            color: Colors.white70,
-                            fontSize: 13,
-                          ),
-                        ),
-                        const SizedBox(height: 10),
-                        Text(
-                          support['title'] as String,
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 22,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                        const SizedBox(height: 12),
-                        Text(
-                          support['message'] as String,
-                          style: const TextStyle(
-                            color: Colors.white,
-                            height: 1.6,
-                            fontSize: 14,
-                          ),
-                        ),
-                      ],
-                    ),
+                  buildEmotionBanner(
+                    latestEmotion,
+                    support,
                   ),
 
-                  const SizedBox(height: 28),
+                  const SizedBox(height: 27),
 
-                  // Combined assessment information
+                  // Combined assessment overview
                   buildCombinedAssessment(data),
 
-                  const SizedBox(height: 10),
+                  const SizedBox(height: 8),
 
                   // Questionnaire-based support
-                  buildQuestionnaireSupport(data.questionnaires),
+                  buildQuestionnaireSupport(
+                    data.questionnaires,
+                  ),
 
-                  const SizedBox(height: 15),
+                  const SizedBox(height: 12),
 
-                  const Text(
+                  // Recommended activities
+                  sectionTitle(
                     'Recommended Activities ✨',
-                    style: TextStyle(
-                      color: supportWhite,
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold,
-                    ),
+                    'Explore activities suggested from your latest emotion record. Tap an activity to see how to try it.',
                   ),
-
-                  const SizedBox(height: 6),
-
-                  const Text(
-                    'Activities suggested from your latest emotion record.',
-                    style: TextStyle(
-                      color: supportMuted,
-                      fontSize: 12,
-                    ),
-                  ),
-
-                  const SizedBox(height: 16),
 
                   ...activities.map((activity) {
-                    return activityCard(
+                    return buildActivityCard(
                       title: activity[0] as String,
                       subtitle: activity[1] as String,
                       icon: activity[2] as IconData,
@@ -813,17 +1207,17 @@ class _PersonalizedSupportPageState
                     );
                   }),
 
-                  const SizedBox(height: 20),
+                  const SizedBox(height: 10),
 
                   // Affirmation
                   Container(
                     width: double.infinity,
-                    padding: const EdgeInsets.all(22),
+                    padding: const EdgeInsets.all(23),
                     decoration: BoxDecoration(
-                      color: supportPanel,
+                      color: supportLavender,
                       borderRadius: BorderRadius.circular(22),
                       border: Border.all(
-                        color: supportPurple.withValues(alpha: 0.35),
+                        color: const Color(0xFFE2DDF5),
                       ),
                     ),
                     child: Column(
@@ -831,13 +1225,13 @@ class _PersonalizedSupportPageState
                         const Icon(
                           Icons.format_quote,
                           color: supportOrange,
-                          size: 36,
+                          size: 37,
                         ),
                         const SizedBox(height: 8),
                         const Text(
                           'A Thought for You',
                           style: TextStyle(
-                            color: supportWhite,
+                            color: supportDark,
                             fontSize: 18,
                             fontWeight: FontWeight.bold,
                           ),
@@ -856,121 +1250,22 @@ class _PersonalizedSupportPageState
                     ),
                   ),
 
-                  const SizedBox(height: 20),
+                  const SizedBox(height: 22),
 
-                  // Journal
-                  SizedBox(
-                    width: double.infinity,
-                    child: ElevatedButton.icon(
-                      onPressed: openJournal,
-                      icon: const Icon(Icons.edit_note),
-                      label: const Text('Write in My Mood Journal'),
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: supportPurple,
-                        foregroundColor: Colors.white,
-                        padding: const EdgeInsets.all(16),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(14),
-                        ),
-                      ),
-                    ),
-                  ),
+                  // Mood journal
+                  buildJournalButton(),
 
-                  const SizedBox(height: 20),
+                  const SizedBox(height: 18),
 
-                  Container(
-                    padding: const EdgeInsets.all(14),
-                    decoration: BoxDecoration(
-                      color: supportPanel,
-                      borderRadius: BorderRadius.circular(14),
-                    ),
-                    child: const Text(
-                      'Important: Facial and voice emotion predictions '
-                      'are experimental estimates. Questionnaire scores '
-                      'are self-reported information. Clinical measurements '
-                      'are displayed as recorded and are not used to diagnose '
-                      'emotional or mental-health conditions. These activities '
-                      'are general well-being suggestions.',
-                      style: TextStyle(
-                        color: supportMuted,
-                        fontSize: 11,
-                        height: 1.6,
-                      ),
-                    ),
-                  ),
+                  // Disclaimer
+                  buildDisclaimer(),
 
-                  const SizedBox(height: 20),
+                  const SizedBox(height: 15),
                 ],
               ),
             ),
           );
         },
-      ),
-    );
-  }
-
-  Widget activityCard({
-    required String title,
-    required String subtitle,
-    required IconData icon,
-    required Color color,
-  }) {
-    return InkWell(
-      borderRadius: BorderRadius.circular(18),
-      onTap: () => openActivity(title, subtitle),
-      child: Container(
-        margin: const EdgeInsets.only(bottom: 13),
-        padding: const EdgeInsets.all(17),
-        decoration: BoxDecoration(
-          color: supportPanel,
-          borderRadius: BorderRadius.circular(18),
-          border: Border.all(
-            color: color.withValues(alpha: 0.22),
-          ),
-        ),
-        child: Row(
-          children: [
-            CircleAvatar(
-              radius: 26,
-              backgroundColor: color.withValues(alpha: 0.16),
-              child: Icon(
-                icon,
-                color: color,
-                size: 26,
-              ),
-            ),
-            const SizedBox(width: 15),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    title,
-                    style: const TextStyle(
-                      color: supportWhite,
-                      fontSize: 15,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  const SizedBox(height: 6),
-                  Text(
-                    subtitle,
-                    style: const TextStyle(
-                      color: supportMuted,
-                      fontSize: 12,
-                      height: 1.5,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            Icon(
-              Icons.arrow_forward_ios,
-              color: color,
-              size: 16,
-            ),
-          ],
-        ),
       ),
     );
   }

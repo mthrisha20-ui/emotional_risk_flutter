@@ -1,0 +1,1148 @@
+[ +778 ms] Artifact Instance of 'MaterialFonts' is not required, skipping update.
+[   +1 ms] Artifact Instance of 'GradleWrapper' is not required, skipping update.
+[        ] Artifact Instance of 'AndroidGenSnapshotArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'AndroidInternalBuildArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'IOSEngineArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'FlutterWebSdk' is not required, skipping update.
+[        ] Artifact Instance of 'LegacyCanvasKitRemover' is not required, skipping update.
+[        ] Artifact Instance of 'FlutterSdk' is not required, skipping update.
+[        ] Artifact Instance of 'WindowsEngineArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'MacOSEngineArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'LinuxEngineArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'LinuxFuchsiaSDKArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'MacOSFuchsiaSDKArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'FlutterRunnerSDKArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'FlutterRunnerDebugSymbols' is not required, skipping update.
+[        ] Artifact Instance of 'IosUsbArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'IosUsbArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'IosUsbArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'IosUsbArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'IosUsbArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'IosUsbArtifacts' is not required, skipping update.
+[   +1 ms] Artifact Instance of 'FontSubsetArtifacts' is not required, skipping update.
+[   +2 ms] Artifact Instance of 'PubDependencies' is not required, skipping update.
+[   +8 ms] executing: [D:\Development\flutter\flutter/] git -c log.showSignature=false log HEAD -n 1 --pretty=format:%ad --date=iso
+[ +403 ms] Exit code 0 from: git -c log.showSignature=false log HEAD -n 1 --pretty=format:%ad --date=iso
+[        ] 2026-10-29 10:10:20 -0400
+[  +51 ms] Artifact Instance of 'AndroidGenSnapshotArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'AndroidInternalBuildArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'IOSEngineArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'FlutterWebSdk' is not required, skipping update.
+[        ] Artifact Instance of 'FlutterEngineStamp' is not required, skipping update.
+[        ] Artifact Instance of 'LegacyCanvasKitRemover' is not required, skipping update.
+[   +3 ms] Artifact Instance of 'WindowsEngineArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'MacOSEngineArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'LinuxEngineArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'LinuxFuchsiaSDKArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'MacOSFuchsiaSDKArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'FlutterRunnerSDKArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'FlutterRunnerDebugSymbols' is not required, skipping update.
+[  +99 ms] executing: D:\Users\CHANDRU\AppData\Local\Programs\platform-tools\adb.exe devices -l
+[ +343 ms] List of devices attached
+           emulator-5554          device product:sdk_gphone64_x86_64 model:sdk_gphone64_x86_64 device:emu64xa transport_id:7
+[   +8 ms] D:\Users\CHANDRU\AppData\Local\Programs\platform-tools\adb.exe -s emulator-5554 shell getprop
+[ +954 ms] Artifact Instance of 'AndroidInternalBuildArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'IOSEngineArtifacts' is not required, skipping update.
+[   +3 ms] Artifact Instance of 'FlutterEngineStamp' is not required, skipping update.
+[  +10 ms] Artifact Instance of 'MacOSEngineArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'LinuxEngineArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'LinuxFuchsiaSDKArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'MacOSFuchsiaSDKArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'FlutterRunnerSDKArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'FlutterRunnerDebugSymbols' is not required, skipping update.
+[ +253 ms] Skipping pub get: version match.
+[ +257 ms] Found plugin tflite_flutter at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\tflite_flutter-0.12.1\
+[  +30 ms] Found plugin shared_preferences at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\shared_preferences-2.5.6\
+[   +7 ms] Found plugin shared_preferences_windows at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\shared_preferences_windows-2.4.1\
+[  +13 ms] Found plugin path_provider_windows at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\path_provider_windows-2.3.0\
+[  +22 ms] Found plugin shared_preferences_web at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\shared_preferences_web-2.4.3\
+[  +17 ms] Found plugin shared_preferences_linux at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\shared_preferences_linux-2.4.1\
+[   +7 ms] Found plugin path_provider_linux at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\path_provider_linux-2.2.2\
+[  +13 ms] Found plugin shared_preferences_foundation at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\shared_preferences_foundation-2.5.7\
+[   +7 ms] Found plugin shared_preferences_android at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\shared_preferences_android-2.5.5\
+[   +8 ms] Found plugin jni at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\jni-1.1.2\
+[  +22 ms] Found plugin record at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\record-7.2.0\
+[   +6 ms] Found plugin record_windows at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\record_windows-2.4.0\
+[  +11 ms] Found plugin record_web at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\record_web-2.2.0\
+[   +5 ms] Found plugin record_linux at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\record_linux-2.2.0\
+[   +5 ms] Found plugin record_darwin at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\record_darwin-2.0.0\
+[   +6 ms] Found plugin record_android at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\record_android-2.3.0\
+[   +7 ms] Found plugin printing at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\printing-5.15.1\
+[  +67 ms] Found plugin path_provider at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\path_provider-2.1.6\
+[   +3 ms] Found plugin path_provider_foundation at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\path_provider_foundation-2.6.0\
+[  +40 ms] Found plugin path_provider_android at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\path_provider_android-2.3.1\
+[   +4 ms] Found plugin jni_flutter at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\jni_flutter-1.0.4+1\
+[   +6 ms] Found plugin google_mlkit_face_detection at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\google_mlkit_face_detection-0.13.2\
+[   +6 ms] Found plugin google_mlkit_commons at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\google_mlkit_commons-0.11.1\
+[   +5 ms] Found plugin flutter_secure_storage at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\flutter_secure_storage-11.2.0\
+[   +7 ms] Found plugin flutter_secure_storage_windows at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\flutter_secure_storage_windows-4.2.2\
+[  +21 ms] Found plugin flutter_secure_storage_web at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\flutter_secure_storage_web-2.1.1\
+[   +4 ms] Found plugin flutter_secure_storage_linux at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\flutter_secure_storage_linux-3.0.3\
+[   +5 ms] Found plugin flutter_secure_storage_darwin at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\flutter_secure_storage_darwin-0.4.3\
+[  +16 ms] Found plugin camera at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\camera-0.12.2\
+[   +2 ms] Found plugin flutter_plugin_android_lifecycle at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\flutter_plugin_android_lifecycle-2.0.35\
+[   +4 ms] Found plugin camera_web at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\camera_web-0.3.6\
+[  +15 ms] Found plugin camera_avfoundation at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\camera_avfoundation-0.11.1\
+[   +5 ms] Found plugin camera_android_camerax at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\camera_android_camerax-0.7.6+1\
+[   +5 ms] Found plugin audioplayers at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\audioplayers-6.8.1\
+[  +17 ms] Found plugin audioplayers_windows at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\audioplayers_windows-4.4.1\
+[   +8 ms] Found plugin audioplayers_web at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\audioplayers_web-5.3.0\
+[   +4 ms] Found plugin audioplayers_linux at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\audioplayers_linux-4.3.0\
+[   +3 ms] Found plugin audioplayers_darwin at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\audioplayers_darwin-6.5.0\
+[   +4 ms] Found plugin audioplayers_android at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\audioplayers_android-5.3.0\
+[  +79 ms] Found plugin tflite_flutter at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\tflite_flutter-0.12.1\
+[  +12 ms] Found plugin shared_preferences at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\shared_preferences-2.5.6\
+[   +4 ms] Found plugin shared_preferences_windows at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\shared_preferences_windows-2.4.1\
+[   +6 ms] Found plugin path_provider_windows at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\path_provider_windows-2.3.0\
+[  +13 ms] Found plugin shared_preferences_web at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\shared_preferences_web-2.4.3\
+[   +9 ms] Found plugin shared_preferences_linux at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\shared_preferences_linux-2.4.1\
+[   +3 ms] Found plugin path_provider_linux at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\path_provider_linux-2.2.2\
+[   +6 ms] Found plugin shared_preferences_foundation at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\shared_preferences_foundation-2.5.7\
+[   +4 ms] Found plugin shared_preferences_android at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\shared_preferences_android-2.5.5\
+[   +4 ms] Found plugin jni at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\jni-1.1.2\
+[  +12 ms] Found plugin record at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\record-7.2.0\
+[   +3 ms] Found plugin record_windows at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\record_windows-2.4.0\
+[   +9 ms] Found plugin record_web at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\record_web-2.2.0\
+[   +5 ms] Found plugin record_linux at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\record_linux-2.2.0\
+[   +5 ms] Found plugin record_darwin at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\record_darwin-2.0.0\
+[   +4 ms] Found plugin record_android at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\record_android-2.3.0\
+[   +5 ms] Found plugin printing at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\printing-5.15.1\
+[  +52 ms] Found plugin path_provider at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\path_provider-2.1.6\
+[   +5 ms] Found plugin path_provider_foundation at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\path_provider_foundation-2.6.0\
+[  +33 ms] Found plugin path_provider_android at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\path_provider_android-2.3.1\
+[   +4 ms] Found plugin jni_flutter at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\jni_flutter-1.0.4+1\
+[   +5 ms] Found plugin google_mlkit_face_detection at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\google_mlkit_face_detection-0.13.2\
+[   +5 ms] Found plugin google_mlkit_commons at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\google_mlkit_commons-0.11.1\
+[   +6 ms] Found plugin flutter_secure_storage at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\flutter_secure_storage-11.2.0\
+[   +6 ms] Found plugin flutter_secure_storage_windows at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\flutter_secure_storage_windows-4.2.2\
+[  +17 ms] Found plugin flutter_secure_storage_web at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\flutter_secure_storage_web-2.1.1\
+[   +4 ms] Found plugin flutter_secure_storage_linux at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\flutter_secure_storage_linux-3.0.3\
+[   +7 ms] Found plugin flutter_secure_storage_darwin at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\flutter_secure_storage_darwin-0.4.3\
+[  +21 ms] Found plugin camera at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\camera-0.12.2\
+[   +5 ms] Found plugin flutter_plugin_android_lifecycle at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\flutter_plugin_android_lifecycle-2.0.35\
+[   +5 ms] Found plugin camera_web at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\camera_web-0.3.6\
+[  +17 ms] Found plugin camera_avfoundation at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\camera_avfoundation-0.11.1\
+[   +5 ms] Found plugin camera_android_camerax at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\camera_android_camerax-0.7.6+1\
+[   +5 ms] Found plugin audioplayers at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\audioplayers-6.8.1\
+[  +16 ms] Found plugin audioplayers_windows at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\audioplayers_windows-4.4.1\
+[   +7 ms] Found plugin audioplayers_web at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\audioplayers_web-5.3.0\
+[   +5 ms] Found plugin audioplayers_linux at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\audioplayers_linux-4.3.0\
+[   +4 ms] Found plugin audioplayers_darwin at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\audioplayers_darwin-6.5.0\
+[   +4 ms] Found plugin audioplayers_android at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\audioplayers_android-5.3.0\
+[  +26 ms] Skipping generating web_plugin_registrant.dart because it is up-to-date.
+[ +135 ms] Found plugin tflite_flutter at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\tflite_flutter-0.12.1\
+[  +17 ms] Found plugin shared_preferences at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\shared_preferences-2.5.6\
+[   +5 ms] Found plugin shared_preferences_windows at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\shared_preferences_windows-2.4.1\
+[  +10 ms] Found plugin path_provider_windows at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\path_provider_windows-2.3.0\
+[  +16 ms] Found plugin shared_preferences_web at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\shared_preferences_web-2.4.3\
+[  +12 ms] Found plugin shared_preferences_linux at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\shared_preferences_linux-2.4.1\
+[   +5 ms] Found plugin path_provider_linux at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\path_provider_linux-2.2.2\
+[  +11 ms] Found plugin shared_preferences_foundation at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\shared_preferences_foundation-2.5.7\
+[   +4 ms] Found plugin shared_preferences_android at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\shared_preferences_android-2.5.5\
+[   +5 ms] Found plugin jni at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\jni-1.1.2\
+[  +16 ms] Found plugin record at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\record-7.2.0\
+[   +4 ms] Found plugin record_windows at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\record_windows-2.4.0\
+[   +8 ms] Found plugin record_web at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\record_web-2.2.0\
+[   +5 ms] Found plugin record_linux at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\record_linux-2.2.0\
+[   +2 ms] Found plugin record_darwin at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\record_darwin-2.0.0\
+[   +5 ms] Found plugin record_android at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\record_android-2.3.0\
+[   +5 ms] Found plugin printing at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\printing-5.15.1\
+[  +64 ms] Found plugin path_provider at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\path_provider-2.1.6\
+[   +3 ms] Found plugin path_provider_foundation at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\path_provider_foundation-2.6.0\
+[  +27 ms] Found plugin path_provider_android at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\path_provider_android-2.3.1\
+[   +3 ms] Found plugin jni_flutter at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\jni_flutter-1.0.4+1\
+[   +3 ms] Found plugin google_mlkit_face_detection at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\google_mlkit_face_detection-0.13.2\
+[   +3 ms] Found plugin google_mlkit_commons at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\google_mlkit_commons-0.11.1\
+[   +4 ms] Found plugin flutter_secure_storage at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\flutter_secure_storage-11.2.0\
+[   +4 ms] Found plugin flutter_secure_storage_windows at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\flutter_secure_storage_windows-4.2.2\
+[  +15 ms] Found plugin flutter_secure_storage_web at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\flutter_secure_storage_web-2.1.1\
+[   +3 ms] Found plugin flutter_secure_storage_linux at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\flutter_secure_storage_linux-3.0.3\
+[   +4 ms] Found plugin flutter_secure_storage_darwin at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\flutter_secure_storage_darwin-0.4.3\
+[  +20 ms] Found plugin camera at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\camera-0.12.2\
+[   +4 ms] Found plugin flutter_plugin_android_lifecycle at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\flutter_plugin_android_lifecycle-2.0.35\
+[   +3 ms] Found plugin camera_web at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\camera_web-0.3.6\
+[  +12 ms] Found plugin camera_avfoundation at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\camera_avfoundation-0.11.1\
+[   +4 ms] Found plugin camera_android_camerax at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\camera_android_camerax-0.7.6+1\
+[   +4 ms] Found plugin audioplayers at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\audioplayers-6.8.1\
+[  +16 ms] Found plugin audioplayers_windows at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\audioplayers_windows-4.4.1\
+[   +5 ms] Found plugin audioplayers_web at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\audioplayers_web-5.3.0\
+[   +4 ms] Found plugin audioplayers_linux at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\audioplayers_linux-4.3.0\
+[   +5 ms] Found plugin audioplayers_darwin at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\audioplayers_darwin-6.5.0\
+[   +2 ms] Found plugin audioplayers_android at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\audioplayers_android-5.3.0\
+[  +15 ms] Generating D:\emotional_risk_flutter\android\app\src\main\java\io\flutter\plugins\GeneratedPluginRegistrant.java
+[   +5 ms] Skipping generating GeneratedPluginRegistrant.java because it is up-to-date.
+[  +12 ms] Skipping generating generated_plugin_registrant.h because it is up-to-date.
+[   +4 ms] Skipping generating generated_plugin_registrant.cc because it is up-to-date.
+[   +5 ms] Skipping generating generated_plugins.cmake because it is up-to-date.
+[   +4 ms] Skipping generating generated_plugin_registrant.h because it is up-to-date.
+[   +3 ms] Skipping generating generated_plugin_registrant.cc because it is up-to-date.
+[   +4 ms] Skipping generating generated_plugins.cmake because it is up-to-date.
+[   +9 ms] Skipping generating GeneratedPluginRegistrant.h because it is up-to-date.
+[   +4 ms] Skipping generating GeneratedPluginRegistrant.m because it is up-to-date.
+[   +5 ms] Skipping generating GeneratedPluginRegistrant.swift because it is up-to-date.
+[ +168 ms] ro.hardware = ranchu
+[ +186 ms] Initializing file store
+[  +16 ms] Skipping target: gen_localizations
+[   +3 ms] gen_dart_plugin_registrant: Starting due to {InvalidatedReasonKind.inputChanged: The following inputs have updated contents: D:\emotional_risk_flutter\.dart_tool\package_config.json,D:\emotional_risk_flutter\.dart_tool\flutter_build\dart_plugin_registrant.dart}
+[ +169 ms] Found plugin tflite_flutter at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\tflite_flutter-0.12.1\
+[  +17 ms] Found plugin shared_preferences at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\shared_preferences-2.5.6\
+[   +4 ms] Found plugin shared_preferences_windows at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\shared_preferences_windows-2.4.1\
+[   +9 ms] Found plugin path_provider_windows at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\path_provider_windows-2.3.0\
+[  +94 ms] Found plugin shared_preferences_web at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\shared_preferences_web-2.4.3\
+[  +11 ms] Found plugin shared_preferences_linux at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\shared_preferences_linux-2.4.1\
+[   +5 ms] Found plugin path_provider_linux at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\path_provider_linux-2.2.2\
+[   +8 ms] Found plugin shared_preferences_foundation at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\shared_preferences_foundation-2.5.7\
+[   +5 ms] Found plugin shared_preferences_android at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\shared_preferences_android-2.5.5\
+[   +5 ms] Found plugin jni at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\jni-1.1.2\
+[  +15 ms] Found plugin record at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\record-7.2.0\
+[   +7 ms] Found plugin record_windows at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\record_windows-2.4.0\
+[  +12 ms] Found plugin record_web at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\record_web-2.2.0\
+[   +5 ms] Found plugin record_linux at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\record_linux-2.2.0\
+[   +6 ms] Found plugin record_darwin at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\record_darwin-2.0.0\
+[  +26 ms] Found plugin record_android at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\record_android-2.3.0\
+[   +8 ms] Found plugin printing at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\printing-5.15.1\
+[  +69 ms] Found plugin path_provider at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\path_provider-2.1.6\
+[   +4 ms] Found plugin path_provider_foundation at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\path_provider_foundation-2.6.0\
+[  +29 ms] Found plugin path_provider_android at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\path_provider_android-2.3.1\
+[   +6 ms] Found plugin jni_flutter at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\jni_flutter-1.0.4+1\
+[   +3 ms] Found plugin google_mlkit_face_detection at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\google_mlkit_face_detection-0.13.2\
+[   +3 ms] Found plugin google_mlkit_commons at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\google_mlkit_commons-0.11.1\
+[   +4 ms] Found plugin flutter_secure_storage at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\flutter_secure_storage-11.2.0\
+[   +4 ms] Found plugin flutter_secure_storage_windows at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\flutter_secure_storage_windows-4.2.2\
+[  +16 ms] Found plugin flutter_secure_storage_web at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\flutter_secure_storage_web-2.1.1\
+[   +2 ms] Found plugin flutter_secure_storage_linux at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\flutter_secure_storage_linux-3.0.3\
+[   +4 ms] Found plugin flutter_secure_storage_darwin at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\flutter_secure_storage_darwin-0.4.3\
+[  +18 ms] Found plugin camera at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\camera-0.12.2\
+[   +4 ms] Found plugin flutter_plugin_android_lifecycle at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\flutter_plugin_android_lifecycle-2.0.35\
+[   +3 ms] Found plugin camera_web at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\camera_web-0.3.6\
+[  +14 ms] Found plugin camera_avfoundation at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\camera_avfoundation-0.11.1\
+[   +5 ms] Found plugin camera_android_camerax at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\camera_android_camerax-0.7.6+1\
+[   +5 ms] Found plugin audioplayers at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\audioplayers-6.8.1\
+[  +15 ms] Found plugin audioplayers_windows at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\audioplayers_windows-4.4.1\
+[   +6 ms] Found plugin audioplayers_web at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\audioplayers_web-5.3.0\
+[   +3 ms] Found plugin audioplayers_linux at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\audioplayers_linux-4.3.0\
+[   +3 ms] Found plugin audioplayers_darwin at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\audioplayers_darwin-6.5.0\
+[   +3 ms] Found plugin audioplayers_android at C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\audioplayers_android-5.3.0\
+[  +16 ms] Skipping generating dart_plugin_registrant.dart because it is up-to-date.
+[        ] gen_dart_plugin_registrant: Complete
+[   +2 ms] Skipping target: _composite
+[   +2 ms] complete
+[   +8 ms] Launching lib\main.dart on sdk gphone64 x86 64 in debug mode...
+[   +7 ms] D:\Development\flutter\flutter\bin\cache\dart-sdk\bin\dartaotruntime.exe D:\Development\flutter\flutter\bin\cache\dart-sdk\bin\snapshots\frontend_server_aot.dart.snapshot --sdk-root D:\Development\flutter\flutter\bin\cache\artifacts\engine\common\flutter_patched_sdk/ --incremental --target=flutter --experimental-emit-debug-metadata -DFLUTTER_BUILD_NAME=1.0.0 -DFLUTTER_BUILD_NUMBER=1 -DFLUTTER_VERSION=3.47.9 -DFLUTTER_CHANNEL=stable -DFLUTTER_GIT_URL=https://github.com/flutter/flutter.git -DFLUTTER_FRAMEWORK_REVISION=c197ca5199 -DFLUTTER_ENGINE_REVISION=89c39edfdf -DFLUTTER_DART_VERSION=3.13.7 --output-dill D:\Temp\flutter_tools.67e99732\flutter_tool.ddb13fce\app.dill --packages D:\emotional_risk_flutter\.dart_tool\package_config.json -Ddart.vm.profile=false -Ddart.vm.product=false --enable-asserts --track-widget-creation --filesystem-scheme org-dartlang-root --initialize-from-dill build\f3c3fe38d9eb7236aa3bbdf327b4eca0.cache.dill.track.dill --source file:///D:/emotional_risk_flutter/.dart_tool/flutter_build/dart_plugin_registrant.dart --source package:flutter/src/dart_plugin_registrant.dart -Dflutter.dart_plugin_registrant=file:///D:/emotional_risk_flutter/.dart_tool/flutter_build/dart_plugin_registrant.dart --verbosity=error --enable-experiment=alternative-invalidation-strategy
+[  +11 ms] executing: D:\Users\CHANDRU\AppData\Local\Programs\build-tools\37.0.0\aapt dump xmltree D:\emotional_risk_flutter\build\app\outputs\flutter-apk\app-debug.apk AndroidManifest.xml
+[ +180 ms] Exit code 0 from: D:\Users\CHANDRU\AppData\Local\Programs\build-tools\37.0.0\aapt dump xmltree D:\emotional_risk_flutter\build\app\outputs\flutter-apk\app-debug.apk AndroidManifest.xml
+[        ] N: android=http://schemas.android.com/apk/res/android
+             E: manifest (line=2)
+               A: android:versionCode(0x0101021b)=(type 0x10)0x1
+               A: android:versionName(0x0101021c)="1.0.0" (Raw: "1.0.0")
+               A: android:compileSdkVersion(0x01010572)=(type 0x10)0x24
+               A: android:compileSdkVersionCodename(0x01010573)="16" (Raw: "16")
+               A: package="com.example.emotional_risk_flutter" (Raw: "com.example.emotional_risk_flutter")
+               A: platformBuildVersionCode=(type 0x10)0x24
+               A: platformBuildVersionName=(type 0x10)0x10
+               E: uses-sdk (line=7)
+                 A: android:minSdkVersion(0x0101020c)=(type 0x10)0x18
+                 A: android:targetSdkVersion(0x01010270)=(type 0x10)0x24
+               E: uses-permission (line=15)
+                 A: android:name(0x01010003)="android.permission.INTERNET" (Raw: "android.permission.INTERNET")
+               E: uses-permission (line=17)
+                 A: android:name(0x01010003)="android.permission.CAMERA" (Raw: "android.permission.CAMERA")
+               E: uses-permission (line=18)
+                 A: android:name(0x01010003)="android.permission.RECORD_AUDIO" (Raw: "android.permission.RECORD_AUDIO")
+               E: uses-feature (line=19)
+                 A: android:name(0x01010003)="android.hardware.camera" (Raw: "android.hardware.camera")
+                 A: android:required(0x0101028e)=(type 0x12)0x0
+               E: uses-feature (line=22)
+                 A: android:name(0x01010003)="android.hardware.camera.any" (Raw: "android.hardware.camera.any")
+               E: uses-permission (line=24)
+                 A: android:name(0x01010003)="android.permission.WRITE_EXTERNAL_STORAGE" (Raw: "android.permission.WRITE_EXTERNAL_STORAGE")
+                 A: android:maxSdkVersion(0x01010271)=(type 0x10)0x1c
+               E: uses-permission (line=27)
+                 A: android:name(0x01010003)="android.permission.READ_EXTERNAL_STORAGE" (Raw: "android.permission.READ_EXTERNAL_STORAGE")
+               E: uses-permission (line=28)
+                 A: android:name(0x01010003)="android.permission.ACCESS_NETWORK_STATE" (Raw: "android.permission.ACCESS_NETWORK_STATE")
+               E: permission (line=30)
+                 A: android:name(0x01010003)="com.example.emotional_risk_flutter.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" (Raw: "com.example.emotional_risk_flutter.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION")
+                 A: android:protectionLevel(0x01010009)=(type 0x11)0x2
+               E: uses-permission (line=34)
+                 A: android:name(0x01010003)="com.example.emotional_risk_flutter.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" (Raw: "com.example.emotional_risk_flutter.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION")
+               E: uses-permission (line=35)
+                 A: android:name(0x01010003)="android.permission.READ_PHONE_STATE" (Raw: "android.permission.READ_PHONE_STATE")
+               E: application (line=37)
+                 A: android:label(0x01010001)="MindCare AI" (Raw: "MindCare AI")
+                 A: android:icon(0x01010002)=@0x7f0c0000
+                 A: android:name(0x01010003)="android.app.Application" (Raw: "android.app.Application")
+                 A: android:debuggable(0x0101000f)=(type 0x12)0xffffffff
+                 A: android:extractNativeLibs(0x010104ea)=(type 0x12)0x0
+                 A: android:usesCleartextTraffic(0x010104ec)=(type 0x12)0xffffffff
+                 A: android:appComponentFactory(0x0101057a)="androidx.core.app.CoreComponentFactory" (Raw: "androidx.core.app.CoreComponentFactory")
+                 E: activity (line=45)
+                   A: android:theme(0x01010000)=@0x7f0e00a2
+                   A: android:name(0x01010003)="com.example.emotional_risk_flutter.MainActivity" (Raw: "com.example.emotional_risk_flutter.MainActivity")
+                   A: android:exported(0x01010010)=(type 0x12)0xffffffff
+                   A: android:taskAffinity(0x01010012)="" (Raw: "")
+                   A: android:launchMode(0x0101001d)=(type 0x10)0x1
+                   A: android:configChanges(0x0101001f)=(type 0x11)0x40003fb4
+                   A: android:windowSoftInputMode(0x0101022b)=(type 0x11)0x10
+                   A: android:hardwareAccelerated(0x010102d3)=(type 0x12)0xffffffff
+                   E: meta-data (line=54)
+                     A: android:name(0x01010003)="io.flutter.embedding.android.NormalTheme" (Raw: "io.flutter.embedding.android.NormalTheme")
+                     A: android:resource(0x01010025)=@0x7f0e00a3
+                   E: intent-filter (line=58)
+                     E: action (line=59)
+                       A: android:name(0x01010003)="android.intent.action.MAIN" (Raw: "android.intent.action.MAIN")
+                     E: category (line=61)
+                       A: android:name(0x01010003)="android.intent.category.LAUNCHER" (Raw: "android.intent.category.LAUNCHER")
+                 E: meta-data (line=65)
+                   A: android:name(0x01010003)="flutterEmbedding" (Raw: "flutterEmbedding")
+                   A: android:value(0x01010024)=(type 0x10)0x2
+                 E: provider (line=69)
+                   A: android:name(0x01010003)="net.nfet.flutter.printing.PrintFileProvider" (Raw: "net.nfet.flutter.printing.PrintFileProvider")
+                   A: android:exported(0x01010010)=(type 0x12)0x0
+                   A: android:authorities(0x01010018)="com.example.emotional_risk_flutter.flutter.printing" (Raw: "com.example.emotional_risk_flutter.flutter.printing")
+                   A: android:grantUriPermissions(0x0101001b)=(type 0x12)0xffffffff
+                   E: meta-data (line=74)
+                     A: android:name(0x01010003)="android.support.FILE_PROVIDER_PATHS" (Raw: "android.support.FILE_PROVIDER_PATHS")
+                     A: android:resource(0x01010025)=@0x7f100000
+                 E: service (line=79)
+                   A: android:name(0x01010003)="androidx.camera.core.impl.MetadataHolderService" (Raw: "androidx.camera.core.impl.MetadataHolderService")
+                   A: android:enabled(0x0101000e)=(type 0x12)0x0
+                   A: android:exported(0x01010010)=(type 0x12)0x0
+                   E: meta-data (line=83)
+                     A: android:name(0x01010003)="androidx.camera.core.impl.MetadataHolderService.DEFAULT_CONFIG_PROVIDER" (Raw: "androidx.camera.core.impl.MetadataHolderService.DEFAULT_CONFIG_PROVIDER")
+                     A: android:value(0x01010024)="androidx.camera.camera2.Camera2Config$DefaultProvider" (Raw: "androidx.camera.camera2.Camera2Config$DefaultProvider")
+                 E: service (line=87)
+                   A: android:name(0x01010003)="com.google.mlkit.common.internal.MlKitComponentDiscoveryService" (Raw: "com.google.mlkit.common.internal.MlKitComponentDiscoveryService")
+                   A: android:exported(0x01010010)=(type 0x12)0x0
+                   A: android:directBootAware(0x01010505)=(type 0x12)0xffffffff
+                   E: meta-data (line=91)
+                     A: android:name(0x01010003)="com.google.firebase.components:com.google.mlkit.vision.face.internal.FaceRegistrar" (Raw: "com.google.firebase.components:com.google.mlkit.vision.face.internal.FaceRegistrar")
+                     A: android:value(0x01010024)="com.google.firebase.components.ComponentRegistrar" (Raw: "com.google.firebase.components.ComponentRegistrar")
+                   E: meta-data (line=94)
+                     A: android:name(0x01010003)="com.google.firebase.components:com.google.mlkit.vision.common.internal.VisionCommonRegistrar" (Raw: "com.google.firebase.components:com.google.mlkit.vision.common.internal.VisionCommonRegistrar")
+                     A: android:value(0x01010024)="com.google.firebase.components.ComponentRegistrar" (Raw: "com.google.firebase.components.ComponentRegistrar")
+                   E: meta-data (line=97)
+                     A: android:name(0x01010003)="com.google.firebase.components:com.google.mlkit.common.internal.CommonComponentRegistrar" (Raw: "com.google.firebase.components:com.google.mlkit.common.internal.CommonComponentRegistrar")
+                     A: android:value(0x01010024)="com.google.firebase.components.ComponentRegistrar" (Raw: "com.google.firebase.components.ComponentRegistrar")
+                 E: provider (line=102)
+                   A: android:name(0x01010003)="com.google.mlkit.common.internal.MlKitInitProvider" (Raw: "com.google.mlkit.common.internal.MlKitInitProvider")
+                   A: android:exported(0x01010010)=(type 0x12)0x0
+                   A: android:authorities(0x01010018)="com.example.emotional_risk_flutter.mlkitinitprovider" (Raw: "com.example.emotional_risk_flutter.mlkitinitprovider")
+                   A: android:initOrder(0x0101001a)=(type 0x10)0x63
+                 E: activity (line=108)
+                   A: android:theme(0x01010000)=@0x01030010
+                   A: android:name(0x01010003)="com.google.android.gms.common.api.GoogleApiActivity" (Raw: "com.google.android.gms.common.api.GoogleApiActivity")
+                   A: android:exported(0x01010010)=(type 0x12)0x0
+                 E: meta-data (line=113)
+                   A: android:name(0x01010003)="com.google.android.gms.version" (Raw: "com.google.android.gms.version")
+                   A: android:value(0x01010024)=@0x7f090004
+                 E: uses-library (line=117)
+                   A: android:name(0x01010003)="androidx.window.extensions" (Raw: "androidx.window.extensions")
+                   A: android:required(0x0101028e)=(type 0x12)0x0
+                 E: uses-library (line=120)
+                   A: android:name(0x01010003)="androidx.window.sidecar" (Raw: "androidx.window.sidecar")
+                   A: android:required(0x0101028e)=(type 0x12)0x0
+                 E: provider (line=124)
+                   A: android:name(0x01010003)="androidx.startup.InitializationProvider" (Raw: "androidx.startup.InitializationProvider")
+                   A: android:exported(0x01010010)=(type 0x12)0x0
+                   A: android:authorities(0x01010018)="com.example.emotional_risk_flutter.androidx-startup" (Raw: "com.example.emotional_risk_flutter.androidx-startup")
+                   E: meta-data (line=128)
+                     A: android:name(0x01010003)="androidx.emoji2.text.EmojiCompatInitializer" (Raw: "androidx.emoji2.text.EmojiCompatInitializer")
+                     A: android:value(0x01010024)="androidx.startup" (Raw: "androidx.startup")
+                   E: meta-data (line=131)
+                     A: android:name(0x01010003)="androidx.lifecycle.ProcessLifecycleInitializer" (Raw: "androidx.lifecycle.ProcessLifecycleInitializer")
+                     A: android:value(0x01010024)="androidx.startup" (Raw: "androidx.startup")
+                   E: meta-data (line=134)
+                     A: android:name(0x01010003)="androidx.profileinstaller.ProfileInstallerInitializer" (Raw: "androidx.profileinstaller.ProfileInstallerInitializer")
+                     A: android:value(0x01010024)="androidx.startup" (Raw: "androidx.startup")
+                 E: receiver (line=139)
+                   A: android:name(0x01010003)="androidx.profileinstaller.ProfileInstallReceiver" (Raw: "androidx.profileinstaller.ProfileInstallReceiver")
+                   A: android:permission(0x01010006)="android.permission.DUMP" (Raw: "android.permission.DUMP")
+                   A: android:enabled(0x0101000e)=(type 0x12)0xffffffff
+                   A: android:exported(0x01010010)=(type 0x12)0xffffffff
+                   A: android:directBootAware(0x01010505)=(type 0x12)0x0
+                   E: intent-filter (line=145)
+                     E: action (line=146)
+                       A: android:name(0x01010003)="androidx.profileinstaller.action.INSTALL_PROFILE" (Raw: "androidx.profileinstaller.action.INSTALL_PROFILE")
+                   E: intent-filter (line=148)
+                     E: action (line=149)
+                       A: android:name(0x01010003)="androidx.profileinstaller.action.SKIP_FILE" (Raw: "androidx.profileinstaller.action.SKIP_FILE")
+                   E: intent-filter (line=151)
+                     E: action (line=152)
+                       A: android:name(0x01010003)="androidx.profileinstaller.action.SAVE_PROFILE" (Raw: "androidx.profileinstaller.action.SAVE_PROFILE")
+                   E: intent-filter (line=154)
+                     E: action (line=155)
+                       A: android:name(0x01010003)="androidx.profileinstaller.action.BENCHMARK_OPERATION" (Raw: "androidx.profileinstaller.action.BENCHMARK_OPERATION")
+                 E: service (line=159)
+                   A: android:name(0x01010003)="com.google.android.datatransport.runtime.backends.TransportBackendDiscovery" (Raw: "com.google.android.datatransport.runtime.backends.TransportBackendDiscovery")
+                   A: android:exported(0x01010010)=(type 0x12)0x0
+                   E: meta-data (line=162)
+                     A: android:name(0x01010003)="backend:com.google.android.datatransport.cct.CctBackendFactory" (Raw: "backend:com.google.android.datatransport.cct.CctBackendFactory")
+                     A: android:value(0x01010024)="cct" (Raw: "cct")
+                 E: service (line=166)
+                   A: android:name(0x01010003)="com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService" (Raw: "com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService")
+                   A: android:permission(0x01010006)="android.permission.BIND_JOB_SERVICE" (Raw: "android.permission.BIND_JOB_SERVICE")
+                   A: android:exported(0x01010010)=(type 0x12)0x0
+                 E: receiver (line=172)
+                   A: android:name(0x01010003)="com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver" (Raw: "com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver")
+                   A: android:exported(0x01010010)=(type 0x12)0x0
+                 E: uses-native-library (line=179)
+                   A: android:name(0x01010003)="libOpenCL.so" (Raw: "libOpenCL.so")
+                   A: android:required(0x0101028e)=(type 0x12)0x0
+                 E: uses-native-library (line=182)
+                   A: android:name(0x01010003)="libOpenCL-car.so" (Raw: "libOpenCL-car.so")
+                   A: android:required(0x0101028e)=(type 0x12)0x0
+                 E: uses-native-library (line=185)
+                   A: android:name(0x01010003)="libOpenCL-pixel.so" (Raw: "libOpenCL-pixel.so")
+                   A: android:required(0x0101028e)=(type 0x12)0x0
+[   +6 ms] executing: D:\Users\CHANDRU\AppData\Local\Programs\platform-tools\adb.exe -s emulator-5554 shell -x logcat -v time -t 1
+[ +123 ms] <- compile package:emotional_risk_flutter/main.dart
+[+2957 ms] lib/main.dart:1:1: Error: Expected a declaration, but got '`'.
+[        ] ```
+[        ] ^
+[        ] lib/main.dart:1:2: Error: Expected a declaration, but got '`'.
+[        ] ```
+[        ]  ^
+[        ] lib/main.dart:1:3: Error: Expected a declaration, but got '`'.
+[        ] ```
+[        ]   ^
+[+1108 ms] --------- beginning of main
+           12-07 07:33:14.085 I/droid.bluetooth( 4570): Background concurrent mark compact GC freed 2398KB AllocSpace bytes, 8(224KB) LOS objects, 49% free, 2098KB/4197KB, paused 19.576ms,139.832ms total 2.308s
+[ +326 ms] executing: D:\Users\CHANDRU\AppData\Local\Programs\platform-tools\adb.exe version
+[ +568 ms] Android Debug Bridge version 1.0.41
+           Version 37.0.1-15733141
+           Installed as D:\Users\CHANDRU\AppData\Local\Programs\platform-tools\adb.exe
+           Running on Windows 10.0.26100
+[   +2 ms] executing: D:\Users\CHANDRU\AppData\Local\Programs\platform-tools\adb.exe start-server
+[ +507 ms] Building APK
+[  +15 ms] executing: D:\Development\Android Studio\jbr\bin\java -version
+[ +473 ms] Exit code 0 from: D:\Development\Android Studio\jbr\bin\java -version
+[        ] openjdk version "25.0.4" 2026-07-21
+           OpenJDK Runtime Environment (build 25.0.4+-16339643-b508.27)
+           OpenJDK 64-Bit Server VM (build 25.0.4+-16339643-b508.27, mixed mode)
+[  +14 ms] Top-level Gradle build file not found, skipping migration of task "clean".
+[   +5 ms] executing: D:\Development\Android Studio\jbr\bin\java --version
+[ +455 ms] Exit code 0 from: D:\Development\Android Studio\jbr\bin\java --version
+[        ] openjdk 25.0.4 2026-07-21
+           OpenJDK Runtime Environment (build 25.0.4+-16339643-b508.27)
+           OpenJDK 64-Bit Server VM (build 25.0.4+-16339643-b508.27, mixed mode)
+[   +1 ms] Version of Java is different than impacted version, no migration attempted.
+[   +5 ms] CMake project not found, skipping support Android 15 16k page size migration.
+[   +5 ms] The developer has already configured the Built-In Kotlin flag, skipping migration.
+[   +4 ms] The developer has already configured the new DSL flag, skipping migration.
+[   +7 ms] Using gradle from D:\emotional_risk_flutter\android\gradlew.bat.
+[  +25 ms] LocalFile: 'D:\emotional_risk_flutter\android\build.gradle.kts' doesn't provide an AGP version. Checking settings.
+[   +2 ms] LocalFile: 'D:\emotional_risk_flutter\android\settings.gradle.kts' provides AGP version: 9.1.0
+[  +57 ms] Running Gradle task 'assembleDebug'...
+[   +3 ms] executing: [D:\emotional_risk_flutter\android/] D:\emotional_risk_flutter\android\gradlew.bat --full-stacktrace --info -Pverbose=true -Ptarget-platform=android-x64 -Ptarget=D:\emotional_risk_flutter\lib\main.dart -Pbase-application-name=android.app.Application -Pdart-defines=RkxVVFRFUl9CVUlMRF9OQU1FPTEuMC4w,RkxVVFRFUl9CVUlMRF9OVU1CRVI9MQ==,RkxVVFRFUl9WRVJTSU9OPTMuNDcuOQ==,RkxVVFRFUl9DSEFOTkVMPXN0YWJsZQ==,RkxVVFRFUl9HSVRfVVJMPWh0dHBzOi8vZ2l0aHViLmNvbS9mbHV0dGVyL2ZsdXR0ZXIuZ2l0,RkxVVFRFUl9GUkFNRVdPUktfUkVWSVNJT049YzE5N2NhNTE5OQ==,RkxVVFRFUl9FTkdJTkVfUkVWSVNJT049ODljMzllZGZkZg==,RkxVVFRFUl9EQVJUX1ZFUlNJT049My4xMy43 -Pdart-obfuscation=false -Ptrack-widget-creation=true -Ptree-shake-icons=false -Pfilesystem-scheme=org-dartlang-root -Pflutter.androidSdkRoot=D:\Users\CHANDRU\AppData\Local\Programs -Pflutter.installedNdkVersions=28.2.13676358 -Pflutter.sdkManagerPath=D:\Users\CHANDRU\AppData\Local\Programs\cmdline-tools\latest\bin\sdkmanager.bat assembleDebug
+[+1880 ms] WARNING: A restricted method in java.lang.System has been called
+[   +3 ms] WARNING: java.lang.System::load has been called by net.rubygrapefruit.platform.internal.NativeLibraryLoader in an unnamed module (file:/D:/Gradle/wrapper/dists/gradle-9.3.1-all/zyq40ilt0oscfgroa9squh5e/gradle-9.3.1/lib/native-platform-0.22-milestone-29.jar)
+[        ] WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+[        ] WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+[  +14 ms] Initialized native services in: D:\Gradle\native
+[   +7 ms] Initialized jansi services in: D:\Gradle\native
+[ +160 ms] Welcome to Gradle 9.3.1!
+[        ] Here are the highlights of this release:
+[        ]  - Test reporting improvements
+[        ]  - Error and warning improvements
+[        ]  - Build authoring improvements
+[        ] For more details see https://docs.gradle.org/9.3.1/release-notes.html
+[ +597 ms] The client will now receive all logging from the daemon (pid: 22292). The daemon log file: D:\Gradle\daemon\9.3.1\daemon-22292.out.log
+[        ] Starting 2nd build in daemon [uptime: 2 mins 20.209 secs, performance: 99%, GC rate: 0.00/s, heap usage: 0% of 8 GiB, non-heap usage: 3% of 4 GiB]
+[        ] Using 12 worker leases.
+[        ] Operational build model parameters: {requiresToolingModels=false, parallelProjectExecution=false, configureOnDemand=false, configurationCache=false, configurationCacheParallelStore=false, configurationCacheParallelLoad=true, isolatedProjects=false, parallelProjectConfiguration=false, intermediateModelCache=false, parallelToolingApiActions=false, invalidateCoupledProjects=false, modelAsProjectDependency=false, resilientModelBuilding=false}
+[  +97 ms] Now considering [D:\emotional_risk_flutter\android, D:\Development\flutter\flutter\packages\flutter_tools\gradle] as hierarchies to watch
+[        ] Watching the file system is configured to be enabled if available
+[        ] File system watching is active
+[  +99 ms] Starting Build
+[        ] Now considering [D:\Development\flutter\flutter\packages\flutter_tools\gradle, D:\emotional_risk_flutter\android] as hierarchies to watch
+[ +401 ms] > Configure project :gradle
+[        ] Evaluating project ':gradle' using build file 'D:\Development\flutter\flutter\packages\flutter_tools\gradle\build.gradle.kts'.
+[        ] Resolved plugin [id: 'org.gradle.java-gradle-plugin']
+[        ] Resolved plugin [id: 'org.gradle.groovy']
+[        ] Resolved plugin [id: 'org.gradle.kotlin.kotlin-dsl', version: '6.4.2']
+[        ] Resolved plugin [id: 'org.jetbrains.kotlin.jvm', version: '2.2.20']
+[        ] Build e2d3162f-3247-4130-9e50-32ef71418983 is started
+[        ] Using Kotlin Gradle Plugin gradle813 variant
+[        ] kotlin scripting plugin: created the scripting discovery configuration: kotlinScriptDef
+[        ] kotlin scripting plugin: created the scripting discovery configuration: testKotlinScriptDef
+[        ] file or directory 'D:\Development\flutter\flutter\packages\flutter_tools\gradle\src\main\java', not found
+[        ] Resolved plugin [id: 'dev.flutter.flutter-plugin-loader', version: '1.0.0']
+[        ] Resolved plugin [id: 'com.android.application', version: '9.1.0', apply: false]
+[        ] Resolved plugin [id: 'org.jetbrains.kotlin.android', version: '2.4.0', apply: false]
+[  +94 ms] Resolve mutations for :gradle:checkKotlinGradlePluginConfigurationErrors (Thread[#255,Execution worker,5,main]) started.
+[        ] :gradle:checkKotlinGradlePluginConfigurationErrors (Thread[#255,Execution worker,5,main]) started.
+[        ] > Task :gradle:checkKotlinGradlePluginConfigurationErrors SKIPPED
+[        ] Skipping task ':gradle:checkKotlinGradlePluginConfigurationErrors' as task onlyIf 'errorDiagnostics are present' is false.
+[        ] Resolve mutations for :gradle:compileKotlin (Thread[#255,Execution worker,5,main]) started.
+[        ] :gradle:compileKotlin (Thread[#255,Execution worker,5,main]) started.
+[  +97 ms] > Task :gradle:compileKotlin UP-TO-DATE
+[        ] Caching disabled for task ':gradle:compileKotlin' because:
+[        ]   Build cache is disabled
+[        ] Skipping task ':gradle:compileKotlin' as it is up-to-date.
+[        ] Resolve mutations for :gradle:compileJava (Thread[#255,Execution worker,5,main]) started.
+[        ] :gradle:compileJava (Thread[#255,Execution worker,5,main]) started.
+[        ] > Task :gradle:compileJava NO-SOURCE
+[        ] Skipping task ':gradle:compileJava' as it has no source files and no previous output files.
+[        ] Resolve mutations for :gradle:compileGroovy (Thread[#255,Execution worker,5,main]) started.
+[        ] :gradle:compileGroovy (Thread[#259,Execution worker Thread 5,5,main]) started.
+[        ] > Task :gradle:compileGroovy NO-SOURCE
+[        ] Skipping task ':gradle:compileGroovy' as it has no source files and no previous output files.
+[        ] Resolve mutations for :gradle:pluginDescriptors (Thread[#259,Execution worker Thread 5,5,main]) started.
+[        ] :gradle:pluginDescriptors (Thread[#259,Execution worker Thread 5,5,main]) started.
+[        ] > Task :gradle:pluginDescriptors UP-TO-DATE
+[        ] Caching disabled for task ':gradle:pluginDescriptors' because:
+[        ]   Build cache is disabled
+[        ]   Not worth caching
+[        ] Skipping task ':gradle:pluginDescriptors' as it is up-to-date.
+[        ] Resolve mutations for :gradle:processResources (Thread[#259,Execution worker Thread 5,5,main]) started.
+[        ] :gradle:processResources (Thread[#259,Execution worker Thread 5,5,main]) started.
+[        ] > Task :gradle:processResources UP-TO-DATE
+[        ] Caching disabled for task ':gradle:processResources' because:
+[        ]   Build cache is disabled
+[        ]   Not worth caching
+[        ] Skipping task ':gradle:processResources' as it is up-to-date.
+[        ] Resolve mutations for :gradle:classes (Thread[#259,Execution worker Thread 5,5,main]) started.
+[        ] :gradle:classes (Thread[#259,Execution worker Thread 5,5,main]) started.
+[        ] > Task :gradle:classes UP-TO-DATE
+[        ] Skipping task ':gradle:classes' as it has no actions.
+[        ] Resolve mutations for :gradle:jar (Thread[#259,Execution worker Thread 5,5,main]) started.
+[        ] :gradle:jar (Thread[#261,Execution worker Thread 7,5,main]) started.
+[        ] > Task :gradle:jar UP-TO-DATE
+[        ] Caching disabled for task ':gradle:jar' because:
+[        ]   Build cache is disabled
+[        ]   Not worth caching
+[        ] Skipping task ':gradle:jar' as it is up-to-date.
+[ +193 ms] Settings evaluated using settings file 'D:\emotional_risk_flutter\android\settings.gradle.kts'.
+[  +99 ms] Projects loaded. Root project using build file 'D:\emotional_risk_flutter\android\build.gradle.kts'.
+[        ] Included projects: [root project 'android', project ':app', project ':audioplayers_android', project ':camera_android_camerax', project ':flutter_plugin_android_lifecycle', project ':flutter_secure_storage', project ':google_mlkit_commons', project ':google_mlkit_face_detection', project ':jni', project ':jni_flutter', project ':printing', project ':record_android', project ':shared_preferences_android', project ':tflite_flutter']
+[ +199 ms] > Configure project :app
+[        ] Evaluating project ':app' using build file 'D:\emotional_risk_flutter\android\app\build.gradle.kts'.
+[        ] Resolved plugin [id: 'com.android.application']
+[        ] Resolved plugin [id: 'dev.flutter.flutter-gradle-plugin']
+[        ] WARNING: The option setting 'android.builtInKotlin=false' is deprecated.
+[        ] The current default is 'true'.
+[        ] It will be removed in version 10.0 of the Android Gradle plugin.
+[        ] WARNING: The option setting 'android.newDsl=false' is deprecated.
+[        ] The current default is 'true'.
+[        ] It will be removed in version 10.0 of the Android Gradle plugin.
+[        ] Using default execution profile
+[        ] Build d88321f9-e89f-4a2e-85d6-9a315447c492 is started
+[        ] Using Kotlin Gradle Plugin gradle813 variant
+[        ] Using Kotlin Gradle Plugin gradle813 variant
+[        ] Using Kotlin Gradle Plugin gradle813 variant
+[        ] Using Kotlin Gradle Plugin gradle813 variant
+[        ] Using Kotlin Gradle Plugin gradle813 variant
+[        ] Using Kotlin Gradle Plugin gradle813 variant
+[        ] Using Kotlin Gradle Plugin gradle813 variant
+[        ] Using Kotlin Gradle Plugin gradle813 variant
+[        ] Using Kotlin Gradle Plugin gradle813 variant
+[        ] Using Kotlin Gradle Plugin gradle813 variant
+[        ] Using Kotlin Gradle Plugin gradle813 variant
+[        ] Using Kotlin Gradle Plugin gradle813 variant
+[        ] Using Kotlin Gradle Plugin gradle813 variant
+[        ] w: [33m[1mDeprecated 'org.jetbrains.kotlin.android' plugin usage[0m[0m
+[        ] The 'org.jetbrains.kotlin.android' plugin in project ':app' is no longer required for Kotlin support since AGP 9.0.
+[        ] [32m[1mSolution:[0m[0m
+[        ] [32m[3mRemove both `android.builtInKotlin=true` and `android.newDsl=false` from `gradle.properties`, then migrate to built-in Kotlin.[0m[0m
+[        ] [36mSee [0m[34mhttps://kotl.in/gradle/agp-built-in-kotlin[0m[36m for more details.[0m
+[        ] > Configure project :
+[        ] Evaluating root project 'android' using build file 'D:\emotional_risk_flutter\android\build.gradle.kts'.
+[ +295 ms] > Configure project :audioplayers_android
+[        ] Evaluating project ':audioplayers_android' using build file 'C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\audioplayers_android-5.3.0\android\build.gradle'.
+[        ] Using default execution profile
+[        ] w: [33m[1mDeprecated 'org.jetbrains.kotlin.android' plugin usage[0m[0m
+[        ] The 'org.jetbrains.kotlin.android' plugin in project ':audioplayers_android' is no longer required for Kotlin support since AGP 9.0.
+[        ] [32m[1mSolution:[0m[0m
+[        ] [32m[3mRemove both `android.builtInKotlin=true` and `android.newDsl=false` from `gradle.properties`, then migrate to built-in Kotlin.[0m[0m
+[        ] [36mSee [0m[34mhttps://kotl.in/gradle/agp-built-in-kotlin[0m[36m for more details.[0m
+[ +198 ms] > Configure project :camera_android_camerax
+[        ] Evaluating project ':camera_android_camerax' using build file 'C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\camera_android_camerax-0.7.6+1\android\build.gradle.kts'.
+[        ] Resolved plugin [id: 'com.android.library']
+[        ] Using default execution profile
+[        ] w: [33m[1mDeprecated 'org.jetbrains.kotlin.android' plugin usage[0m[0m
+[        ] The 'org.jetbrains.kotlin.android' plugin in project ':camera_android_camerax' is no longer required for Kotlin support since AGP 9.0.
+[        ] [32m[1mSolution:[0m[0m
+[        ] [32m[3mRemove both `android.builtInKotlin=true` and `android.newDsl=false` from `gradle.properties`, then migrate to built-in Kotlin.[0m[0m
+[        ] [36mSee [0m[34mhttps://kotl.in/gradle/agp-built-in-kotlin[0m[36m for more details.[0m
+[ +199 ms] > Configure project :flutter_plugin_android_lifecycle
+[        ] Evaluating project ':flutter_plugin_android_lifecycle' using build file 'C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\flutter_plugin_android_lifecycle-2.0.35\android\build.gradle.kts'.
+[        ] Resolved plugin [id: 'com.android.library']
+[        ] Using default execution profile
+[        ] w: [33m[1mDeprecated 'org.jetbrains.kotlin.android' plugin usage[0m[0m
+[        ] The 'org.jetbrains.kotlin.android' plugin in project ':flutter_plugin_android_lifecycle' is no longer required for Kotlin support since AGP 9.0.
+[        ] [32m[1mSolution:[0m[0m
+[        ] [32m[3mRemove both `android.builtInKotlin=true` and `android.newDsl=false` from `gradle.properties`, then migrate to built-in Kotlin.[0m[0m
+[        ] [36mSee [0m[34mhttps://kotl.in/gradle/agp-built-in-kotlin[0m[36m for more details.[0m
+[  +95 ms] > Configure project :flutter_secure_storage
+[        ] Evaluating project ':flutter_secure_storage' using build file 'C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\flutter_secure_storage-11.2.0\android\build.gradle'.
+[        ] Resolved plugin [id: 'com.android.library']
+[        ] Resolved plugin [id: 'jacoco']
+[        ] Using default execution profile
+[        ] w: [33m[1mDeprecated 'org.jetbrains.kotlin.android' plugin usage[0m[0m
+[        ] The 'org.jetbrains.kotlin.android' plugin in project ':flutter_secure_storage' is no longer required for Kotlin support since AGP 9.0.
+[        ] [32m[1mSolution:[0m[0m
+[        ] [32m[3mRemove both `android.builtInKotlin=true` and `android.newDsl=false` from `gradle.properties`, then migrate to built-in Kotlin.[0m[0m
+[        ] [36mSee [0m[34mhttps://kotl.in/gradle/agp-built-in-kotlin[0m[36m for more details.[0m
+[ +197 ms] > Configure project :google_mlkit_commons
+[        ] Evaluating project ':google_mlkit_commons' using build file 'C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\google_mlkit_commons-0.11.1\android\build.gradle'.
+[        ] Using default execution profile
+[        ] w: [33m[1mDeprecated 'org.jetbrains.kotlin.android' plugin usage[0m[0m
+[        ] The 'org.jetbrains.kotlin.android' plugin in project ':google_mlkit_commons' is no longer required for Kotlin support since AGP 9.0.
+[        ] [32m[1mSolution:[0m[0m
+[        ] [32m[3mRemove both `android.builtInKotlin=true` and `android.newDsl=false` from `gradle.properties`, then migrate to built-in Kotlin.[0m[0m
+[        ] [36mSee [0m[34mhttps://kotl.in/gradle/agp-built-in-kotlin[0m[36m for more details.[0m
+[  +98 ms] > Configure project :google_mlkit_face_detection
+[        ] Evaluating project ':google_mlkit_face_detection' using build file 'C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\google_mlkit_face_detection-0.13.2\android\build.gradle'.
+[        ] Using default execution profile
+[        ] w: [33m[1mDeprecated 'org.jetbrains.kotlin.android' plugin usage[0m[0m
+[        ] The 'org.jetbrains.kotlin.android' plugin in project ':google_mlkit_face_detection' is no longer required for Kotlin support since AGP 9.0.
+[        ] [32m[1mSolution:[0m[0m
+[        ] [32m[3mRemove both `android.builtInKotlin=true` and `android.newDsl=false` from `gradle.properties`, then migrate to built-in Kotlin.[0m[0m
+[        ] [36mSee [0m[34mhttps://kotl.in/gradle/agp-built-in-kotlin[0m[36m for more details.[0m
+[ +199 ms] > Configure project :jni
+[        ] Evaluating project ':jni' using build file 'C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\jni-1.1.2\android\build.gradle'.
+[        ] Using default execution profile
+[        ] C/C++: android.ndkVersion from module build.gradle is [28.2.13676358]
+[        ] C/C++: android.ndkPath from module build.gradle is not set
+[        ] C/C++: ndk.dir in local.properties is not set
+[        ] C/C++: Not considering ANDROID_NDK_HOME because support was removed after deprecation period.
+[        ] C/C++: sdkFolder is D:\Users\CHANDRU\AppData\Local\Programs
+[        ] C/C++: android.ndkVersion from module build.gradle is [28.2.13676358]
+[        ] C/C++: android.ndkPath from module build.gradle is not set
+[        ] C/C++: ndk.dir in local.properties is not set
+[        ] C/C++: Not considering ANDROID_NDK_HOME because support was removed after deprecation period.
+[        ] C/C++: sdkFolder is D:\Users\CHANDRU\AppData\Local\Programs
+[        ] C/C++: android.ndkVersion from module build.gradle is [28.2.13676358]
+[        ] C/C++: android.ndkPath from module build.gradle is not set
+[        ] C/C++: ndk.dir in local.properties is not set
+[        ] C/C++: Not considering ANDROID_NDK_HOME because support was removed after deprecation period.
+[        ] C/C++: sdkFolder is D:\Users\CHANDRU\AppData\Local\Programs
+[        ] C/C++: android.ndkVersion from module build.gradle is [28.2.13676358]
+[        ] C/C++: android.ndkPath from module build.gradle is not set
+[        ] C/C++: ndk.dir in local.properties is not set
+[        ] C/C++: Not considering ANDROID_NDK_HOME because support was removed after deprecation period.
+[        ] C/C++: sdkFolder is D:\Users\CHANDRU\AppData\Local\Programs
+[        ] C/C++: android.ndkVersion from module build.gradle is [28.2.13676358]
+[        ] C/C++: android.ndkPath from module build.gradle is not set
+[        ] C/C++: ndk.dir in local.properties is not set
+[        ] C/C++: Not considering ANDROID_NDK_HOME because support was removed after deprecation period.
+[        ] C/C++: sdkFolder is D:\Users\CHANDRU\AppData\Local\Programs
+[        ] C/C++: android.ndkVersion from module build.gradle is [28.2.13676358]
+[        ] C/C++: android.ndkPath from module build.gradle is not set
+[        ] C/C++: ndk.dir in local.properties is not set
+[        ] C/C++: Not considering ANDROID_NDK_HOME because support was removed after deprecation period.
+[        ] C/C++: sdkFolder is D:\Users\CHANDRU\AppData\Local\Programs
+[        ] C/C++: android.ndkVersion from module build.gradle is [28.2.13676358]
+[        ] C/C++: android.ndkPath from module build.gradle is not set
+[        ] C/C++: ndk.dir in local.properties is not set
+[        ] C/C++: Not considering ANDROID_NDK_HOME because support was removed after deprecation period.
+[        ] C/C++: sdkFolder is D:\Users\CHANDRU\AppData\Local\Programs
+[        ] C/C++: android.ndkVersion from module build.gradle is [28.2.13676358]
+[        ] C/C++: android.ndkPath from module build.gradle is not set
+[        ] C/C++: ndk.dir in local.properties is not set
+[        ] C/C++: Not considering ANDROID_NDK_HOME because support was removed after deprecation period.
+[        ] C/C++: sdkFolder is D:\Users\CHANDRU\AppData\Local\Programs
+[        ] C/C++: android.ndkVersion from module build.gradle is [28.2.13676358]
+[        ] C/C++: android.ndkPath from module build.gradle is not set
+[        ] C/C++: ndk.dir in local.properties is not set
+[        ] C/C++: Not considering ANDROID_NDK_HOME because support was removed after deprecation period.
+[        ] C/C++: sdkFolder is D:\Users\CHANDRU\AppData\Local\Programs
+[        ] C/C++: android.ndkVersion from module build.gradle is [28.2.13676358]
+[        ] C/C++: android.ndkPath from module build.gradle is not set
+[        ] C/C++: ndk.dir in local.properties is not set
+[        ] C/C++: Not considering ANDROID_NDK_HOME because support was removed after deprecation period.
+[        ] C/C++: sdkFolder is D:\Users\CHANDRU\AppData\Local\Programs
+[        ] C/C++: android.ndkVersion from module build.gradle is [28.2.13676358]
+[        ] C/C++: android.ndkPath from module build.gradle is not set
+[        ] C/C++: ndk.dir in local.properties is not set
+[        ] C/C++: Not considering ANDROID_NDK_HOME because support was removed after deprecation period.
+[        ] C/C++: sdkFolder is D:\Users\CHANDRU\AppData\Local\Programs
+[        ] C/C++: android.ndkVersion from module build.gradle is [28.2.13676358]
+[        ] C/C++: android.ndkPath from module build.gradle is not set
+[        ] C/C++: ndk.dir in local.properties is not set
+[        ] C/C++: Not considering ANDROID_NDK_HOME because support was removed after deprecation period.
+[        ] C/C++: sdkFolder is D:\Users\CHANDRU\AppData\Local\Programs
+[        ] C/C++: android.ndkVersion from module build.gradle is [28.2.13676358]
+[        ] C/C++: android.ndkPath from module build.gradle is not set
+[        ] C/C++: ndk.dir in local.properties is not set
+[        ] C/C++: Not considering ANDROID_NDK_HOME because support was removed after deprecation period.
+[        ] C/C++: sdkFolder is D:\Users\CHANDRU\AppData\Local\Programs
+[        ] C/C++: android.ndkVersion from module build.gradle is [28.2.13676358]
+[        ] C/C++: android.ndkPath from module build.gradle is not set
+[        ] C/C++: ndk.dir in local.properties is not set
+[        ] C/C++: Not considering ANDROID_NDK_HOME because support was removed after deprecation period.
+[        ] C/C++: sdkFolder is D:\Users\CHANDRU\AppData\Local\Programs
+[        ] C/C++: android.ndkVersion from module build.gradle is [28.2.13676358]
+[        ] C/C++: android.ndkPath from module build.gradle is not set
+[        ] C/C++: ndk.dir in local.properties is not set
+[        ] C/C++: Not considering ANDROID_NDK_HOME because support was removed after deprecation period.
+[        ] C/C++: sdkFolder is D:\Users\CHANDRU\AppData\Local\Programs
+[        ] C/C++: android.ndkVersion from module build.gradle is [28.2.13676358]
+[        ] C/C++: android.ndkPath from module build.gradle is not set
+[        ] C/C++: ndk.dir in local.properties is not set
+[        ] C/C++: Not considering ANDROID_NDK_HOME because support was removed after deprecation period.
+[        ] C/C++: sdkFolder is D:\Users\CHANDRU\AppData\Local\Programs
+[        ] C/C++: android.ndkVersion from module build.gradle is [28.2.13676358]
+[        ] C/C++: android.ndkPath from module build.gradle is not set
+[        ] C/C++: ndk.dir in local.properties is not set
+[        ] C/C++: Not considering ANDROID_NDK_HOME because support was removed after deprecation period.
+[        ] C/C++: sdkFolder is D:\Users\CHANDRU\AppData\Local\Programs
+[        ] C/C++: android.ndkVersion from module build.gradle is [28.2.13676358]
+[        ] C/C++: android.ndkPath from module build.gradle is not set
+[        ] C/C++: ndk.dir in local.properties is not set
+[        ] C/C++: Not considering ANDROID_NDK_HOME because support was removed after deprecation period.
+[        ] C/C++: sdkFolder is D:\Users\CHANDRU\AppData\Local\Programs
+[        ] C/C++: android.ndkVersion from module build.gradle is [28.2.13676358]
+[        ] C/C++: android.ndkPath from module build.gradle is not set
+[        ] C/C++: ndk.dir in local.properties is not set
+[        ] C/C++: Not considering ANDROID_NDK_HOME because support was removed after deprecation period.
+[        ] C/C++: sdkFolder is D:\Users\CHANDRU\AppData\Local\Programs
+[        ] w: [33m[1mDeprecated 'org.jetbrains.kotlin.android' plugin usage[0m[0m
+[        ] The 'org.jetbrains.kotlin.android' plugin in project ':jni' is no longer required for Kotlin support since AGP 9.0.
+[        ] [32m[1mSolution:[0m[0m
+[        ] [32m[3mRemove both `android.builtInKotlin=true` and `android.newDsl=false` from `gradle.properties`, then migrate to built-in Kotlin.[0m[0m
+[        ] [36mSee [0m[34mhttps://kotl.in/gradle/agp-built-in-kotlin[0m[36m for more details.[0m
+[ +184 ms] > Configure project :jni_flutter
+[        ] Evaluating project ':jni_flutter' using build file 'C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\jni_flutter-1.0.4+1\android\build.gradle'.
+[        ] Using default execution profile
+[        ] w: [33m[1mDeprecated 'org.jetbrains.kotlin.android' plugin usage[0m[0m
+[        ] The 'org.jetbrains.kotlin.android' plugin in project ':jni_flutter' is no longer required for Kotlin support since AGP 9.0.
+[        ] [32m[1mSolution:[0m[0m
+[        ] [32m[3mRemove both `android.builtInKotlin=true` and `android.newDsl=false` from `gradle.properties`, then migrate to built-in Kotlin.[0m[0m
+[        ] [36mSee [0m[34mhttps://kotl.in/gradle/agp-built-in-kotlin[0m[36m for more details.[0m
+[ +198 ms] > Configure project :printing
+[        ] Evaluating project ':printing' using build file 'C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\printing-5.15.1\android\build.gradle'.
+[        ] Using default execution profile
+[        ] w: [33m[1mDeprecated 'org.jetbrains.kotlin.android' plugin usage[0m[0m
+[        ] The 'org.jetbrains.kotlin.android' plugin in project ':printing' is no longer required for Kotlin support since AGP 9.0.
+[        ] [32m[1mSolution:[0m[0m
+[        ] [32m[3mRemove both `android.builtInKotlin=true` and `android.newDsl=false` from `gradle.properties`, then migrate to built-in Kotlin.[0m[0m
+[        ] [36mSee [0m[34mhttps://kotl.in/gradle/agp-built-in-kotlin[0m[36m for more details.[0m
+[ +199 ms] > Configure project :record_android
+[        ] Evaluating project ':record_android' using build file 'C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\record_android-2.3.0\android\build.gradle.kts'.
+[        ] Resolved plugin [id: 'com.android.library']
+[        ] Using default execution profile
+[        ] w: [33m[1mDeprecated 'org.jetbrains.kotlin.android' plugin usage[0m[0m
+[        ] The 'org.jetbrains.kotlin.android' plugin in project ':record_android' is no longer required for Kotlin support since AGP 9.0.
+[        ] [32m[1mSolution:[0m[0m
+[        ] [32m[3mRemove both `android.builtInKotlin=true` and `android.newDsl=false` from `gradle.properties`, then migrate to built-in Kotlin.[0m[0m
+[        ] [36mSee [0m[34mhttps://kotl.in/gradle/agp-built-in-kotlin[0m[36m for more details.[0m
+[  +97 ms] > Configure project :shared_preferences_android
+[        ] Evaluating project ':shared_preferences_android' using build file 'C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\shared_preferences_android-2.5.5\android\build.gradle.kts'.
+[        ] Resolved plugin [id: 'com.android.library']
+[        ] Using default execution profile
+[        ] w: [33m[1mDeprecated 'org.jetbrains.kotlin.android' plugin usage[0m[0m
+[        ] The 'org.jetbrains.kotlin.android' plugin in project ':shared_preferences_android' is no longer required for Kotlin support since AGP 9.0.
+[        ] [32m[1mSolution:[0m[0m
+[        ] [32m[3mRemove both `android.builtInKotlin=true` and `android.newDsl=false` from `gradle.properties`, then migrate to built-in Kotlin.[0m[0m
+[        ] [36mSee [0m[34mhttps://kotl.in/gradle/agp-built-in-kotlin[0m[36m for more details.[0m
+[ +198 ms] > Configure project :tflite_flutter
+[        ] Evaluating project ':tflite_flutter' using build file 'C:\Users\CHANDRU\AppData\Local\Pub\Cache\hosted\pub.dev\tflite_flutter-0.12.1\android\build.gradle'.
+[        ] Using default execution profile
+[        ] w: [33m[1mDeprecated 'org.jetbrains.kotlin.android' plugin usage[0m[0m
+[        ] The 'org.jetbrains.kotlin.android' plugin in project ':tflite_flutter' is no longer required for Kotlin support since AGP 9.0.
+[        ] [32m[1mSolution:[0m[0m
+[        ] [32m[3mRemove both `android.builtInKotlin=true` and `android.newDsl=false` from `gradle.properties`, then migrate to built-in Kotlin.[0m[0m
+[        ] [36mSee [0m[34mhttps://kotl.in/gradle/agp-built-in-kotlin[0m[36m for more details.[0m
+[        ] All projects evaluated.
+[        ] Task name matched 'assembleDebug'
+[        ] Selected primary task 'assembleDebug' from project :
+[  +99 ms] Adding -Xuse-inline-scopes-numbers Kotlin compiler flag for task :app:compileDebugKotlin
+[ +498 ms] Adding -Xuse-inline-scopes-numbers Kotlin compiler flag for task :app:compileDebugAndroidTestKotlin
+[        ] Adding -Xuse-inline-scopes-numbers Kotlin compiler flag for task :app:compileProfileKotlin
+[ +104 ms] Tasks to be executed: [task ':app:DebugMinSdkCheck', task ':app:validateCompileSdkVersion', task ':app:preBuild', task ':app:preDebugBuild', task ':app:mergeDebugNativeDebugMetadata', task ':app:checkKotlinGradlePluginConfigurationErrors', task ':app:cleanMergeDebugAssets', task ':app:compileFlutterBuildDebug', task ':app:generateDebugAssets', task ':audioplayers_android:generateDebugAssets', task ':audioplayers_android:preBuild', task ':audioplayers_android:preDebugBuild', task ':audioplayers_android:mergeDebugAssets', task ':camera_android_camerax:generateDebugAssets', task ':camera_android_camerax:preBuild', task ':camera_android_camerax:preDebugBuild', task ':camera_android_camerax:mergeDebugAssets', task ':flutter_plugin_android_lifecycle:generateDebugAssets', task ':flutter_plugin_android_lifecycle:preBuild', task ':flutter_plugin_android_lifecycle:preDebugBuild', task ':flutter_plugin_android_lifecycle:mergeDebugAssets', task ':flutter_secure_storage:generateDebugAssets', task ':flutter_secure_storage:preBuild', task ':flutter_secure_storage:preDebugBuild', task ':flutter_secure_storage:mergeDebugAssets', task ':google_mlkit_commons:generateDebugAssets', task ':google_mlkit_commons:preBuild', task ':google_mlkit_commons:preDebugBuild', task ':google_mlkit_commons:mergeDebugAssets', task ':google_mlkit_face_detection:generateDebugAssets', task ':google_mlkit_face_detection:preBuild', task ':google_mlkit_face_detection:preDebugBuild', task ':google_mlkit_face_detection:mergeDebugAssets', task ':jni:generateDebugAssets', task ':jni:preBuild', task ':jni:preDebugBuild', task ':jni:mergeDebugAssets', task ':jni_flutter:generateDebugAssets', task ':jni_flutter:preBuild', task ':jni_flutter:preDebugBuild', task ':jni_flutter:mergeDebugAssets', task ':printing:generateDebugAssets', task ':printing:preBuild', task ':printing:preDebugBuild', task ':printing:mergeDebugAssets', task ':record_android:generateDebugAssets', task ':record_android:preBuild', task ':record_android:preDebugBuild', task ':record_android:mergeDebugAssets', task ':shared_preferences_android:generateDebugAssets', task ':shared_preferences_android:preBuild', task ':shared_preferences_android:preDebugBuild', task ':shared_preferences_android:mergeDebugAssets', task ':tflite_flutter:generateDebugAssets', task ':tflite_flutter:preBuild', task ':tflite_flutter:preDebugBuild', task ':tflite_flutter:mergeDebugAssets', task ':app:mergeDebugAssets', task ':app:copyFlutterAssetsDebug', task ':app:generateDebugResources', task ':app:packageDebugResources', task ':audioplayers_android:processDebugNavigationResources', task ':camera_android_camerax:processDebugNavigationResources', task ':flutter_plugin_android_lifecycle:processDebugNavigationResources', task ':flutter_secure_storage:processDebugNavigationResources', task ':google_mlkit_commons:processDebugNavigationResources', task ':google_mlkit_face_detection:processDebugNavigationResources', task ':jni:processDebugNavigationResources', task ':jni_flutter:processDebugNavigationResources', task ':printing:processDebugNavigationResources', task ':record_android:processDebugNavigationResources', task ':shared_preferences_android:processDebugNavigationResources', task ':tflite_flutter:processDebugNavigationResources', task ':app:processDebugNavigationResources', task ':app:parseDebugLocalResources', task ':app:generateDebugRFile', task ':audioplayers_android:checkKotlinGradlePluginConfigurationErrors', task ':audioplayers_android:generateDebugResources', task ':audioplayers_android:packageDebugResources', task ':audioplayers_android:parseDebugLocalResources', task ':audioplayers_android:generateDebugRFile', task ':audioplayers_android:compileDebugKotlin', task ':audioplayers_android:javaPreCompileDebug', task ':audioplayers_android:compileDebugJavaWithJavac', task ':audioplayers_android:bundleLibCompileToJarDebug', task ':camera_android_camerax:checkKotlinGradlePluginConfigurationErrors', task ':camera_android_camerax:generateDebugResources', task ':camera_android_camerax:packageDebugResources', task ':camera_android_camerax:parseDebugLocalResources', task ':camera_android_camerax:generateDebugRFile', task ':camera_android_camerax:compileDebugKotlin', task ':camera_android_camerax:javaPreCompileDebug', task ':camera_android_camerax:compileDebugJavaWithJavac', task ':camera_android_camerax:bundleLibCompileToJarDebug', task ':flutter_plugin_android_lifecycle:checkKotlinGradlePluginConfigurationErrors', task ':flutter_plugin_android_lifecycle:generateDebugResources', task ':flutter_plugin_android_lifecycle:packageDebugResources', task ':flutter_plugin_android_lifecycle:parseDebugLocalResources', task ':flutter_plugin_android_lifecycle:generateDebugRFile', task ':flutter_plugin_android_lifecycle:compileDebugKotlin', task ':flutter_plugin_android_lifecycle:javaPreCompileDebug', task ':flutter_plugin_android_lifecycle:compileDebugJavaWithJavac', task ':flutter_plugin_android_lifecycle:bundleLibCompileToJarDebug', task ':flutter_secure_storage:checkKotlinGradlePluginConfigurationErrors', task ':flutter_secure_storage:generateDebugBuildConfig', task ':flutter_secure_storage:generateDebugResources', task ':flutter_secure_storage:packageDebugResources', task ':flutter_secure_storage:parseDebugLocalResources', task ':flutter_secure_storage:generateDebugRFile', task ':flutter_secure_storage:compileDebugKotlin', task ':flutter_secure_storage:javaPreCompileDebug', task ':flutter_secure_storage:compileDebugJavaWithJavac', task ':flutter_secure_storage:bundleLibCompileToJarDebug', task ':google_mlkit_commons:checkKotlinGradlePluginConfigurationErrors', task ':google_mlkit_commons:generateDebugResources', task ':google_mlkit_commons:packageDebugResources', task ':google_mlkit_commons:parseDebugLocalResources', task ':google_mlkit_commons:generateDebugRFile', task ':google_mlkit_commons:compileDebugKotlin', task ':google_mlkit_commons:javaPreCompileDebug', task ':google_mlkit_commons:compileDebugJavaWithJavac', task ':google_mlkit_commons:bundleLibCompileToJarDebug', task ':google_mlkit_face_detection:checkKotlinGradlePluginConfigurationErrors', task ':google_mlkit_face_detection:generateDebugResources', task ':google_mlkit_face_detection:packageDebugResources', task ':google_mlkit_face_detection:parseDebugLocalResources', task ':google_mlkit_face_detection:generateDebugRFile', task ':google_mlkit_face_detection:compileDebugKotlin', task ':google_mlkit_face_detection:javaPreCompileDebug', task ':google_mlkit_face_detection:compileDebugJavaWithJavac', task ':google_mlkit_face_detection:bundleLibCompileToJarDebug', task ':jni:checkKotlinGradlePluginConfigurationErrors', task ':jni:generateDebugResources', task ':jni:packageDebugResources', task ':jni:parseDebugLocalResources', task ':jni:generateDebugRFile', task ':jni:compileDebugKotlin', task ':jni:javaPreCompileDebug', task ':jni:compileDebugJavaWithJavac', task ':jni:bundleLibCompileToJarDebug', task ':jni_flutter:checkKotlinGradlePluginConfigurationErrors', task ':jni_flutter:generateDebugResources', task ':jni_flutter:packageDebugResources', task ':jni_flutter:parseDebugLocalResources', task ':jni_flutter:generateDebugRFile', task ':jni_flutter:compileDebugKotlin', task ':jni_flutter:javaPreCompileDebug', task ':jni_flutter:compileDebugJavaWithJavac', task ':jni_flutter:bundleLibCompileToJarDebug', task ':printing:checkKotlinGradlePluginConfigurationErrors', task ':printing:generateDebugResources', task ':printing:packageDebugResources', task ':printing:parseDebugLocalResources', task ':printing:generateDebugRFile', task ':printing:compileDebugKotlin', task ':printing:javaPreCompileDebug', task ':printing:compileDebugJavaWithJavac', task ':printing:bundleLibCompileToJarDebug', task ':record_android:checkKotlinGradlePluginConfigurationErrors', task ':record_android:generateDebugResources', task ':record_android:packageDebugResources', task ':record_android:parseDebugLocalResources', task ':record_android:generateDebugRFile', task ':record_android:compileDebugKotlin', task ':record_android:javaPreCompileDebug', task ':record_android:compileDebugJavaWithJavac', task ':record_android:bundleLibCompileToJarDebug', task ':shared_preferences_android:checkKotlinGradlePluginConfigurationErrors', task ':shared_preferences_android:generateDebugResources', task ':shared_preferences_android:packageDebugResources', task ':shared_preferences_android:parseDebugLocalResources', task ':shared_preferences_android:generateDebugRFile', task ':shared_preferences_android:compileDebugKotlin', task ':shared_preferences_android:javaPreCompileDebug', task ':shared_preferences_android:compileDebugJavaWithJavac', task ':shared_preferences_android:bundleLibCompileToJarDebug', task ':tflite_flutter:checkKotlinGradlePluginConfigurationErrors', task ':tflite_flutter:generateDebugResources', task ':tflite_flutter:packageDebugResources', task ':tflite_flutter:parseDebugLocalResources', task ':tflite_flutter:generateDebugRFile', task ':tflite_flutter:compileDebugKotlin', task ':tflite_flutter:javaPreCompileDebug', task ':tflite_flutter:compileDebugJavaWithJavac', task ':tflite_flutter:bundleLibCompileToJarDebug', task ':app:compileDebugKotlin', task ':app:javaPreCompileDebug', task ':app:compileDebugJavaWithJavac', task ':app:compressDebugAssets', task ':audioplayers_android:bundleLibRuntimeToJarDebug', task ':camera_android_camerax:bundleLibRuntimeToJarDebug', task ':flutter_plugin_android_lifecycle:bundleLibRuntimeToJarDebug', task ':flutter_secure_storage:bundleLibRuntimeToJarDebug', task ':google_mlkit_face_detection:bundleLibRuntimeToJarDebug', task ':google_mlkit_commons:bundleLibRuntimeToJarDebug', task ':jni_flutter:bundleLibRuntimeToJarDebug', task ':shared_preferences_android:bundleLibRuntimeToJarDebug', task ':jni:bundleLibRuntimeToJarDebug', task ':printing:bundleLibRuntimeToJarDebug', task ':record_android:bundleLibRuntimeToJarDebug', task ':tflite_flutter:bundleLibRuntimeToJarDebug', task ':app:desugarDebugFileDependencies', task ':audioplayers_android:writeDebugAarMetadata', task ':camera_android_camerax:writeDebugAarMetadata', task ':flutter_plugin_android_lifecycle:writeDebugAarMetadata', task ':flutter_secure_storage:writeDebugAarMetadata', task ':google_mlkit_commons:writeDebugAarMetadata', task ':google_mlkit_face_detection:writeDebugAarMetadata', task ':jni:writeDebugAarMetadata', task ':jni_flutter:writeDebugAarMetadata', task ':printing:writeDebugAarMetadata', task ':record_android:writeDebugAarMetadata', task ':shared_preferences_android:writeDebugAarMetadata', task ':tflite_flutter:writeDebugAarMetadata', task ':app:checkDebugAarMetadata', task ':app:mapDebugSourceSetPaths', task ':app:compileDebugNavigationResources', task ':app:mergeDebugResources', task ':app:createDebugCompatibleScreenManifests', task ':app:extractDeepLinksDebug', task ':audioplayers_android:extractDeepLinksDebug', task ':audioplayers_android:processDebugManifest', task ':camera_android_camerax:extractDeepLinksDebug', task ':camera_android_camerax:processDebugManifest', task ':flutter_plugin_android_lifecycle:extractDeepLinksDebug', task ':flutter_plugin_android_lifecycle:processDebugManifest', task ':flutter_secure_storage:extractDeepLinksDebug', task ':flutter_secure_storage:processDebugManifest', task ':google_mlkit_commons:extractDeepLinksDebug', task ':google_mlkit_commons:processDebugManifest', task ':google_mlkit_face_detection:extractDeepLinksDebug', task ':google_mlkit_face_detection:processDebugManifest', task ':jni:extractDeepLinksDebug', task ':jni:processDebugManifest', task ':jni_flutter:extractDeepLinksDebug', task ':jni_flutter:processDebugManifest', task ':printing:extractDeepLinksDebug', task ':printing:processDebugManifest', task ':record_android:extractDeepLinksDebug', task ':record_android:processDebugManifest', task ':shared_preferences_android:extractDeepLinksDebug', task ':shared_preferences_android:processDebugManifest', task ':tflite_flutter:extractDeepLinksDebug', task ':tflite_flutter:processDebugManifest', task ':app:processDebugMainManifest', task ':app:outputDebugAppLinkSettings', task ':app:processDebugManifest', task ':app:processDebugManifestForPackage', task ':audioplayers_android:mapDebugSourceSetPaths', task ':audioplayers_android:compileDebugLibraryResources', task ':camera_android_camerax:mapDebugSourceSetPaths', task ':camera_android_camerax:compileDebugLibraryResources', task ':flutter_plugin_android_lifecycle:mapDebugSourceSetPaths', task ':flutter_plugin_android_lifecycle:compileDebugLibraryResources', task ':flutter_secure_storage:mapDebugSourceSetPaths', task ':flutter_secure_storage:compileDebugLibraryResources', task ':google_mlkit_commons:mapDebugSourceSetPaths', task ':google_mlkit_commons:compileDebugLibraryResources', task ':google_mlkit_face_detection:mapDebugSourceSetPaths', task ':google_mlkit_face_detection:compileDebugLibraryResources', task ':jni:mapDebugSourceSetPaths', task ':jni:compileDebugLibraryResources', task ':jni_flutter:mapDebugSourceSetPaths', task ':jni_flutter:compileDebugLibraryResources', task ':printing:mapDebugSourceSetPaths', task ':printing:compileDebugLibraryResources', task ':record_android:mapDebugSourceSetPaths', task ':record_android:compileDebugLibraryResources', task ':shared_preferences_android:mapDebugSourceSetPaths', task ':shared_preferences_android:compileDebugLibraryResources', task ':tflite_flutter:mapDebugSourceSetPaths', task ':tflite_flutter:compileDebugLibraryResources', task ':app:processDebugResources', task ':app:dexBuilderDebug', task ':app:mergeDebugGlobalSynthetics', task ':app:processDebugJavaRes', task ':audioplayers_android:processDebugJavaRes', task ':camera_android_camerax:processDebugJavaRes', task ':flutter_plugin_android_lifecycle:processDebugJavaRes', task ':flutter_secure_storage:processDebugJavaRes', task ':google_mlkit_commons:processDebugJavaRes', task ':google_mlkit_face_detection:processDebugJavaRes', task ':jni:processDebugJavaRes', task ':jni_flutter:processDebugJavaRes', task ':printing:processDebugJavaRes', task ':record_android:processDebugJavaRes', task ':shared_preferences_android:processDebugJavaRes', task ':tflite_flutter:processDebugJavaRes', task ':app:mergeDebugJavaResource', task ':app:checkDebugDuplicateClasses', task ':app:mergeExtDexDebug', task ':audioplayers_android:bundleLibRuntimeToDirDebug', task ':camera_android_camerax:bundleLibRuntimeToDirDebug', task ':flutter_plugin_android_lifecycle:bundleLibRuntimeToDirDebug', task ':flutter_secure_storage:bundleLibRuntimeToDirDebug', task ':google_mlkit_face_detection:bundleLibRuntimeToDirDebug', task ':google_mlkit_commons:bundleLibRuntimeToDirDebug', task ':jni_flutter:bundleLibRuntimeToDirDebug', task ':shared_preferences_android:bundleLibRuntimeToDirDebug', task ':jni:bundleLibRuntimeToDirDebug', task ':printing:bundleLibRuntimeToDirDebug', task ':record_android:bundleLibRuntimeToDirDebug', task ':tflite_flutter:bundleLibRuntimeToDirDebug', task ':app:mergeLibDexDebug', task ':app:mergeProjectDexDebug', task ':app:copyJniLibsflutterBuildDebug', task ':app:mergeDebugJniLibFolders', task ':audioplayers_android:mergeDebugJniLibFolders', task ':audioplayers_android:mergeDebugNativeLibs', task ':audioplayers_android:copyDebugJniLibsProjectOnly', task ':camera_android_camerax:mergeDebugJniLibFolders', task ':camera_android_camerax:mergeDebugNativeLibs', task ':camera_android_camerax:copyDebugJniLibsProjectOnly', task ':flutter_plugin_android_lifecycle:mergeDebugJniLibFolders', task ':flutter_plugin_android_lifecycle:mergeDebugNativeLibs', task ':flutter_plugin_android_lifecycle:copyDebugJniLibsProjectOnly', task ':flutter_secure_storage:mergeDebugJniLibFolders', task ':flutter_secure_storage:mergeDebugNativeLibs', task ':flutter_secure_storage:copyDebugJniLibsProjectOnly', task ':google_mlkit_commons:mergeDebugJniLibFolders', task ':google_mlkit_commons:mergeDebugNativeLibs', task ':google_mlkit_commons:copyDebugJniLibsProjectOnly', task ':google_mlkit_face_detection:mergeDebugJniLibFolders', task ':google_mlkit_face_detection:mergeDebugNativeLibs', task ':google_mlkit_face_detection:copyDebugJniLibsProjectOnly', task ':jni:preProfileBuild', task ':jni:configureCMakeDebug[arm64-v8a]', task ':jni:buildCMakeDebug[arm64-v8a]', task ':jni:configureCMakeDebug[armeabi-v7a]', task ':jni:buildCMakeDebug[armeabi-v7a]', task ':jni:configureCMakeDebug[x86]', task ':jni:buildCMakeDebug[x86]', task ':jni:configureCMakeDebug[x86_64]', task ':jni:buildCMakeDebug[x86_64]', task ':jni:mergeDebugJniLibFolders', task ':jni:mergeDebugNativeLibs', task ':jni:copyDebugJniLibsProjectOnly', task ':jni_flutter:mergeDebugJniLibFolders', task ':jni_flutter:mergeDebugNativeLibs', task ':jni_flutter:copyDebugJniLibsProjectOnly', task ':printing:mergeDebugJniLibFolders', task ':printing:mergeDebugNativeLibs', task ':printing:copyDebugJniLibsProjectOnly', task ':record_android:mergeDebugJniLibFolders', task ':record_android:mergeDebugNativeLibs', task ':record_android:copyDebugJniLibsProjectOnly', task ':shared_preferences_android:mergeDebugJniLibFolders', task ':shared_preferences_android:mergeDebugNativeLibs', task ':shared_preferences_android:copyDebugJniLibsProjectOnly', task ':tflite_flutter:mergeDebugJniLibFolders', task ':tflite_flutter:mergeDebugNativeLibs', task ':tflite_flutter:copyDebugJniLibsProjectOnly', task ':app:mergeDebugNativeLibs', task ':app:stripDebugDebugSymbols', task ':app:validateSigningDebug', task ':app:writeDebugAppMetadata', task ':app:writeDebugSigningConfigVersions', task ':app:packageDebug', task ':app:createDebugApkListingFileRedirect', task ':app:assembleDebug', task ':audioplayers_android:checkDebugAarMetadata', task ':audioplayers_android:stripDebugDebugSymbols', task ':audioplayers_android:copyDebugJniLibsProjectAndLocalJars', task ':audioplayers_android:extractDebugAnnotations', task ':audioplayers_android:extractDeepLinksForAarDebug', task ':audioplayers_android:mergeDebugGeneratedProguardFiles', task ':audioplayers_android:mergeDebugConsumerProguardFiles', task ':audioplayers_android:prepareDebugArtProfile', task ':audioplayers_android:prepareLintJarForPublish', task ':audioplayers_android:mergeDebugJavaResource', task ':audioplayers_android:syncDebugLibJars', task ':audioplayers_android:bundleDebugAar', task ':audioplayers_android:assembleDebug', task ':camera_android_camerax:checkDebugAarMetadata', task ':camera_android_camerax:stripDebugDebugSymbols', task ':camera_android_camerax:copyDebugJniLibsProjectAndLocalJars', task ':camera_android_camerax:extractDebugAnnotations', task ':camera_android_camerax:extractDeepLinksForAarDebug', task ':camera_android_camerax:mergeDebugGeneratedProguardFiles', task ':camera_android_camerax:mergeDebugConsumerProguardFiles', task ':camera_android_camerax:prepareDebugArtProfile', task ':camera_android_camerax:prepareLintJarForPublish', task ':camera_android_camerax:mergeDebugJavaResource', task ':camera_android_camerax:syncDebugLibJars', task ':camera_android_camerax:bundleDebugAar', task ':camera_android_camerax:assembleDebug', task ':flutter_plugin_android_lifecycle:checkDebugAarMetadata', task ':flutter_plugin_android_lifecycle:stripDebugDebugSymbols', task ':flutter_plugin_android_lifecycle:copyDebugJniLibsProjectAndLocalJars', task ':flutter_plugin_android_lifecycle:extractDebugAnnotations', task ':flutter_plugin_android_lifecycle:extractDeepLinksForAarDebug', task ':flutter_plugin_android_lifecycle:mergeDebugGeneratedProguardFiles', task ':flutter_plugin_android_lifecycle:mergeDebugConsumerProguardFiles', task ':flutter_plugin_android_lifecycle:prepareDebugArtProfile', task ':flutter_plugin_android_lifecycle:prepareLintJarForPublish', task ':flutter_plugin_android_lifecycle:mergeDebugJavaResource', task ':flutter_plugin_android_lifecycle:syncDebugLibJars', task ':flutter_plugin_android_lifecycle:bundleDebugAar', task ':flutter_plugin_android_lifecycle:assembleDebug', task ':flutter_secure_storage:checkDebugAarMetadata', task ':flutter_secure_storage:stripDebugDebugSymbols', task ':flutter_secure_storage:copyDebugJniLibsProjectAndLocalJars', task ':flutter_secure_storage:extractDebugAnnotations', task ':flutter_secure_storage:extractDeepLinksForAarDebug', task ':flutter_secure_storage:mergeDebugGeneratedProguardFiles', task ':flutter_secure_storage:mergeDebugConsumerProguardFiles', task ':flutter_secure_storage:prepareDebugArtProfile', task ':flutter_secure_storage:prepareLintJarForPublish', task ':flutter_secure_storage:mergeDebugJavaResource', task ':flutter_secure_storage:syncDebugLibJars', task ':flutter_secure_storage:bundleDebugAar', task ':flutter_secure_storage:assembleDebug', task ':google_mlkit_commons:checkDebugAarMetadata', task ':google_mlkit_commons:stripDebugDebugSymbols', task ':google_mlkit_commons:copyDebugJniLibsProjectAndLocalJars', task ':google_mlkit_commons:extractDebugAnnotations', task ':google_mlkit_commons:extractDeepLinksForAarDebug', task ':google_mlkit_commons:mergeDebugGeneratedProguardFiles', task ':google_mlkit_commons:mergeDebugConsumerProguardFiles', task ':google_mlkit_commons:prepareDebugArtProfile', task ':google_mlkit_commons:prepareLintJarForPublish', task ':google_mlkit_commons:mergeDebugJavaResource', task ':google_mlkit_commons:syncDebugLibJars', task ':google_mlkit_commons:bundleDebugAar', task ':google_mlkit_commons:assembleDebug', task ':google_mlkit_face_detection:checkDebugAarMetadata', task ':google_mlkit_face_detection:stripDebugDebugSymbols', task ':google_mlkit_face_detection:copyDebugJniLibsProjectAndLocalJars', task ':google_mlkit_face_detection:extractDebugAnnotations', task ':google_mlkit_face_detection:extractDeepLinksForAarDebug', task ':google_mlkit_face_detection:mergeDebugGeneratedProguardFiles', task ':google_mlkit_face_detection:mergeDebugConsumerProguardFiles', task ':google_mlkit_face_detection:prepareDebugArtProfile', task ':google_mlkit_face_detection:prepareLintJarForPublish', task ':google_mlkit_face_detection:mergeDebugJavaResource', task ':google_mlkit_face_detection:syncDebugLibJars', task ':google_mlkit_face_detection:bundleDebugAar', task ':google_mlkit_face_detection:assembleDebug', task ':jni:checkDebugAarMetadata', task ':jni:stripDebugDebugSymbols', task ':jni:copyDebugJniLibsProjectAndLocalJars', task ':jni:extractDebugAnnotations', task ':jni:extractDeepLinksForAarDebug', task ':jni:mergeDebugGeneratedProguardFiles', task ':jni:mergeDebugConsumerProguardFiles', task ':jni:prepareDebugArtProfile', task ':jni:prepareLintJarForPublish', task ':jni:mergeDebugJavaResource', task ':jni:syncDebugLibJars', task ':jni:bundleDebugAar', task ':jni:assembleDebug', task ':jni_flutter:checkDebugAarMetadata', task ':jni_flutter:stripDebugDebugSymbols', task ':jni_flutter:copyDebugJniLibsProjectAndLocalJars', task ':jni_flutter:extractDebugAnnotations', task ':jni_flutter:extractDeepLinksForAarDebug', task ':jni_flutter:mergeDebugGeneratedProguardFiles', task ':jni_flutter:mergeDebugConsumerProguardFiles', task ':jni_flutter:prepareDebugArtProfile', task ':jni_flutter:prepareLintJarForPublish', task ':jni_flutter:mergeDebugJavaResource', task ':jni_flutter:syncDebugLibJars', task ':jni_flutter:bundleDebugAar', task ':jni_flutter:assembleDebug', task ':printing:checkDebugAarMetadata', task ':printing:stripDebugDebugSymbols', task ':printing:copyDebugJniLibsProjectAndLocalJars', task ':printing:extractDebugAnnotations', task ':printing:extractDeepLinksForAarDebug', task ':printing:mergeDebugGeneratedProguardFiles', task ':printing:mergeDebugConsumerProguardFiles', task ':printing:prepareDebugArtProfile', task ':printing:prepareLintJarForPublish', task ':printing:mergeDebugJavaResource', task ':printing:syncDebugLibJars', task ':printing:bundleDebugAar', task ':printing:assembleDebug', task ':record_android:checkDebugAarMetadata', task ':record_android:stripDebugDebugSymbols', task ':record_android:copyDebugJniLibsProjectAndLocalJars', task ':record_android:extractDebugAnnotations', task ':record_android:extractDeepLinksForAarDebug', task ':record_android:mergeDebugGeneratedProguardFiles', task ':record_android:mergeDebugConsumerProguardFiles', task ':record_android:prepareDebugArtProfile', task ':record_android:prepareLintJarForPublish', task ':record_android:mergeDebugJavaResource', task ':record_android:syncDebugLibJars', task ':record_android:bundleDebugAar', task ':record_android:assembleDebug', task ':shared_preferences_android:checkDebugAarMetadata', task ':shared_preferences_android:stripDebugDebugSymbols', task ':shared_preferences_android:copyDebugJniLibsProjectAndLocalJars', task ':shared_preferences_android:extractDebugAnnotations', task ':shared_preferences_android:extractDeepLinksForAarDebug', task ':shared_preferences_android:mergeDebugGeneratedProguardFiles', task ':shared_preferences_android:mergeDebugConsumerProguardFiles', task ':shared_preferences_android:prepareDebugArtProfile', task ':shared_preferences_android:prepareLintJarForPublish', task ':shared_preferences_android:mergeDebugJavaResource', task ':shared_preferences_android:syncDebugLibJars', task ':shared_preferences_android:bundleDebugAar', task ':shared_preferences_android:assembleDebug', task ':tflite_flutter:checkDebugAarMetadata', task ':tflite_flutter:stripDebugDebugSymbols', task ':tflite_flutter:copyDebugJniLibsProjectAndLocalJars', task ':tflite_flutter:extractDebugAnnotations', task ':tflite_flutter:extractDeepLinksForAarDebug', task ':tflite_flutter:mergeDebugGeneratedProguardFiles', task ':tflite_flutter:mergeDebugConsumerProguardFiles', task ':tflite_flutter:prepareDebugArtProfile', task ':tflite_flutter:prepareLintJarForPublish', task ':tflite_flutter:mergeDebugJavaResource', task ':tflite_flutter:syncDebugLibJars', task ':tflite_flutter:bundleDebugAar', task ':tflite_flutter:assembleDebug']
+[   +2 ms] Tasks that were excluded: []
+[        ] work action Parameters of IdentityTransform (Thread[#254,included builds,5,main]) started.
+[        ] work action Parameters of DexingNoClasspathTransform (Thread[#254,included builds,5,main]) started.
+[        ] work action Parameters of DexingOutputSplitTransform (Thread[#254,included builds,5,main]) started.
+[        ] work action Parameters of ClassesDirToClassesTransform (Thread[#254,included builds,5,main]) started.
+[        ] work action Parameters of DexingOutputSplitTransform (Thread[#254,included builds,5,main]) started.
+[        ] Resolve mutations for :app:DebugMinSdkCheck (Thread[#254,included builds,5,main]) started.
+[        ] :app:DebugMinSdkCheck (Thread[#254,included builds,5,main]) started.
+[        ] > Task :app:DebugMinSdkCheck
+[        ] Caching disabled for task ':app:DebugMinSdkCheck' because:
+[        ]   Build cache is disabled
+[        ] Task ':app:DebugMinSdkCheck' is not up-to-date because:
+[        ]   Task has not declared any outputs despite executing actions.
+[        ] Resolve mutations for :app:validateCompileSdkVersion (Thread[#254,included builds,5,main]) started.
+[        ] :app:validateCompileSdkVersion (Thread[#259,Execution worker Thread 5,5,main]) started.
+[        ] > Task :app:validateCompileSdkVersion
+[        ] Caching disabled for task ':app:validateCompileSdkVersion' because:
+[        ]   Build cache is disabled
+[        ] Task ':app:validateCompileSdkVersion' is not up-to-date because:
+[        ]   Task has not declared any outputs despite executing actions.
+[        ] Resolve mutations for :app:preBuild (Thread[#259,Execution worker Thread 5,5,main]) started.
+[        ] :app:preBuild (Thread[#259,Execution worker Thread 5,5,main]) started.
+[        ] > Task :app:preBuild
+[        ] Skipping task ':app:preBuild' as it has no actions.
+[        ] Resolve mutations for :app:preDebugBuild (Thread[#259,Execution worker Thread 5,5,main]) started.
+[        ] :app:preDebugBuild (Thread[#259,Execution worker Thread 5,5,main]) started.
+[        ] > Task :app:preDebugBuild
+[        ] Skipping task ':app:preDebugBuild' as it has no actions.
+[        ] Resolve mutations for :app:mergeDebugNativeDebugMetadata (Thread[#259,Execution worker Thread 5,5,main]) started.
+[        ] :app:mergeDebugNativeDebugMetadata (Thread[#259,Execution worker Thread 5,5,main]) started.
+[        ] > Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+[        ] Skipping task ':app:mergeDebugNativeDebugMetadata' as it has no source files and no previous output files.
+[        ] Resolve mutations for :app:checkKotlinGradlePluginConfigurationErrors (Thread[#259,Execution worker Thread 5,5,main]) started.
+[        ] :app:checkKotlinGradlePluginConfigurationErrors (Thread[#259,Execution worker Thread 5,5,main]) started.
+[        ] > Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+[        ] Skipping task ':app:checkKotlinGradlePluginConfigurationErrors' as task onlyIf 'errorDiagnostics are present' is false.
+[        ] Resolve mutations for :app:cleanMergeDebugAssets (Thread[#259,Execution worker Thread 5,5,main]) started.
+[        ] :app:cleanMergeDebugAssets (Thread[#259,Execution worker Thread 5,5,main]) started.
+[        ] > Task :app:cleanMergeDebugAssets UP-TO-DATE
+[        ] Caching disabled for task ':app:cleanMergeDebugAssets' because:
+[        ]   Build cache is disabled
+[        ] Task ':app:cleanMergeDebugAssets' is not up-to-date because:
+[        ]   Task has not declared any outputs despite executing actions.
+[        ] Resolve mutations for :app:compileFlutterBuildDebug (Thread[#259,Execution worker Thread 5,5,main]) started.
+[        ] :app:compileFlutterBuildDebug (Thread[#259,Execution worker Thread 5,5,main]) started.
+[+1986 ms] > Task :app:compileFlutterBuildDebug
+[        ] Caching disabled for task ':app:compileFlutterBuildDebug' because:
+[        ]   Build cache is disabled
+[        ]   Caching has not been enabled for the task
+[        ] Task ':app:compileFlutterBuildDebug' is not up-to-date because:
+[        ]   Value of input property 'verbose' has changed for task ':app:compileFlutterBuildDebug'
+[        ] Starting process 'command 'D:\Development\flutter\flutter\bin\flutter.bat''. Working directory: D:\emotional_risk_flutter Command: D:\Development\flutter\flutter\bin\flutter.bat --verbose assemble --no-version-check --depfile D:\emotional_risk_flutter\build\app\intermediates\flutter\debug/flutter_build.d --output D:\emotional_risk_flutter\build\app\intermediates\flutter\debug -dTargetFile=D:\emotional_risk_flutter\lib\main.dart -dTargetPlatform=android -dBuildMode=debug -dTrackWidgetCreation=true --DartDefines=RkxVVFRFUl9CVUlMRF9OQU1FPTEuMC4w,RkxVVFRFUl9CVUlMRF9OVU1CRVI9MQ==,RkxVVFRFUl9WRVJTSU9OPTMuNDcuOQ==,RkxVVFRFUl9DSEFOTkVMPXN0YWJsZQ==,RkxVVFRFUl9HSVRfVVJMPWh0dHBzOi8vZ2l0aHViLmNvbS9mbHV0dGVyL2ZsdXR0ZXIuZ2l0,RkxVVFRFUl9GUkFNRVdPUktfUkVWSVNJT049YzE5N2NhNTE5OQ==,RkxVVFRFUl9FTkdJTkVfUkVWSVNJT049ODljMzllZGZkZg==,RkxVVFRFUl9EQVJUX1ZFUlNJT049My4xMy43 -dFlavor= -dAndroidArchs=android-x64 -dMinSdkVersion=24 debug_android_application
+[        ] Successfully started process 'command 'D:\Development\flutter\flutter\bin\flutter.bat''
+[+16099 ms] [ +709 ms] Artifact Instance of 'MaterialFonts' is not required, skipping update.
+[        ] [   +1 ms] Artifact Instance of 'GradleWrapper' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'AndroidGenSnapshotArtifacts' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'AndroidInternalBuildArtifacts' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'IOSEngineArtifacts' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'FlutterWebSdk' is not required, skipping update.
+[  +97 ms] [   +2 ms] Artifact Instance of 'LegacyCanvasKitRemover' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'FlutterSdk' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'WindowsEngineArtifacts' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'MacOSEngineArtifacts' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'LinuxEngineArtifacts' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'LinuxFuchsiaSDKArtifacts' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'MacOSFuchsiaSDKArtifacts' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'FlutterRunnerSDKArtifacts' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'FlutterRunnerDebugSymbols' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'IosUsbArtifacts' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'IosUsbArtifacts' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'IosUsbArtifacts' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'IosUsbArtifacts' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'IosUsbArtifacts' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'IosUsbArtifacts' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'FontSubsetArtifacts' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'PubDependencies' is not required, skipping update.
+[        ] [  +23 ms] Artifact Instance of 'AndroidGenSnapshotArtifacts' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'AndroidInternalBuildArtifacts' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'IOSEngineArtifacts' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'FlutterWebSdk' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'FlutterEngineStamp' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'LegacyCanvasKitRemover' is not required, skipping update.
+[        ] [   +6 ms] Artifact Instance of 'WindowsEngineArtifacts' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'MacOSEngineArtifacts' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'LinuxEngineArtifacts' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'LinuxFuchsiaSDKArtifacts' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'MacOSFuchsiaSDKArtifacts' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'FlutterRunnerSDKArtifacts' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'FlutterRunnerDebugSymbols' is not required, skipping update.
+[  +94 ms] [ +140 ms] Artifact Instance of 'MaterialFonts' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'GradleWrapper' is not required, skipping update.
+[        ] [   +2 ms] Artifact Instance of 'AndroidInternalBuildArtifacts' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'IOSEngineArtifacts' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'FlutterWebSdk' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'FlutterEngineStamp' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'LegacyCanvasKitRemover' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'FlutterSdk' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'WindowsEngineArtifacts' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'MacOSEngineArtifacts' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'LinuxEngineArtifacts' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'LinuxFuchsiaSDKArtifacts' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'MacOSFuchsiaSDKArtifacts' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'FlutterRunnerSDKArtifacts' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'FlutterRunnerDebugSymbols' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'IosUsbArtifacts' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'IosUsbArtifacts' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'IosUsbArtifacts' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'IosUsbArtifacts' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'IosUsbArtifacts' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'IosUsbArtifacts' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'FontSubsetArtifacts' is not required, skipping update.
+[        ] [        ] Artifact Instance of 'PubDependencies' is not required, skipping update.
+[  +98 ms] [  +52 ms] Initializing file store
+[  +99 ms] [  +69 ms] Done initializing file store
+[ +200 ms] [ +264 ms] Skipping target: build_hooks
+[        ] [   +3 ms] Skipping target: gen_dart_plugin_registrant
+[        ] [        ] Skipping target: gen_localizations
+[+1399 ms] [+1387 ms] kernel_snapshot_program: Starting due to {InvalidatedReasonKind.outputSetAddition: The following outputs were added to the output set: D:\emotional_risk_flutter\.dart_tool\flutter_build\7715282a820f05a49956f73b65562638\app.dill,D:\emotional_risk_flutter\.dart_tool\flutter_build\7715282a820f05a49956f73b65562638\recorded_uses.json}
+[   +1 ms] [  +15 ms] D:\Development\flutter\flutter\bin\cache\dart-sdk\bin\dartaotruntime.exe D:\Development\flutter\flutter\bin\cache\dart-sdk\bin\snapshots\frontend_server_aot.dart.snapshot --sdk-root D:\Development\flutter\flutter\bin\cache\artifacts\engine\common\flutter_patched_sdk/ --target=flutter --no-print-incremental-dependencies -DFLUTTER_BUILD_NAME=1.0.0 -DFLUTTER_BUILD_NUMBER=1 -DFLUTTER_VERSION=3.47.9 -DFLUTTER_CHANNEL=stable -DFLUTTER_GIT_URL=https://github.com/flutter/flutter.git -DFLUTTER_FRAMEWORK_REVISION=c197ca5199 -DFLUTTER_ENGINE_REVISION=89c39edfdf -DFLUTTER_DART_VERSION=3.13.7 -DFLUTTER_APP_FLAVOR= -Ddart.vm.profile=false -Ddart.vm.product=false --enable-asserts --track-widget-creation --no-link-platform --packages D:\emotional_risk_flutter\.dart_tool\package_config.json --output-dill D:\emotional_risk_flutter\.dart_tool\flutter_build\7715282a820f05a49956f73b65562638\app.dill --depfile D:\emotional_risk_flutter\.dart_tool\flutter_build\7715282a820f05a49956f73b65562638\kernel_snapshot_program.d --incremental --initialize-from-dill D:\emotional_risk_flutter\.dart_tool\flutter_build\7715282a820f05a49956f73b65562638\app.dill --source file:///D:/emotional_risk_flutter/.dart_tool/flutter_build/dart_plugin_registrant.dart --source package:flutter/src/dart_plugin_registrant.dart -Dflutter.dart_plugin_registrant=file:///D:/emotional_risk_flutter/.dart_tool/flutter_build/dart_plugin_registrant.dart --verbosity=error package:emotional_risk_flutter/main.dart
+[+3399 ms] [+3373 ms] lib/main.dart:1:1: Error: Expected a declaration, but got '`'.
+[   +1 ms] [   +2 ms] ```
+[        ] [        ] ^
+[        ] [        ] lib/main.dart:1:2: Error: Expected a declaration, but got '`'.
+[        ] [        ] ```
+[        ] [        ]  ^
+[        ] [        ] lib/main.dart:1:3: Error: Expected a declaration, but got '`'.
+[        ] [        ] ```
+[        ] [        ]   ^
+[+1495 ms] [+1449 ms] Persisting file store
+[        ] [  +32 ms] Done persisting file store
+[        ] [   +3 ms] Target kernel_snapshot_program failed: Exception
+[        ]            #0      KernelSnapshot.build (package:flutter_tools/src/build_system/targets/common.dart:315:7)
+[        ]            <asynchronous suspension>
+[        ]            #1      _BuildInstance._invokeInternal (package:flutter_tools/src/build_system/build_system.dart:937:9)
+[        ]            <asynchronous suspension>
+[        ]            #2      Future.wait.<anonymous closure> (dart:async/future.dart:567:21)
+[        ]            <asynchronous suspension>
+[        ]            #3      _BuildInstance.invokeTarget (package:flutter_tools/src/build_system/build_system.dart:875:32)
+[        ]            <asynchronous suspension>
+[        ]            #4      Future.wait.<anonymous closure> (dart:async/future.dart:567:21)
+[        ]            <asynchronous suspension>
+[        ]            #5      _BuildInstance.invokeTarget (package:flutter_tools/src/build_system/build_system.dart:875:32)
+[        ]            <asynchronous suspension>
+[        ]            #6      Future.wait.<anonymous closure> (dart:async/future.dart:567:21)
+[        ]            <asynchronous suspension>
+[        ]            #7      _BuildInstance.invokeTarget (package:flutter_tools/src/build_system/build_system.dart:875:32)
+[        ]            <asynchronous suspension>
+[        ]            #8      FlutterBuildSystem.build (package:flutter_tools/src/build_system/build_system.dart:684:16)
+[        ]            <asynchronous suspension>
+[        ]            #9      AssembleCommand.runCommand (package:flutter_tools/src/commands/assemble.dart:369:32)
+[        ]            <asynchronous suspension>
+[        ] [   +7 ms] "flutter assemble" took 6,834ms.
+[        ]            #10     FlutterCommand.run.<anonymous closure> (package:flutter_tools/src/runner/flutter_command.dart:1663:27)
+[        ]            <asynchronous suspension>
+[        ]            #11     AppContext.run.<anonymous closure> (package:flutter_tools/src/base/context.dart:154:19)
+[        ]            <asynchronous suspension>
+[        ]            #12     CommandRunner.runCommand (package:args/command_runner.dart:212:13)
+[        ]            <asynchronous suspension>
+[        ]            #13     FlutterCommandRunner.runCommand.<anonymous closure> (package:flutter_tools/src/runner/flutter_command_runner.dart:496:9)
+[        ]            <asynchronous suspension>
+[        ]            #14     AppContext.run.<anonymous closure> (package:flutter_tools/src/base/context.dart:154:19)
+[        ]            <asynchronous suspension>
+[        ]            #15     FlutterCommandRunner.runCommand (package:flutter_tools/src/runner/flutter_command_runner.dart:431:5)
+[        ]            <asynchronous suspension>
+[        ]            #16     FlutterCommandRunner.run.<anonymous closure> (package:flutter_tools/src/runner/flutter_command_runner.dart:307:33)
+[        ]            <asynchronous suspension>
+[        ]            #17     run.<anonymous closure>.<anonymous closure> (package:flutter_tools/runner.dart:104:11)
+[        ]            <asynchronous suspension>
+[        ]            #18     AppContext.run.<anonymous closure> (package:flutter_tools/src/base/context.dart:154:19)
+[        ]            <asynchronous suspension>
+[        ]            #19     main (package:flutter_tools/executable.dart:103:3)
+[        ]            <asynchronous suspension>
+[  +95 ms] [  +58 ms] 
+[        ]            #0      throwToolExit (package:flutter_tools/src/base/common.dart:34:3)
+[        ]            #1      AssembleCommand.runCommand (package:flutter_tools/src/commands/assemble.dart:387:7)
+[        ]            <asynchronous suspension>
+[        ]            #2      FlutterCommand.run.<anonymous closure> (package:flutter_tools/src/runner/flutter_command.dart:1663:27)
+[        ]            <asynchronous suspension>
+[        ]            #3      AppContext.run.<anonymous closure> (package:flutter_tools/src/base/context.dart:154:19)
+[        ]            <asynchronous suspension>
+[        ]            #4      CommandRunner.runCommand (package:args/command_runner.dart:212:13)
+[        ]            <asynchronous suspension>
+[        ]            #5      FlutterCommandRunner.runCommand.<anonymous closure> (package:flutter_tools/src/runner/flutter_command_runner.dart:496:9)
+[        ]            <asynchronous suspension>
+[        ]            #6      AppContext.run.<anonymous closure> (package:flutter_tools/src/base/context.dart:154:19)
+[        ]            <asynchronous suspension>
+[        ] [        ] Running 1 shutdown hook
+[        ]            #7      FlutterCommandRunner.runCommand (package:flutter_tools/src/runner/flutter_command_runner.dart:431:5)
+[        ]            <asynchronous suspension>
+[        ]            #8      FlutterCommandRunner.run.<anonymous closure> (package:flutter_tools/src/runner/flutter_command_runner.dart:307:33)
+[        ]            <asynchronous suspension>
+[        ]            #9      run.<anonymous closure>.<anonymous closure> (package:flutter_tools/runner.dart:104:11)
+[        ]            <asynchronous suspension>
+[        ]            #10     AppContext.run.<anonymous closure> (package:flutter_tools/src/base/context.dart:154:19)
+[        ]            <asynchronous suspension>
+[        ]            #11     main (package:flutter_tools/executable.dart:103:3)
+[        ] [   +1 ms] Shutdown hooks complete
+[        ]            <asynchronous suspension>
+[ +195 ms] [ +271 ms] exiting with code 1
+[  +99 ms] > Task :app:compileFlutterBuildDebug FAILED
+[  +99 ms] Build e2d3162f-3247-4130-9e50-32ef71418983 is closed
+[  +99 ms] Build d88321f9-e89f-4a2e-85d6-9a315447c492 is closed
+[        ] [Incubating] Problems report is available at: file:///D:/emotional_risk_flutter/build/reports/problems/problems-report.html
+[        ] FAILURE: Build failed with an exception.
+[        ] * What went wrong:
+[        ] Execution failed for task ':app:compileFlutterBuildDebug'.
+[        ] > Process 'command 'D:\Development\flutter\flutter\bin\flutter.bat'' finished with non-zero exit value 1
+[        ] * Try:
+[        ] > Run with --debug option to get more log output.
+[        ] > Run with --scan to get full insights from a Build Scan (powered by Develocity).
+[        ] > Get more help at https://help.gradle.org.
+[        ] * Exception is:
+[        ] org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':app:compileFlutterBuildDebug'.
+[        ] 	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.lambda$executeIfValid$1(ExecuteActionsTaskExecuter.java:135)
+[        ] 	at org.gradle.internal.Try$Failure.ifSuccessfulOrElse(Try.java:288)
+[        ] 	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.executeIfValid(ExecuteActionsTaskExecuter.java:133)
+[        ] 	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.execute(ExecuteActionsTaskExecuter.java:121)
+[        ] 	at org.gradle.api.internal.tasks.execution.ProblemsTaskPathTrackingTaskExecuter.execute(ProblemsTaskPathTrackingTaskExecuter.java:41)
+[        ] 	at org.gradle.api.internal.tasks.execution.FinalizePropertiesTaskExecuter.execute(FinalizePropertiesTaskExecuter.java:46)
+[        ] 	at org.gradle.api.internal.tasks.execution.ResolveTaskExecutionModeExecuter.execute(ResolveTaskExecutionModeExecuter.java:51)
+[        ] 	at org.gradle.api.internal.tasks.execution.SkipTaskWithNoActionsExecuter.execute(SkipTaskWithNoActionsExecuter.java:57)
+[        ] 	at org.gradle.api.internal.tasks.execution.SkipOnlyIfTaskExecuter.execute(SkipOnlyIfTaskExecuter.java:74)
+[        ] 	at org.gradle.api.internal.tasks.execution.CatchExceptionTaskExecuter.execute(CatchExceptionTaskExecuter.java:36)
+[        ] 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.executeTask(EventFiringTaskExecuter.java:77)
+[        ] 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:55)
+[        ] 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:52)
+[        ] 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:209)
+[        ] 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:204)
+[        ] 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
+[        ] 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
+[        ] 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:166)
+[        ] 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
+[        ] 	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:53)
+[        ] 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter.execute(EventFiringTaskExecuter.java:52)
+[        ] 	at org.gradle.execution.plan.DefaultNodeExecutor.executeLocalTaskNode(DefaultNodeExecutor.java:55)
+[        ] 	at org.gradle.execution.plan.DefaultNodeExecutor.execute(DefaultNodeExecutor.java:34)
+[        ] 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:355)
+[        ] 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:343)
+[        ] 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.lambda$execute$0(DefaultTaskExecutionGraph.java:339)
+[        ] 	at org.gradle.internal.operations.CurrentBuildOperationRef.with(CurrentBuildOperationRef.java:84)
+[        ] 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:339)
+[        ] 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:328)
+[        ] 	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.execute(DefaultPlanExecutor.java:459)
+[        ] 	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.run(DefaultPlanExecutor.java:376)
+[        ] 	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:64)
+[        ] 	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:47)
+[        ] 	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+[        ] 	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+[        ] 	at java.base/java.lang.Thread.run(Unknown Source)
+[        ] Caused by: org.gradle.process.ProcessExecutionException: Process 'command 'D:\Development\flutter\flutter\bin\flutter.bat'' finished with non-zero exit value 1
+[        ] 	at org.gradle.process.internal.DefaultExecHandle$ExecResultImpl.assertNormalExitValue(DefaultExecHandle.java:454)
+[        ] 	at org.gradle.process.internal.DefaultExecAction.execute(DefaultExecAction.java:49)
+[        ] 	at org.gradle.process.internal.DefaultExecActionFactory.exec(DefaultExecActionFactory.java:216)
+[        ] 	at org.gradle.process.internal.DefaultExecOperations.exec(DefaultExecOperations.java:37)
+[        ] 	at com.flutter.gradle.tasks.BaseFlutterTaskHelper.buildBundle(BaseFlutterTaskHelper.kt:159)
+[        ] 	at com.flutter.gradle.tasks.BaseFlutterTask.buildBundle(BaseFlutterTask.kt:143)
+[        ] 	at com.flutter.gradle.tasks.FlutterTaskHelper.build$gradle(FlutterTaskHelper.kt:90)
+[        ] 	at com.flutter.gradle.tasks.FlutterTask.build(FlutterTask.kt:51)
+[        ] 	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(Unknown Source)
+[        ] 	at java.base/java.lang.reflect.Method.invoke(Unknown Source)
+[        ] 	at org.gradle.internal.reflect.JavaMethod.invoke(JavaMethod.java:125)
+[        ] 	at org.gradle.api.internal.project.taskfactory.StandardTaskAction.doExecute(StandardTaskAction.java:58)
+[        ] 	at org.gradle.api.internal.project.taskfactory.StandardTaskAction.execute(StandardTaskAction.java:51)
+[        ] 	at org.gradle.api.internal.project.taskfactory.StandardTaskAction.execute(StandardTaskAction.java:29)
+[        ] 	at org.gradle.api.internal.tasks.execution.TaskExecution$3.run(TaskExecution.java:259)
+[        ] 	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:29)
+[        ] 	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:26)
+[        ] 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
+[        ] 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
+[        ] 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:166)
+[        ] 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
+[        ] 	at org.gradle.internal.operations.DefaultBuildOperationRunner.run(DefaultBuildOperationRunner.java:47)
+[        ] 	at org.gradle.api.internal.tasks.execution.TaskExecution.executeAction(TaskExecution.java:244)
+[        ] 	at org.gradle.api.internal.tasks.execution.TaskExecution.executeActions(TaskExecution.java:227)
+[        ] 	at org.gradle.api.internal.tasks.execution.TaskExecution.executeWithPreviousOutputFiles(TaskExecution.java:210)
+[        ] 	at org.gradle.api.internal.tasks.execution.TaskExecution.execute(TaskExecution.java:176)
+[        ] 	at org.gradle.internal.execution.steps.ExecuteStep.executeInternal(ExecuteStep.java:110)
+[        ] 	at org.gradle.internal.execution.steps.ExecuteStep.access$000(ExecuteStep.java:47)
+[        ] 	at org.gradle.internal.execution.steps.ExecuteStep$1.call(ExecuteStep.java:64)
+[        ] 	at org.gradle.internal.execution.steps.ExecuteStep$1.call(ExecuteStep.java:61)
+[        ] 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:209)
+[        ] 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:204)
+[        ] 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
+[        ] 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
+[        ] 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:166)
+[        ] 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
+[        ] 	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:53)
+[        ] 	at org.gradle.internal.execution.steps.ExecuteStep.execute(ExecuteStep.java:61)
+[        ] 	at org.gradle.internal.execution.steps.ExecuteStep.execute(ExecuteStep.java:47)
+[        ] 	at org.gradle.internal.execution.steps.CancelExecutionStep.execute(CancelExecutionStep.java:42)
+[        ] 	at org.gradle.internal.execution.steps.TimeoutStep.executeWithoutTimeout(TimeoutStep.java:75)
+[        ] 	at org.gradle.internal.execution.steps.TimeoutStep.execute(TimeoutStep.java:55)
+[        ] 	at org.gradle.internal.execution.steps.PreCreateOutputParentsStep.execute(PreCreateOutputParentsStep.java:51)
+[        ] 	at org.gradle.internal.execution.steps.PreCreateOutputParentsStep.execute(PreCreateOutputParentsStep.java:29)
+[        ] 	at org.gradle.internal.execution.steps.RemovePreviousOutputsStep.executeMutable(RemovePreviousOutputsStep.java:70)
+[        ] 	at org.gradle.internal.execution.steps.RemovePreviousOutputsStep.executeMutable(RemovePreviousOutputsStep.java:40)
+[        ] 	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:25)
+[        ] 	at org.gradle.internal.execution.steps.BroadcastChangingOutputsStep.execute(BroadcastChangingOutputsStep.java:62)
+[        ] 	at org.gradle.internal.execution.steps.BroadcastChangingOutputsStep.execute(BroadcastChangingOutputsStep.java:27)
+[        ] 	at org.gradle.internal.execution.steps.CaptureOutputsAfterExecutionStep.execute(CaptureOutputsAfterExecutionStep.java:69)
+[        ] 	at org.gradle.internal.execution.steps.CaptureOutputsAfterExecutionStep.execute(CaptureOutputsAfterExecutionStep.java:46)
+[        ] 	at org.gradle.internal.execution.steps.ResolveInputChangesStep.executeMutable(ResolveInputChangesStep.java:39)
+[        ] 	at org.gradle.internal.execution.steps.ResolveInputChangesStep.executeMutable(ResolveInputChangesStep.java:28)
+[        ] 	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:25)
+[        ] 	at org.gradle.internal.execution.steps.BuildCacheStep.executeWithoutCache(BuildCacheStep.java:192)
+[        ] 	at org.gradle.internal.execution.steps.BuildCacheStep.lambda$execute$1(BuildCacheStep.java:76)
+[        ] 	at org.gradle.internal.Either$Right.fold(Either.java:176)
+[        ] 	at org.gradle.internal.execution.caching.CachingState.fold(CachingState.java:62)
+[        ] 	at org.gradle.internal.execution.steps.BuildCacheStep.execute(BuildCacheStep.java:74)
+[        ] 	at org.gradle.internal.execution.steps.BuildCacheStep.execute(BuildCacheStep.java:49)
+[        ] 	at org.gradle.internal.execution.steps.StoreExecutionStateStep.execute(StoreExecutionStateStep.java:46)
+[        ] 	at org.gradle.internal.execution.steps.StoreExecutionStateStep.execute(StoreExecutionStateStep.java:35)
+[        ] 	at org.gradle.internal.execution.steps.SkipUpToDateStep.executeBecause(SkipUpToDateStep.java:75)
+[        ] 	at org.gradle.internal.execution.steps.SkipUpToDateStep.lambda$execute$2(SkipUpToDateStep.java:53)
+[        ] 	at java.base/java.util.Optional.orElseGet(Unknown Source)
+[        ] 	at org.gradle.internal.execution.steps.SkipUpToDateStep.execute(SkipUpToDateStep.java:53)
+[        ] 	at org.gradle.internal.execution.steps.SkipUpToDateStep.execute(SkipUpToDateStep.java:35)
+[        ] 	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsFinishedStep.execute(MarkSnapshottingInputsFinishedStep.java:37)
+[        ] 	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsFinishedStep.execute(MarkSnapshottingInputsFinishedStep.java:27)
+[        ] 	at org.gradle.internal.execution.steps.ResolveIncrementalCachingStateStep.executeDelegate(ResolveIncrementalCachingStateStep.java:49)
+[        ] 	at org.gradle.internal.execution.steps.ResolveIncrementalCachingStateStep.executeDelegate(ResolveIncrementalCachingStateStep.java:27)
+[        ] 	at org.gradle.internal.execution.steps.AbstractResolveCachingStateStep.execute(AbstractResolveCachingStateStep.java:71)
+[        ] 	at org.gradle.internal.execution.steps.AbstractResolveCachingStateStep.execute(AbstractResolveCachingStateStep.java:39)
+[        ] 	at org.gradle.internal.execution.steps.ResolveChangesStep.executeMutable(ResolveChangesStep.java:63)
+[        ] 	at org.gradle.internal.execution.steps.ResolveChangesStep.executeMutable(ResolveChangesStep.java:34)
+[        ] 	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:25)
+[        ] 	at org.gradle.internal.execution.steps.ValidateStep.execute(ValidateStep.java:64)
+[        ] 	at org.gradle.internal.execution.steps.ValidateStep.execute(ValidateStep.java:42)
+[        ] 	at org.gradle.internal.execution.steps.AbstractCaptureStateBeforeExecutionStep.execute(AbstractCaptureStateBeforeExecutionStep.java:77)
+[        ] 	at org.gradle.internal.execution.steps.AbstractCaptureStateBeforeExecutionStep.execute(AbstractCaptureStateBeforeExecutionStep.java:46)
+[        ] 	at org.gradle.internal.execution.steps.AbstractSkipEmptyWorkStep.executeWithNonEmptySources(AbstractSkipEmptyWorkStep.java:133)
+[        ] 	at org.gradle.internal.execution.steps.AbstractSkipEmptyWorkStep.execute(AbstractSkipEmptyWorkStep.java:59)
+[        ] 	at org.gradle.internal.execution.steps.AbstractSkipEmptyWorkStep.execute(AbstractSkipEmptyWorkStep.java:36)
+[        ] 	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsStartedStep.execute(MarkSnapshottingInputsStartedStep.java:38)
+[        ] 	at org.gradle.internal.execution.steps.LoadPreviousExecutionStateStep.execute(LoadPreviousExecutionStateStep.java:36)
+[        ] 	at org.gradle.internal.execution.steps.LoadPreviousExecutionStateStep.execute(LoadPreviousExecutionStateStep.java:23)
+[        ] 	at org.gradle.internal.execution.steps.HandleStaleOutputsStep.executeMutable(HandleStaleOutputsStep.java:77)
+[        ] 	at org.gradle.internal.execution.steps.HandleStaleOutputsStep.executeMutable(HandleStaleOutputsStep.java:43)
+[        ] 	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:25)
+[        ] 	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.lambda$execute$0(AssignMutableWorkspaceStep.java:35)
+[        ] 	at org.gradle.api.internal.tasks.execution.TaskExecution$4.withWorkspace(TaskExecution.java:305)
+[        ] Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+[        ] You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+[        ] For more on this, please refer to https://docs.gradle.org/9.3.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+[        ] 8 actionable tasks: 3 executed, 5 up-to-date
+[        ] Watched directory hierarchies: [D:\Development\flutter\flutter\packages\flutter_tools\gradle]
+[        ] 	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.execute(AssignMutableWorkspaceStep.java:31)
+[        ] 	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.execute(AssignMutableWorkspaceStep.java:22)
+[        ] 	at org.gradle.internal.execution.steps.ChoosePipelineStep.execute(ChoosePipelineStep.java:40)
+[        ] 	at org.gradle.internal.execution.steps.ChoosePipelineStep.execute(ChoosePipelineStep.java:23)
+[        ] 	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.lambda$execute$2(ExecuteWorkBuildOperationFiringStep.java:67)
+[        ] 	at java.base/java.util.Optional.orElseGet(Unknown Source)
+[        ] 	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.execute(ExecuteWorkBuildOperationFiringStep.java:67)
+[        ] 	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.execute(ExecuteWorkBuildOperationFiringStep.java:39)
+[        ] 	at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:46)
+[        ] 	at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:34)
+[        ] 	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:44)
+[        ] 	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:31)
+[        ] 	at org.gradle.internal.execution.impl.DefaultExecutionEngine$1.execute(DefaultExecutionEngine.java:68)
+[        ] 	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.executeIfValid(ExecuteActionsTaskExecuter.java:132)
+[        ] 	... 33 more
+[        ] BUILD FAILED in 31s
+[ +184 ms] Running Gradle task 'assembleDebug'... (completed in 32.7s)
+[  +52 ms] Error: Gradle task assembleDebug failed with exit code 1
+[   +2 ms] "flutter run" took 44,139ms.
+[  +59 ms] 
+           #0      throwToolExit (package:flutter_tools/src/base/common.dart:34:3)
+           #1      RunCommand.runCommand (package:flutter_tools/src/commands/run.dart:967:9)
+           <asynchronous suspension>
+           #2      FlutterCommand.run.<anonymous closure> (package:flutter_tools/src/runner/flutter_command.dart:1663:27)
+           <asynchronous suspension>
+           #3      AppContext.run.<anonymous closure> (package:flutter_tools/src/base/context.dart:154:19)
+           <asynchronous suspension>
+           #4      CommandRunner.runCommand (package:args/command_runner.dart:212:13)
+           <asynchronous suspension>
+           #5      FlutterCommandRunner.runCommand.<anonymous closure> (package:flutter_tools/src/runner/flutter_command_runner.dart:496:9)
+           <asynchronous suspension>
+           #6      AppContext.run.<anonymous closure> (package:flutter_tools/src/base/context.dart:154:19)
+           <asynchronous suspension>
+           #7      FlutterCommandRunner.runCommand (package:flutter_tools/src/runner/flutter_command_runner.dart:431:5)
+           <asynchronous suspension>
+           #8      FlutterCommandRunner.run.<anonymous closure> (package:flutter_tools/src/runner/flutter_command_runner.dart:307:33)
+           <asynchronous suspension>
+           #9      run.<anonymous closure>.<anonymous closure> (package:flutter_tools/runner.dart:104:11)
+           <asynchronous suspension>
+           #10     AppContext.run.<anonymous closure> (package:flutter_tools/src/base/context.dart:154:19)
+           <asynchronous suspension>
+           #11     main (package:flutter_tools/executable.dart:103:3)
+           <asynchronous suspension>
+
+
+[   +1 ms] Running 3 shutdown hooks
+[  +36 ms] Shutdown hooks complete
+[ +264 ms] exiting with code 1

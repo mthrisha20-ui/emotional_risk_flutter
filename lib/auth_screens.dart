@@ -25,6 +25,24 @@ class _LoginScreenState extends State<LoginScreen> {
 
   bool loading = false;
   bool hidePassword = true;
+  bool loadingEmail = true;
+
+  @override
+  void initState() {
+    super.initState();
+    loadRegisteredEmail();
+  }
+
+  Future<void> loadRegisteredEmail() async {
+    final savedEmail = await AuthService.getUserEmail();
+
+    if (!mounted) return;
+
+    setState(() {
+      emailController.text = savedEmail;
+      loadingEmail = false;
+    });
+  }
 
   Future<void> login() async {
     final email = emailController.text.trim();
@@ -48,10 +66,14 @@ class _LoginScreenState extends State<LoginScreen> {
       if (success) {
         widget.onLoginSuccess();
       } else {
-        showMessage('Invalid email or password.');
+        showMessage(
+          'Invalid email or password. Please check your credentials.',
+        );
       }
-    } catch (e) {
-      showMessage('Unable to log in. Please try again.');
+    } catch (_) {
+      if (mounted) {
+        showMessage('Unable to log in. Please try again.');
+      }
     }
 
     if (mounted) {
@@ -87,7 +109,9 @@ class _LoginScreenState extends State<LoginScreen> {
                   size: 75,
                   color: authCyan,
                 ),
+
                 const SizedBox(height: 18),
+
                 const Text(
                   'MindCare AI',
                   style: TextStyle(
@@ -96,19 +120,43 @@ class _LoginScreenState extends State<LoginScreen> {
                     color: Colors.white,
                   ),
                 ),
+
                 const SizedBox(height: 8),
+
                 const Text(
                   'Your emotional well-being companion',
                   style: TextStyle(color: authMuted),
                   textAlign: TextAlign.center,
                 ),
+
                 const SizedBox(height: 40),
+
                 _authField(
                   controller: emailController,
                   label: 'Email Address',
                   icon: Icons.email_outlined,
                 ),
+
+                const SizedBox(height: 10),
+
+                if (loadingEmail)
+                  const CircularProgressIndicator(
+                    color: authCyan,
+                  )
+                else if (emailController.text.isNotEmpty)
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: Text(
+                      'Registered account: ${emailController.text}',
+                      style: const TextStyle(
+                        color: authMuted,
+                        fontSize: 12,
+                      ),
+                    ),
+                  ),
+
                 const SizedBox(height: 18),
+
                 TextField(
                   controller: passwordController,
                   obscureText: hidePassword,
@@ -132,13 +180,17 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                   ),
                 ),
+
                 const SizedBox(height: 28),
+
                 _button(
                   text: 'LOGIN',
-                  loading: loading,
+                  loading: loading || loadingEmail,
                   onPressed: login,
                 ),
+
                 const SizedBox(height: 20),
+
                 const Text(
                   'Your account is stored securely on this device.',
                   style: TextStyle(
@@ -175,7 +227,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
   final confirmController = TextEditingController();
 
   bool loading = false;
-  bool hidePassword = true;
 
   Future<void> register() async {
     final name = nameController.text.trim();
@@ -197,7 +248,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
     }
 
     if (password.length < 8) {
-      showMessage('Password must contain at least 8 characters.');
+      showMessage(
+        'Password must contain at least 8 characters.',
+      );
       return;
     }
 
@@ -219,9 +272,11 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
       widget.onRegistrationSuccess();
     } catch (e) {
-      showMessage(
-        e.toString().replaceFirst('Exception: ', ''),
-      );
+      if (mounted) {
+        showMessage(
+          e.toString().replaceFirst('Exception: ', ''),
+        );
+      }
     }
 
     if (mounted) {
@@ -259,7 +314,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   size: 70,
                   color: authCyan,
                 ),
+
                 const SizedBox(height: 15),
+
                 const Text(
                   'Create Account',
                   style: TextStyle(
@@ -268,44 +325,58 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     color: Colors.white,
                   ),
                 ),
+
                 const SizedBox(height: 8),
+
                 const Text(
                   'Join MindCare AI',
                   style: TextStyle(color: authMuted),
                 ),
+
                 const SizedBox(height: 30),
+
                 _authField(
                   controller: nameController,
                   label: 'Full Name',
                   icon: Icons.person_outline,
                 ),
+
                 const SizedBox(height: 15),
+
                 _authField(
                   controller: emailController,
                   label: 'Email Address',
                   icon: Icons.email_outlined,
                 ),
+
                 const SizedBox(height: 15),
+
                 _authField(
                   controller: passwordController,
                   label: 'Password (minimum 8 characters)',
                   icon: Icons.lock_outline,
                   obscure: true,
                 ),
+
                 const SizedBox(height: 15),
+
                 _authField(
                   controller: confirmController,
                   label: 'Confirm Password',
                   icon: Icons.lock_reset,
                   obscure: true,
                 ),
+
                 const SizedBox(height: 28),
+
                 _button(
                   text: 'CREATE ACCOUNT',
                   loading: loading,
                   onPressed: register,
                 ),
+
                 const SizedBox(height: 15),
+
                 const Text(
                   'One local account can be registered on this device.',
                   style: TextStyle(

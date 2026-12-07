@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -24,7 +25,18 @@ class _VoiceRecordScreenState extends State<VoiceRecordScreen> {
   String? recordingPath;
   String? predictedEmotion;
 
+  double confidence = 0;
+
+  Duration recordingDuration = Duration.zero;
+  Timer? recordingTimer;
+
   final String apiUrl = 'http://10.0.2.2:5000/predict';
+
+  static const Color background = Color(0xFFF7F5FF);
+  static const Color purple = Color(0xFF6558D3);
+  static const Color lavender = Color(0xFFEDEAFF);
+  static const Color darkText = Color(0xFF292641);
+  static const Color mutedText = Color(0xFF85819C);
 
   Future<void> startRecording() async {
     try {
@@ -51,13 +63,32 @@ class _VoiceRecordScreenState extends State<VoiceRecordScreen> {
         path: filePath,
       );
 
+      if (!mounted) return;
+
       setState(() {
         isRecording = true;
         recordingPath = null;
         predictedEmotion = null;
+        confidence = 0;
+        recordingDuration = Duration.zero;
         status = 'Recording... Speak clearly';
       });
+
+      recordingTimer?.cancel();
+
+      recordingTimer = Timer.periodic(
+        const Duration(seconds: 1),
+        (timer) {
+          if (!mounted || !isRecording) return;
+
+          setState(() {
+            recordingDuration += const Duration(seconds: 1);
+          });
+        },
+      );
     } catch (e) {
+      if (!mounted) return;
+
       setState(() {
         status = 'Recording error: $e';
       });
@@ -68,6 +99,10 @@ class _VoiceRecordScreenState extends State<VoiceRecordScreen> {
     try {
       final path = await recorder.stop();
 
+      recordingTimer?.cancel();
+
+      if (!mounted) return;
+
       setState(() {
         isRecording = false;
         recordingPath = path;
@@ -76,6 +111,10 @@ class _VoiceRecordScreenState extends State<VoiceRecordScreen> {
             : 'Recording was not saved';
       });
     } catch (e) {
+      recordingTimer?.cancel();
+
+      if (!mounted) return;
+
       setState(() {
         isRecording = false;
         status = 'Error stopping recording: $e';
@@ -84,11 +123,12 @@ class _VoiceRecordScreenState extends State<VoiceRecordScreen> {
   }
 
   Future<void> analyzeVoice() async {
-    if (recordingPath == null) return;
+    if (recordingPath == null || isAnalyzing) return;
 
     setState(() {
       isAnalyzing = true;
       predictedEmotion = null;
+      confidence = 0;
       status = 'AI is analysing your voice...';
     });
 
@@ -120,27 +160,27 @@ class _VoiceRecordScreenState extends State<VoiceRecordScreen> {
       final data = jsonDecode(response.body);
 
       if (response.statusCode == 200) {
-        // Get predicted emotion from Python API.
         final rawEmotion = data['emotion'].toString();
 
-        // Convert sad to Sad, happy to Happy, etc.
         final emotion = rawEmotion.isNotEmpty
             ? rawEmotion[0].toUpperCase() +
                 rawEmotion.substring(1).toLowerCase()
             : 'Unknown';
 
-        // Save voice prediction into shared emotion history.
+        final predictedConfidence =
+            (data['confidence'] as num?)?.toDouble() ?? 0.0;
+
         await EmotionHistory.savePrediction(
           emotion: emotion,
-          confidence:
-              (data['confidence'] as num?)?.toDouble() ?? 0.0,
-              source: 'Voice',
+          confidence: predictedConfidence,
+          source: 'Voice',
         );
 
         if (!mounted) return;
 
         setState(() {
           predictedEmotion = emotion;
+          confidence = predictedConfidence;
           status = 'Voice analysis completed and saved successfully!';
         });
       } else {
@@ -161,8 +201,390 @@ class _VoiceRecordScreenState extends State<VoiceRecordScreen> {
     }
   }
 
+  String get formattedDuration {
+    final minutes = recordingDuration.inMinutes;
+    final seconds = recordingDuration.inSeconds % 60;
+
+    return '${minutes.toString().padLeft(2, '0')}:'
+        '${seconds.toString().padLeft(2, '0')}';
+  }
+
+  Color getEmotionColor() {
+    switch (predictedEmotion?.toLowerCase()) {
+      case 'happy':
+        return const Color(0xFF21A67A);
+      case 'sad':
+      case 'angry':
+      case 'fearful':
+      case 'fear':
+        return const Color(0xFFE18A66);
+      case 'surprised':
+      case 'surprise':
+        return const Color(0xFFDA9B37);
+      case 'disgust':
+        return const Color(0xFF799B70);
+      case 'neutral':
+      case 'calm':
+        return purple;
+      default:
+        return mutedText;
+    }
+  }
+
+  IconData getEmotionIcon() {
+    switch (predictedEmotion?.toLowerCase()) {
+      case 'happy':
+        return Icons.sentiment_very_satisfied_rounded;
+      case 'sad':
+        return Icons.sentiment_dissatisfied_rounded;
+      case 'angry':
+        return Icons.mood_bad_rounded;
+      case 'fear':
+      case 'fearful':
+        return Icons.sentiment_neutral_rounded;
+      case 'surprise':
+      case 'surprised':
+        return Icons.sentiment_very_satisfied_rounded;
+      case 'disgust':
+        return Icons.sentiment_dissatisfied_rounded;
+      case 'neutral':
+      case 'calm':
+        return Icons.sentiment_neutral_rounded;
+      default:
+        return Icons.graphic_eq_rounded;
+    }
+  }
+
+  Widget buildRecordingCard() {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(
+        horizontal: 22,
+        vertical: 28,
+      ),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(25),
+        border: Border.all(
+          color: const Color(0xFFEAE7F3),
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: purple.withValues(alpha: 0.07),
+            blurRadius: 20,
+            offset: const Offset(0, 7),
+          ),
+        ],
+      ),
+      child: Column(
+        children: [
+          Container(
+            height: 145,
+            width: 145,
+            decoration: BoxDecoration(
+              color: isRecording
+                  ? const Color(0xFFFFEEEE)
+                  : lavender,
+              shape: BoxShape.circle,
+            ),
+            child: Center(
+              child: Container(
+                height: 112,
+                width: 112,
+                decoration: BoxDecoration(
+                  color: isRecording
+                      ? const Color(0xFFFFE0E0)
+                      : const Color(0xFFE2DDFF),
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(
+                  isRecording
+                      ? Icons.mic_rounded
+                      : Icons.graphic_eq_rounded,
+                  color: isRecording
+                      ? Colors.redAccent
+                      : purple,
+                  size: 58,
+                ),
+              ),
+            ),
+          ),
+
+          const SizedBox(height: 23),
+
+          Text(
+            isRecording
+                ? 'Listening to your voice'
+                : 'Voice Recording',
+            style: const TextStyle(
+              fontSize: 21,
+              fontWeight: FontWeight.bold,
+              color: darkText,
+            ),
+          ),
+
+          const SizedBox(height: 10),
+
+          Text(
+            status,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: 13,
+              height: 1.5,
+              color: isRecording
+                  ? Colors.redAccent
+                  : mutedText,
+            ),
+          ),
+
+          const SizedBox(height: 22),
+
+          Container(
+            padding: const EdgeInsets.symmetric(
+              horizontal: 22,
+              vertical: 12,
+            ),
+            decoration: BoxDecoration(
+              color: isRecording
+                  ? const Color(0xFFFFEEEE)
+                  : lavender,
+              borderRadius: BorderRadius.circular(30),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(
+                  Icons.timer_outlined,
+                  color: isRecording
+                      ? Colors.redAccent
+                      : purple,
+                  size: 20,
+                ),
+                const SizedBox(width: 9),
+                Text(
+                  formattedDuration,
+                  style: TextStyle(
+                    fontSize: 19,
+                    fontWeight: FontWeight.bold,
+                    color: isRecording
+                        ? Colors.redAccent
+                        : purple,
+                  ),
+                ),
+              ],
+            ),
+          ),
+
+          if (isRecording) ...[
+            const SizedBox(height: 22),
+            const LinearProgressIndicator(
+              backgroundColor: Color(0xFFFFE0E0),
+              color: Colors.redAccent,
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget buildResultCard() {
+    final emotionColor = getEmotionColor();
+
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(19),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(23),
+        border: Border.all(
+          color: const Color(0xFFEAE7F3),
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: purple.withValues(alpha: 0.06),
+            blurRadius: 15,
+            offset: const Offset(0, 5),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Row(
+            children: [
+              Icon(
+                Icons.auto_awesome_rounded,
+                color: purple,
+                size: 20,
+              ),
+              SizedBox(width: 9),
+              Text(
+                'YOUR VOICE RESULT',
+                style: TextStyle(
+                  color: mutedText,
+                  fontSize: 11,
+                  fontWeight: FontWeight.bold,
+                  letterSpacing: 1.1,
+                ),
+              ),
+            ],
+          ),
+
+          const SizedBox(height: 18),
+
+          if (isAnalyzing)
+            const Row(
+              children: [
+                SizedBox(
+                  height: 30,
+                  width: 30,
+                  child: CircularProgressIndicator(
+                    color: purple,
+                    strokeWidth: 3,
+                  ),
+                ),
+                SizedBox(width: 15),
+                Expanded(
+                  child: Text(
+                    'AI is analysing your voice...',
+                    style: TextStyle(
+                      color: purple,
+                      fontWeight: FontWeight.w600,
+                      fontSize: 14,
+                    ),
+                  ),
+                ),
+              ],
+            )
+          else
+            Row(
+              children: [
+                Container(
+                  width: 57,
+                  height: 57,
+                  decoration: BoxDecoration(
+                    color: emotionColor.withValues(alpha: 0.12),
+                    borderRadius: BorderRadius.circular(18),
+                  ),
+                  child: Icon(
+                    predictedEmotion != null
+                        ? getEmotionIcon()
+                        : Icons.graphic_eq_rounded,
+                    color: emotionColor,
+                    size: 32,
+                  ),
+                ),
+
+                const SizedBox(width: 15),
+
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        predictedEmotion ?? 'Waiting for analysis',
+                        style: TextStyle(
+                          fontSize: 21,
+                          fontWeight: FontWeight.bold,
+                          color: predictedEmotion != null
+                              ? emotionColor
+                              : darkText,
+                        ),
+                      ),
+                      const SizedBox(height: 5),
+                      Text(
+                        predictedEmotion != null
+                            ? 'Voice prediction completed'
+                            : 'Your result will appear here',
+                        style: const TextStyle(
+                          fontSize: 12,
+                          color: mutedText,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+
+          if (predictedEmotion != null && confidence > 0) ...[
+            const SizedBox(height: 20),
+
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                const Text(
+                  'Model confidence',
+                  style: TextStyle(
+                    color: darkText,
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                Text(
+                  '${confidence.toStringAsFixed(2)}%',
+                  style: const TextStyle(
+                    color: purple,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 14,
+                  ),
+                ),
+              ],
+            ),
+
+            const SizedBox(height: 9),
+
+            ClipRRect(
+              borderRadius: BorderRadius.circular(20),
+              child: LinearProgressIndicator(
+                value: (confidence / 100).clamp(0.0, 1.0),
+                minHeight: 9,
+                backgroundColor: lavender,
+                color: purple,
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget buildActionButton({
+    required VoidCallback? onPressed,
+    required IconData icon,
+    required String label,
+    required Color color,
+  }) {
+    return SizedBox(
+      width: double.infinity,
+      height: 57,
+      child: ElevatedButton.icon(
+        onPressed: onPressed,
+        icon: Icon(icon),
+        label: Text(
+          label,
+          style: const TextStyle(
+            fontSize: 15,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        style: ElevatedButton.styleFrom(
+          backgroundColor: color,
+          foregroundColor: Colors.white,
+          disabledBackgroundColor: const Color(0xFFB9B3E4),
+          disabledForegroundColor: Colors.white,
+          elevation: 3,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(17),
+          ),
+        ),
+      ),
+    );
+  }
+
   @override
   void dispose() {
+    recordingTimer?.cancel();
     recorder.dispose();
     super.dispose();
   }
@@ -170,128 +592,147 @@ class _VoiceRecordScreenState extends State<VoiceRecordScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF0D0E20),
+      backgroundColor: background,
+
       appBar: AppBar(
-        backgroundColor: const Color(0xFF191A31),
-        foregroundColor: Colors.white,
-        title: const Text('Voice Emotion Analysis'),
-      ),
-      body: Center(
-        child: SingleChildScrollView(
-          child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                const Icon(
-                  Icons.graphic_eq,
-                  size: 100,
-                  color: Color(0xFF08B9E9),
-                ),
-                const SizedBox(height: 25),
-                const Text(
-                  'Voice Recording',
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 25,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-                const SizedBox(height: 15),
-                Text(
-                  status,
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(
-                    color: Color(0xFF08B9E9),
-                    fontSize: 15,
-                  ),
-                ),
-                const SizedBox(height: 35),
-
-                if (isRecording)
-                  ElevatedButton.icon(
-                    onPressed: stopRecording,
-                    icon: const Icon(Icons.stop),
-                    label: const Text('Stop Recording'),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.red,
-                      foregroundColor: Colors.white,
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 28,
-                        vertical: 16,
-                      ),
-                    ),
-                  )
-                else if (!isAnalyzing)
-                  ElevatedButton.icon(
-                    onPressed: startRecording,
-                    icon: const Icon(Icons.mic),
-                    label: const Text('Start Recording'),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF6558D3),
-                      foregroundColor: Colors.white,
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 28,
-                        vertical: 16,
-                      ),
-                    ),
-                  ),
-
-                const SizedBox(height: 20),
-
-                if (recordingPath != null && !isRecording)
-                  ElevatedButton.icon(
-                    onPressed: isAnalyzing ? null : analyzeVoice,
-                    icon: const Icon(Icons.psychology),
-                    label: const Text('Analyse My Voice'),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF08B9E9),
-                      foregroundColor: Colors.white,
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 28,
-                        vertical: 16,
-                      ),
-                    ),
-                  ),
-
-                if (isAnalyzing) ...[
-                  const SizedBox(height: 25),
-                  const CircularProgressIndicator(
-                    color: Color(0xFF08B9E9),
-                  ),
-                ],
-
-                if (predictedEmotion != null) ...[
-                  const SizedBox(height: 30),
-                  const Text(
-                    'Predicted Voice Emotion',
-                    style: TextStyle(
-                      color: Colors.white70,
-                      fontSize: 17,
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                  Text(
-                    predictedEmotion!.toUpperCase(),
-                    style: const TextStyle(
-                      color: Color(0xFF08B9E9),
-                      fontSize: 30,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                  const Text(
-                    'This is an experimental AI prediction, '
-                    'not a clinical assessment.',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      color: Colors.white54,
-                      fontSize: 12,
-                    ),
-                  ),
-                ],
-              ],
+        backgroundColor: background,
+        foregroundColor: darkText,
+        elevation: 0,
+        centerTitle: false,
+        title: const Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'Voice Analysis',
+              style: TextStyle(
+                color: darkText,
+                fontWeight: FontWeight.bold,
+                fontSize: 19,
+              ),
             ),
+            Text(
+              'Understand your voice patterns',
+              style: TextStyle(
+                color: mutedText,
+                fontSize: 11,
+                fontWeight: FontWeight.normal,
+              ),
+            ),
+          ],
+        ),
+      ),
+
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(20, 12, 20, 25),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text(
+                'Let your voice express itself',
+                style: TextStyle(
+                  fontSize: 23,
+                  fontWeight: FontWeight.bold,
+                  color: darkText,
+                ),
+              ),
+
+              const SizedBox(height: 8),
+
+              const Text(
+                'Record your voice clearly so the AI can analyse its emotional patterns.',
+                style: TextStyle(
+                  fontSize: 13,
+                  height: 1.5,
+                  color: mutedText,
+                ),
+              ),
+
+              const SizedBox(height: 22),
+
+              buildRecordingCard(),
+
+              const SizedBox(height: 20),
+
+              if (isRecording)
+                buildActionButton(
+                  onPressed: stopRecording,
+                  icon: Icons.stop_circle_rounded,
+                  label: 'Stop Recording',
+                  color: const Color(0xFFE15F70),
+                )
+              else if (!isAnalyzing && recordingPath == null)
+                buildActionButton(
+                  onPressed: startRecording,
+                  icon: Icons.mic_rounded,
+                  label: 'Start Recording',
+                  color: purple,
+                ),
+
+              if (recordingPath != null &&
+                  !isRecording &&
+                  !isAnalyzing) ...[
+                buildActionButton(
+                  onPressed: analyzeVoice,
+                  icon: Icons.psychology_rounded,
+                  label: 'Analyse My Voice',
+                  color: purple,
+                ),
+
+                const SizedBox(height: 12),
+
+                buildActionButton(
+                  onPressed: startRecording,
+                  icon: Icons.refresh_rounded,
+                  label: 'Record Again',
+                  color: const Color(0xFF8B83D9),
+                ),
+              ],
+
+              if (isAnalyzing) ...[
+                const SizedBox(height: 10),
+                const LinearProgressIndicator(
+                  color: purple,
+                  backgroundColor: lavender,
+                ),
+              ],
+
+              const SizedBox(height: 20),
+
+              buildResultCard(),
+
+              const SizedBox(height: 18),
+
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(15),
+                decoration: BoxDecoration(
+                  color: lavender,
+                  borderRadius: BorderRadius.circular(17),
+                ),
+                child: const Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Icon(
+                      Icons.info_outline_rounded,
+                      color: purple,
+                      size: 21,
+                    ),
+                    SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        'Speak naturally in a quiet environment. The AI analyses audio patterns to estimate an emotion. This is an experimental prediction, not a clinical assessment.',
+                        style: TextStyle(
+                          fontSize: 11,
+                          height: 1.5,
+                          color: darkText,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
           ),
         ),
       ),

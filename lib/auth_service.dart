@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:math';
+
 import 'package:cryptography/cryptography.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
@@ -21,7 +22,13 @@ class AuthService {
 
   static Future<bool> isRegistered() async {
     final email = await _storage.read(key: _emailKey);
-    return email != null && email.isNotEmpty;
+    final salt = await _storage.read(key: _saltKey);
+    final hash = await _storage.read(key: _hashKey);
+
+    return email != null &&
+        email.trim().isNotEmpty &&
+        salt != null &&
+        hash != null;
   }
 
   static Future<bool> isLoggedIn() async {
@@ -89,33 +96,40 @@ class AuthService {
       return false;
     }
 
-    if (email.trim().toLowerCase() != savedEmail) {
+    final enteredEmail = email.trim().toLowerCase();
+    final storedEmail = savedEmail.trim().toLowerCase();
+
+    if (enteredEmail != storedEmail) {
       return false;
     }
 
-    final salt = base64Decode(savedSalt);
+    try {
+      final salt = base64Decode(savedSalt);
 
-    final secretKey = await _algorithm.deriveKey(
-      secretKey: SecretKey(utf8.encode(password)),
-      nonce: salt,
-    );
-
-    final enteredHash = await secretKey.extractBytes();
-    final originalHash = base64Decode(savedHash);
-
-    final isCorrect = _constantTimeEquals(
-      enteredHash,
-      originalHash,
-    );
-
-    if (isCorrect) {
-      await _storage.write(
-        key: _sessionKey,
-        value: 'true',
+      final secretKey = await _algorithm.deriveKey(
+        secretKey: SecretKey(utf8.encode(password)),
+        nonce: salt,
       );
-    }
 
-    return isCorrect;
+      final enteredHash = await secretKey.extractBytes();
+      final originalHash = base64Decode(savedHash);
+
+      final isCorrect = _constantTimeEquals(
+        enteredHash,
+        originalHash,
+      );
+
+      if (isCorrect) {
+        await _storage.write(
+          key: _sessionKey,
+          value: 'true',
+        );
+      }
+
+      return isCorrect;
+    } catch (_) {
+      return false;
+    }
   }
 
   static Future<String> getUserName() async {

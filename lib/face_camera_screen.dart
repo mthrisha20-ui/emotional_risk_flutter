@@ -39,6 +39,12 @@ class _FaceCameraScreenState extends State<FaceCameraScreen> {
     'Surprise',
   ];
 
+  static const Color background = Color(0xFFF7F5FF);
+  static const Color purple = Color(0xFF6558D3);
+  static const Color lavender = Color(0xFFEDEAFF);
+  static const Color darkText = Color(0xFF292641);
+  static const Color mutedText = Color(0xFF85819C);
+
   @override
   void initState() {
     super.initState();
@@ -85,7 +91,6 @@ class _FaceCameraScreenState extends State<FaceCameraScreen> {
 
       setState(() {
         cameraReady = true;
-
         result = modelReady
             ? 'Ready to detect face'
             : 'Emotion model could not be loaded';
@@ -106,7 +111,6 @@ class _FaceCameraScreenState extends State<FaceCameraScreen> {
     }
   }
 
-  // Crop face using coordinates from the upright image.
   img.Image cropDetectedFace(
     img.Image originalImage,
     Rect boundingBox,
@@ -149,7 +153,6 @@ class _FaceCameraScreenState extends State<FaceCameraScreen> {
     );
   }
 
-  // Convert the face to the model's expected input.
   List<List<List<List<double>>>> prepareModelInput(
     img.Image faceImage,
   ) {
@@ -199,13 +202,11 @@ class _FaceCameraScreenState extends State<FaceCameraScreen> {
     String? uprightImagePath;
 
     try {
-      // 1. Capture image from emulator camera.
       final picture = await cameraController!.takePicture();
 
       debugPrint('\n========== CAMERA CAPTURE ==========');
       debugPrint('Image path: ${picture.path}');
 
-      // 2. Decode captured image.
       final bytes = await File(picture.path).readAsBytes();
 
       final decodedImage = img.decodeImage(bytes);
@@ -218,15 +219,12 @@ class _FaceCameraScreenState extends State<FaceCameraScreen> {
         'Original image: ${decodedImage.width} x ${decodedImage.height}',
       );
 
-      // 3. Correct image orientation.
       final uprightImage = img.bakeOrientation(decodedImage);
 
       debugPrint(
         'Upright image: ${uprightImage.width} x ${uprightImage.height}',
       );
 
-      // 4. Save an orientation-corrected JPEG without EXIF rotation.
-      // ML Kit and cropping will now use the same image coordinates.
       uprightImagePath = '${picture.path}.upright.jpg';
 
       final uprightBytes = img.encodeJpg(
@@ -239,7 +237,6 @@ class _FaceCameraScreenState extends State<FaceCameraScreen> {
         flush: true,
       );
 
-      // 5. Detect faces on the corrected image.
       final inputImage = InputImage.fromFilePath(
         uprightImagePath,
       );
@@ -259,7 +256,6 @@ class _FaceCameraScreenState extends State<FaceCameraScreen> {
         return;
       }
 
-      // 6. Select the largest detected face.
       final largestFace = faces.reduce((a, b) {
         final areaA =
             a.boundingBox.width * a.boundingBox.height;
@@ -277,24 +273,20 @@ class _FaceCameraScreenState extends State<FaceCameraScreen> {
       debugPrint('Image width: ${uprightImage.width}');
       debugPrint('Image height: ${uprightImage.height}');
 
-      // 7. Crop the face from the same upright image.
       final faceImage = cropDetectedFace(
         uprightImage,
         faceBox,
       );
 
-      // 8. Prepare model input.
       final input = prepareModelInput(faceImage);
 
       debugPrint('Model input prepared: 1 x 48 x 48 x 1');
 
-      // 9. Prepare model output.
       final output = List.generate(
         1,
         (_) => List<double>.filled(7, 0),
       );
 
-      // 10. Run TFLite emotion prediction.
       faceModel.interpreter!.run(input, output);
 
       final scores = output[0];
@@ -307,7 +299,6 @@ class _FaceCameraScreenState extends State<FaceCameraScreen> {
         );
       }
 
-      // 11. Find highest-scoring emotion.
       int bestIndex = 0;
 
       for (int i = 1; i < scores.length; i++) {
@@ -323,7 +314,6 @@ class _FaceCameraScreenState extends State<FaceCameraScreen> {
       debugPrint('Emotion: $detectedEmotion');
       debugPrint('Confidence: $detectedConfidence');
 
-      // 12. Save valid prediction.
       await EmotionHistory.savePrediction(
         emotion: detectedEmotion,
         confidence: detectedConfidence,
@@ -347,7 +337,6 @@ class _FaceCameraScreenState extends State<FaceCameraScreen> {
         confidence = 0;
       });
     } finally {
-      // Remove temporary corrected image.
       if (uprightImagePath != null) {
         try {
           final file = File(uprightImagePath);
@@ -368,6 +357,330 @@ class _FaceCameraScreenState extends State<FaceCameraScreen> {
     }
   }
 
+  Color getEmotionColor() {
+    switch (result.toLowerCase()) {
+      case 'happy':
+        return const Color(0xFF21A67A);
+      case 'sad':
+      case 'angry':
+      case 'fear':
+        return const Color(0xFFE18A66);
+      case 'surprise':
+        return const Color(0xFFDA9B37);
+      case 'disgust':
+        return const Color(0xFF799B70);
+      case 'neutral':
+        return purple;
+      case 'no face detected':
+        return const Color(0xFFE16C78);
+      default:
+        return mutedText;
+    }
+  }
+
+  IconData getEmotionIcon() {
+    switch (result.toLowerCase()) {
+      case 'happy':
+        return Icons.sentiment_very_satisfied_rounded;
+      case 'sad':
+        return Icons.sentiment_dissatisfied_rounded;
+      case 'angry':
+        return Icons.mood_bad_rounded;
+      case 'fear':
+        return Icons.sentiment_neutral_rounded;
+      case 'surprise':
+        return Icons.sentiment_very_satisfied_rounded;
+      case 'disgust':
+        return Icons.sentiment_dissatisfied_rounded;
+      case 'neutral':
+        return Icons.sentiment_neutral_rounded;
+      case 'no face detected':
+        return Icons.face_retouching_off_rounded;
+      default:
+        return Icons.face_rounded;
+    }
+  }
+
+  Widget buildCameraCard() {
+    return Container(
+      width: double.infinity,
+      height: 330,
+      padding: const EdgeInsets.all(10),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(25),
+        border: Border.all(color: const Color(0xFFEAE7F3)),
+        boxShadow: [
+          BoxShadow(
+            color: purple.withValues(alpha: 0.08),
+            blurRadius: 20,
+            offset: const Offset(0, 8),
+          ),
+        ],
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(19),
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            Container(color: const Color(0xFF171629)),
+
+            if (cameraReady && cameraController != null)
+              CameraPreview(cameraController!)
+            else
+              const Center(
+                child: CircularProgressIndicator(
+                  color: Colors.white,
+                ),
+              ),
+
+            Positioned(
+              top: 12,
+              left: 12,
+              child: Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 8,
+                ),
+                decoration: BoxDecoration(
+                  color: Colors.black.withValues(alpha: 0.55),
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Container(
+                      width: 8,
+                      height: 8,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: cameraReady
+                            ? Colors.greenAccent
+                            : Colors.orangeAccent,
+                      ),
+                    ),
+                    const SizedBox(width: 7),
+                    Text(
+                      cameraReady ? 'CAMERA READY' : 'INITIALIZING',
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 10,
+                        fontWeight: FontWeight.bold,
+                        letterSpacing: 0.8,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+
+            Positioned(
+              bottom: 12,
+              right: 12,
+              child: Container(
+                padding: const EdgeInsets.all(9),
+                decoration: BoxDecoration(
+                  color: Colors.black.withValues(alpha: 0.45),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: const Icon(
+                  Icons.flip_camera_android_rounded,
+                  color: Colors.white,
+                  size: 19,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget buildResultCard() {
+    final emotionColor = getEmotionColor();
+
+    final hasPrediction = confidence > 0 &&
+        emotions.any(
+          (emotion) => emotion.toLowerCase() == result.toLowerCase(),
+        );
+
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(19),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(23),
+        border: Border.all(color: const Color(0xFFEAE7F3)),
+        boxShadow: [
+          BoxShadow(
+            color: purple.withValues(alpha: 0.06),
+            blurRadius: 15,
+            offset: const Offset(0, 5),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              const Icon(
+                Icons.auto_awesome_rounded,
+                color: purple,
+                size: 20,
+              ),
+              const SizedBox(width: 9),
+              const Text(
+                'YOUR EMOTION RESULT',
+                style: TextStyle(
+                  color: mutedText,
+                  fontSize: 11,
+                  fontWeight: FontWeight.bold,
+                  letterSpacing: 1.1,
+                ),
+              ),
+            ],
+          ),
+
+          const SizedBox(height: 17),
+
+          Row(
+            children: [
+              Container(
+                width: 57,
+                height: 57,
+                decoration: BoxDecoration(
+                  color: emotionColor.withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(18),
+                ),
+                child: Icon(
+                  getEmotionIcon(),
+                  color: emotionColor,
+                  size: 32,
+                ),
+              ),
+
+              const SizedBox(width: 15),
+
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      analysing ? 'Analysing...' : result,
+                      style: TextStyle(
+                        fontSize: 21,
+                        fontWeight: FontWeight.bold,
+                        color: emotionColor,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      hasPrediction
+                          ? 'Face emotion prediction completed'
+                          : analysing
+                              ? 'Please wait while we analyse your face'
+                              : 'Your result will appear here',
+                      style: const TextStyle(
+                        fontSize: 12,
+                        color: mutedText,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+
+          if (analysing) ...[
+            const SizedBox(height: 17),
+            const LinearProgressIndicator(
+              color: purple,
+              backgroundColor: lavender,
+            ),
+          ],
+
+          if (hasPrediction) ...[
+            const SizedBox(height: 20),
+
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                const Text(
+                  'Model confidence',
+                  style: TextStyle(
+                    color: darkText,
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                Text(
+                  '${confidence.toStringAsFixed(2)}%',
+                  style: const TextStyle(
+                    color: purple,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 14,
+                  ),
+                ),
+              ],
+            ),
+
+            const SizedBox(height: 9),
+
+            ClipRRect(
+              borderRadius: BorderRadius.circular(20),
+              child: LinearProgressIndicator(
+                value: (confidence / 100).clamp(0.0, 1.0),
+                minHeight: 9,
+                backgroundColor: lavender,
+                color: purple,
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget buildDetectButton() {
+    final canDetect = cameraReady && modelReady && !analysing;
+
+    return SizedBox(
+      width: double.infinity,
+      height: 58,
+      child: ElevatedButton.icon(
+        onPressed: canDetect ? detectEmotion : null,
+        icon: analysing
+            ? const SizedBox(
+                height: 20,
+                width: 20,
+                child: CircularProgressIndicator(
+                  color: Colors.white,
+                  strokeWidth: 2,
+                ),
+              )
+            : const Icon(Icons.face_retouching_natural_rounded),
+        label: Text(
+          analysing ? 'Analysing your face...' : 'Detect Emotion',
+          style: const TextStyle(
+            fontSize: 16,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        style: ElevatedButton.styleFrom(
+          backgroundColor: purple,
+          foregroundColor: Colors.white,
+          disabledBackgroundColor: const Color(0xFFB9B3E4),
+          disabledForegroundColor: Colors.white,
+          elevation: 3,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(18),
+          ),
+        ),
+      ),
+    );
+  }
+
   @override
   void dispose() {
     cameraController?.dispose();
@@ -380,86 +693,107 @@ class _FaceCameraScreenState extends State<FaceCameraScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: background,
+
       appBar: AppBar(
-        title: const Text('Facial Emotion Detection'),
-        backgroundColor: const Color(0xFF5267D8),
-        foregroundColor: Colors.white,
-      ),
-      body: Padding(
-        padding: const EdgeInsets.all(20),
-        child: Column(
+        backgroundColor: background,
+        foregroundColor: darkText,
+        elevation: 0,
+        centerTitle: false,
+        title: const Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
-              'Position your face inside the camera view',
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-
-            const SizedBox(height: 20),
-
-            Expanded(
-              child: Container(
-                width: double.infinity,
-                decoration: BoxDecoration(
-                  color: Colors.black,
-                  borderRadius: BorderRadius.circular(20),
-                ),
-                clipBehavior: Clip.antiAlias,
-                child: cameraReady && cameraController != null
-                    ? CameraPreview(cameraController!)
-                    : const Center(
-                        child: CircularProgressIndicator(),
-                      ),
-              ),
-            ),
-
-            const SizedBox(height: 20),
-
             Text(
-              result,
-              textAlign: TextAlign.center,
+              'Face Analysis',
               style: TextStyle(
-                fontSize: 23,
+                color: darkText,
                 fontWeight: FontWeight.bold,
-                color: result == 'No Face Detected'
-                    ? Colors.red
-                    : const Color(0xFF5267D8),
+                fontSize: 19,
               ),
             ),
-
-            const SizedBox(height: 8),
-
-            if (confidence > 0)
-              Text(
-                'Model confidence: ${confidence.toStringAsFixed(2)}%',
-                style: const TextStyle(fontSize: 15),
-              ),
-
-            const SizedBox(height: 20),
-
-            SizedBox(
-              width: double.infinity,
-              height: 55,
-              child: ElevatedButton.icon(
-                onPressed: cameraReady &&
-                        modelReady &&
-                        !analysing
-                    ? detectEmotion
-                    : null,
-                icon: const Icon(Icons.face),
-                label: Text(
-                  analysing ? 'Analysing...' : 'Detect Emotion',
-                ),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF5267D8),
-                  foregroundColor: Colors.white,
-                ),
+            Text(
+              'Understand your facial expressions',
+              style: TextStyle(
+                color: mutedText,
+                fontSize: 11,
+                fontWeight: FontWeight.normal,
               ),
             ),
           ],
+        ),
+      ),
+
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(20, 12, 20, 25),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text(
+                "Let's understand your emotions",
+                style: TextStyle(
+                  fontSize: 23,
+                  fontWeight: FontWeight.bold,
+                  color: darkText,
+                ),
+              ),
+
+              const SizedBox(height: 8),
+
+              const Text(
+                'Look straight at the camera and keep your face visible.',
+                style: TextStyle(
+                  fontSize: 13,
+                  height: 1.5,
+                  color: mutedText,
+                ),
+              ),
+
+              const SizedBox(height: 20),
+
+              buildCameraCard(),
+
+              const SizedBox(height: 20),
+
+              buildResultCard(),
+
+              const SizedBox(height: 20),
+
+              buildDetectButton(),
+
+              const SizedBox(height: 16),
+
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(14),
+                decoration: BoxDecoration(
+                  color: lavender,
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                child: const Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Icon(
+                      Icons.info_outline_rounded,
+                      color: purple,
+                      size: 20,
+                    ),
+                    SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        'For better results, make sure your face is clearly visible and the lighting is sufficient. This is an AI-generated facial expression estimate, not a clinical diagnosis.',
+                        style: TextStyle(
+                          fontSize: 11,
+                          height: 1.5,
+                          color: darkText,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

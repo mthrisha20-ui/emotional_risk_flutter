@@ -15,13 +15,16 @@ class ProgressReportScreen extends StatefulWidget {
       _ProgressReportScreenState();
 }
 
-class _ProgressReportScreenState
-    extends State<ProgressReportScreen> {
-  static const Color background = Color(0xFF0D0E20);
-  static const Color panel = Color(0xFF191A31);
+class _ProgressReportScreenState extends State<ProgressReportScreen> {
+  // Lavender theme
+  static const Color background = Color(0xFFF7F5FF);
+  static const Color white = Colors.white;
   static const Color purple = Color(0xFF6558D3);
-  static const Color cyan = Color(0xFF08B9E9);
+  static const Color lavender = Color(0xFFEDEAFF);
+  static const Color darkText = Color(0xFF292641);
+  static const Color muted = Color(0xFF85819C);
   static const Color green = Color(0xFF21B99A);
+  static const Color cyan = Color(0xFF08B9E9);
   static const Color orange = Color(0xFFFF9C25);
 
   static const String clinicalKey =
@@ -86,6 +89,8 @@ class _ProgressReportScreenState
     return result;
   }
 
+  // COUNTS
+
   int get faceCount {
     return emotionHistory.where((record) {
       return (record['source'] ?? '')
@@ -137,7 +142,8 @@ class _ProgressReportScreenState
     }
   }
 
-  // GENERATE PDF
+  // PDF GENERATION
+  // Existing report sections and saved-data structure preserved.
 
   Future<Uint8List> generatePdf() async {
     final document = pw.Document();
@@ -218,8 +224,6 @@ class _ProgressReportScreenState
 
             pw.SizedBox(height: 12),
 
-            // SECTION 1: SUMMARY
-
             pw.Text(
               '1. OVERALL SUMMARY',
               style: pw.TextStyle(
@@ -260,8 +264,6 @@ class _ProgressReportScreenState
             ),
 
             pw.SizedBox(height: 22),
-
-            // SECTION 2: EMOTION DISTRIBUTION
 
             pw.Text(
               '2. EMOTION DISTRIBUTION',
@@ -331,8 +333,6 @@ class _ProgressReportScreenState
 
             pw.SizedBox(height: 20),
 
-            // SECTION 3: FACE AND VOICE
-
             pw.Text(
               '3. FACIAL AND VOICE ANALYSIS RECORDS',
               style: pw.TextStyle(
@@ -381,8 +381,6 @@ class _ProgressReportScreenState
               ),
 
             pw.SizedBox(height: 22),
-
-            // SECTION 4: QUESTIONNAIRE
 
             pw.Text(
               '4. QUESTIONNAIRE ASSESSMENT HISTORY',
@@ -468,8 +466,6 @@ class _ProgressReportScreenState
               }),
 
             pw.SizedBox(height: 22),
-
-            // SECTION 5: CLINICAL PARAMETERS
 
             pw.Text(
               '5. CLINICAL PARAMETERS HISTORY',
@@ -565,8 +561,6 @@ class _ProgressReportScreenState
 
             pw.Divider(),
 
-            // DISCLAIMER
-
             pw.Text(
               '6. IMPORTANT NOTE',
               style: pw.TextStyle(
@@ -604,12 +598,8 @@ class _ProgressReportScreenState
     if (emotionHistory.isEmpty &&
         questionnaireHistory.isEmpty &&
         clinicalHistory.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text(
-            'No records available. Complete an analysis, questionnaire or clinical entry first.',
-          ),
-        ),
+      showMessage(
+        'No records available. Complete an analysis, questionnaire or clinical entry first.',
       );
       return;
     }
@@ -628,11 +618,7 @@ class _ProgressReportScreenState
     } catch (error) {
       if (!mounted) return;
 
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('Could not generate report: $error'),
-        ),
-      );
+      showMessage('Could not generate report: $error');
     } finally {
       if (mounted) {
         setState(() {
@@ -642,27 +628,62 @@ class _ProgressReportScreenState
     }
   }
 
-  Widget summaryCard(
-    String title,
-    String value,
-    IconData icon,
-    Color color,
-  ) {
+  void showMessage(String message) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(message),
+        behavior: SnackBarBehavior.floating,
+        backgroundColor: darkText,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
+        ),
+      ),
+    );
+  }
+
+  // SUMMARY CARD
+
+  Widget summaryCard({
+    required String title,
+    required String value,
+    required IconData icon,
+    required Color color,
+  }) {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: panel,
-        borderRadius: BorderRadius.circular(15),
+        color: white,
+        borderRadius: BorderRadius.circular(17),
+        border: Border.all(color: lavender),
+        boxShadow: [
+          BoxShadow(
+            color: purple.withValues(alpha: 0.04),
+            blurRadius: 10,
+            offset: const Offset(0, 4),
+          ),
+        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(icon, color: color, size: 25),
-          const SizedBox(height: 12),
+          Container(
+            height: 40,
+            width: 40,
+            decoration: BoxDecoration(
+              color: color.withValues(alpha: 0.12),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Icon(
+              icon,
+              color: color,
+              size: 21,
+            ),
+          ),
+          const SizedBox(height: 14),
           Text(
             value,
             style: TextStyle(
-              fontSize: 25,
+              fontSize: 27,
               fontWeight: FontWeight.bold,
               color: color,
             ),
@@ -672,7 +693,137 @@ class _ProgressReportScreenState
             title,
             style: const TextStyle(
               fontSize: 11,
-              color: Colors.white60,
+              color: muted,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget sectionHeading(String title, String subtitle) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          title,
+          style: const TextStyle(
+            color: darkText,
+            fontSize: 18,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        const SizedBox(height: 5),
+        Text(
+          subtitle,
+          style: const TextStyle(
+            color: muted,
+            fontSize: 12,
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget reportCategoryCard({
+    required String title,
+    required String description,
+    required IconData icon,
+    required Color color,
+    required int count,
+  }) {
+    return Container(
+      margin: const EdgeInsets.only(bottom: 11),
+      padding: const EdgeInsets.all(15),
+      decoration: BoxDecoration(
+        color: white,
+        borderRadius: BorderRadius.circular(15),
+        border: Border.all(color: lavender),
+      ),
+      child: Row(
+        children: [
+          Container(
+            height: 43,
+            width: 43,
+            decoration: BoxDecoration(
+              color: color.withValues(alpha: 0.12),
+              borderRadius: BorderRadius.circular(13),
+            ),
+            child: Icon(
+              icon,
+              color: color,
+            ),
+          ),
+          const SizedBox(width: 13),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: const TextStyle(
+                    color: darkText,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 13,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  description,
+                  style: const TextStyle(
+                    color: muted,
+                    fontSize: 11,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Text(
+            count.toString(),
+            style: TextStyle(
+              color: color,
+              fontWeight: FontWeight.bold,
+              fontSize: 20,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget emptyState() {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(25),
+      decoration: BoxDecoration(
+        color: white,
+        borderRadius: BorderRadius.circular(17),
+        border: Border.all(color: lavender),
+      ),
+      child: const Column(
+        children: [
+          Icon(
+            Icons.insert_chart_outlined,
+            size: 45,
+            color: purple,
+          ),
+          SizedBox(height: 12),
+          Text(
+            'No report data available yet.',
+            style: TextStyle(
+              color: darkText,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+          SizedBox(height: 6),
+          Text(
+            'Complete an analysis or assessment to see your progress here.',
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              color: muted,
+              fontSize: 12,
+              height: 1.5,
             ),
           ),
         ],
@@ -682,125 +833,101 @@ class _ProgressReportScreenState
 
   @override
   Widget build(BuildContext context) {
+    final totalRecords = emotionHistory.length +
+        questionnaireHistory.length +
+        clinicalHistory.length;
+
     return Scaffold(
       backgroundColor: background,
       appBar: AppBar(
         backgroundColor: background,
-        title: const Text('Progress Report'),
+        elevation: 0,
+        centerTitle: false,
+        title: const Text(
+          'Progress Report',
+          style: TextStyle(
+            color: darkText,
+            fontSize: 19,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        iconTheme: const IconThemeData(color: darkText),
+        actions: [
+          IconButton(
+            onPressed: loadReportData,
+            tooltip: 'Refresh report',
+            icon: const Icon(
+              Icons.refresh_rounded,
+              color: purple,
+            ),
+          ),
+          const SizedBox(width: 5),
+        ],
       ),
       body: loading
           ? const Center(
-              child: CircularProgressIndicator(color: cyan),
+              child: CircularProgressIndicator(color: purple),
             )
           : RefreshIndicator(
               onRefresh: loadReportData,
+              color: purple,
               child: ListView(
-                padding: const EdgeInsets.all(20),
+                physics: const AlwaysScrollableScrollPhysics(),
+                padding: const EdgeInsets.fromLTRB(20, 12, 20, 30),
                 children: [
-                  const Text(
-                    'Your Progress Report',
-                    style: TextStyle(
-                      fontSize: 23,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-
-                  const SizedBox(height: 8),
-
-                  const Text(
-                    'Review your saved emotional analysis, '
-                    'questionnaire and clinical records.',
-                    style: TextStyle(
-                      color: Colors.white60,
-                      fontSize: 13,
-                    ),
-                  ),
-
-                  const SizedBox(height: 25),
-
-                  Row(
-                    children: [
-                      Expanded(
-                        child: summaryCard(
-                          'Face Analysis',
-                          faceCount.toString(),
-                          Icons.face,
-                          purple,
-                        ),
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: summaryCard(
-                          'Voice Analysis',
-                          voiceCount.toString(),
-                          Icons.mic,
-                          cyan,
-                        ),
-                      ),
-                    ],
-                  ),
-
-                  const SizedBox(height: 12),
-
-                  Row(
-                    children: [
-                      Expanded(
-                        child: summaryCard(
-                          'Emotion Records',
-                          emotionHistory.length.toString(),
-                          Icons.analytics,
-                          green,
-                        ),
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: summaryCard(
-                          'Questionnaires',
-                          questionnaireHistory.length.toString(),
-                          Icons.assignment,
-                          orange,
-                        ),
-                      ),
-                    ],
-                  ),
-
-                  const SizedBox(height: 12),
-
-                  summaryCard(
-                    'Clinical Measurements',
-                    clinicalHistory.length.toString(),
-                    Icons.health_and_safety_outlined,
-                    green,
-                  ),
-
-                  const SizedBox(height: 25),
-
+                  // HEADER
                   Container(
-                    padding: const EdgeInsets.all(18),
+                    padding: const EdgeInsets.all(20),
                     decoration: BoxDecoration(
-                      color: panel,
-                      borderRadius: BorderRadius.circular(16),
+                      gradient: const LinearGradient(
+                        colors: [
+                          Color(0xFF6558D3),
+                          Color(0xFF9488E9),
+                        ],
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                      ),
+                      borderRadius: BorderRadius.circular(21),
                     ),
-                    child: const Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+                    child: Row(
                       children: [
-                        Text(
-                          'Manual PDF Download',
-                          style: TextStyle(
-                            fontSize: 17,
-                            fontWeight: FontWeight.bold,
+                        Container(
+                          height: 55,
+                          width: 55,
+                          decoration: BoxDecoration(
+                            color: Colors.white.withValues(alpha: 0.18),
+                            borderRadius: BorderRadius.circular(16),
+                          ),
+                          child: const Icon(
+                            Icons.insert_chart_outlined_rounded,
+                            size: 30,
+                            color: white,
                           ),
                         ),
-                        SizedBox(height: 10),
-                        Text(
-                          'Tap the button below whenever you want '
-                          'to create a report. The Android print '
-                          'window will open. Select Save as PDF '
-                          'and choose your preferred location.',
-                          style: TextStyle(
-                            color: Colors.white60,
-                            height: 1.6,
-                            fontSize: 13,
+                        const SizedBox(width: 15),
+                        const Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                'Your Progress Report',
+                                style: TextStyle(
+                                  fontSize: 18,
+                                  fontWeight: FontWeight.bold,
+                                  color: white,
+                                ),
+                              ),
+                              SizedBox(height: 6),
+                              Text(
+                                'Review your saved emotional analysis, '
+                                'questionnaire and clinical records.',
+                                style: TextStyle(
+                                  color: Colors.white70,
+                                  fontSize: 12,
+                                  height: 1.5,
+                                ),
+                              ),
+                            ],
                           ),
                         ),
                       ],
@@ -809,47 +936,338 @@ class _ProgressReportScreenState
 
                   const SizedBox(height: 25),
 
-                  SizedBox(
-                    height: 55,
-                    child: ElevatedButton.icon(
-                      onPressed:
-                          generating ? null : downloadReport,
-                      icon: generating
-                          ? const SizedBox(
-                              height: 20,
-                              width: 20,
-                              child: CircularProgressIndicator(
-                                strokeWidth: 2,
-                                color: Colors.white,
-                              ),
-                            )
-                          : const Icon(Icons.download_rounded),
-                      label: Text(
-                        generating
-                            ? 'Preparing Report...'
-                            : 'Download Progress Report',
-                      ),
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: purple,
-                        foregroundColor: Colors.white,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(14),
-                        ),
-                      ),
-                    ),
+                  sectionHeading(
+                    'Progress Overview',
+                    'A summary of your saved assessment records.',
                   ),
 
                   const SizedBox(height: 15),
 
-                  const Center(
-                    child: Text(
-                      'Your report is generated only when you press '
-                      'the download button.',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        color: Colors.white38,
-                        fontSize: 11,
+                  // SUMMARY CARDS
+                  Row(
+                    children: [
+                      Expanded(
+                        child: summaryCard(
+                          title: 'Face Analysis',
+                          value: faceCount.toString(),
+                          icon: Icons.face_retouching_natural,
+                          color: purple,
+                        ),
                       ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: summaryCard(
+                          title: 'Voice Analysis',
+                          value: voiceCount.toString(),
+                          icon: Icons.mic_none_rounded,
+                          color: cyan,
+                        ),
+                      ),
+                    ],
+                  ),
+
+                  const SizedBox(height: 12),
+
+                  Row(
+                    children: [
+                      Expanded(
+                        child: summaryCard(
+                          title: 'Emotion Records',
+                          value: emotionHistory.length.toString(),
+                          icon: Icons.mood_outlined,
+                          color: green,
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: summaryCard(
+                          title: 'Questionnaires',
+                          value: questionnaireHistory.length.toString(),
+                          icon: Icons.assignment_outlined,
+                          color: orange,
+                        ),
+                      ),
+                    ],
+                  ),
+
+                  const SizedBox(height: 12),
+
+                  summaryCard(
+                    title: 'Clinical Measurements',
+                    value: clinicalHistory.length.toString(),
+                    icon: Icons.health_and_safety_outlined,
+                    color: green,
+                  ),
+
+                  const SizedBox(height: 27),
+
+                  // REPORT CONTENT
+                  sectionHeading(
+                    'Report Contents',
+                    'The following records are included in your report.',
+                  ),
+
+                  const SizedBox(height: 15),
+
+                  reportCategoryCard(
+                    title: 'Facial Emotion Analysis',
+                    description: 'Recorded facial emotion predictions',
+                    icon: Icons.face,
+                    color: purple,
+                    count: faceCount,
+                  ),
+
+                  reportCategoryCard(
+                    title: 'Voice Emotion Analysis',
+                    description: 'Recorded voice emotion predictions',
+                    icon: Icons.mic,
+                    color: cyan,
+                    count: voiceCount,
+                  ),
+
+                  reportCategoryCard(
+                    title: 'Questionnaire Assessments',
+                    description: 'Saved questions, answers and scores',
+                    icon: Icons.assignment_outlined,
+                    color: orange,
+                    count: questionnaireHistory.length,
+                  ),
+
+                  reportCategoryCard(
+                    title: 'Clinical Measurements',
+                    description: 'Saved manually entered measurements',
+                    icon: Icons.health_and_safety_outlined,
+                    color: green,
+                    count: clinicalHistory.length,
+                  ),
+
+                  const SizedBox(height: 12),
+
+                  // TOTAL RECORDS
+                  Container(
+                    padding: const EdgeInsets.all(17),
+                    decoration: BoxDecoration(
+                      color: lavender,
+                      borderRadius: BorderRadius.circular(16),
+                    ),
+                    child: Row(
+                      children: [
+                        const Icon(
+                          Icons.folder_open_outlined,
+                          color: purple,
+                          size: 25,
+                        ),
+                        const SizedBox(width: 12),
+                        const Expanded(
+                          child: Text(
+                            'Total Saved Records',
+                            style: TextStyle(
+                              color: darkText,
+                              fontWeight: FontWeight.w600,
+                              fontSize: 13,
+                            ),
+                          ),
+                        ),
+                        Text(
+                          totalRecords.toString(),
+                          style: const TextStyle(
+                            color: purple,
+                            fontSize: 23,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+
+                  const SizedBox(height: 27),
+
+                  // PDF DOWNLOAD SECTION
+                  Container(
+                    padding: const EdgeInsets.all(19),
+                    decoration: BoxDecoration(
+                      color: white,
+                      borderRadius: BorderRadius.circular(18),
+                      border: Border.all(color: lavender),
+                      boxShadow: [
+                        BoxShadow(
+                          color: purple.withValues(alpha: 0.04),
+                          blurRadius: 10,
+                          offset: const Offset(0, 4),
+                        ),
+                      ],
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            Container(
+                              height: 43,
+                              width: 43,
+                              decoration: BoxDecoration(
+                                color: lavender,
+                                borderRadius: BorderRadius.circular(13),
+                              ),
+                              child: const Icon(
+                                Icons.picture_as_pdf_outlined,
+                                color: purple,
+                                size: 23,
+                              ),
+                            ),
+                            const SizedBox(width: 12),
+                            const Expanded(
+                              child: Text(
+                                'Manual PDF Download',
+                                style: TextStyle(
+                                  color: darkText,
+                                  fontSize: 17,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+
+                        const SizedBox(height: 13),
+
+                        const Text(
+                          'Generate a complete report containing your '
+                          'saved face and voice analysis, questionnaire '
+                          'assessments and clinical measurements.',
+                          style: TextStyle(
+                            color: muted,
+                            fontSize: 12,
+                            height: 1.6,
+                          ),
+                        ),
+
+                        const SizedBox(height: 15),
+
+                        Container(
+                          padding: const EdgeInsets.all(12),
+                          decoration: BoxDecoration(
+                            color: lavender.withValues(alpha: 0.65),
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: const Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Icon(
+                                Icons.info_outline,
+                                color: purple,
+                                size: 18,
+                              ),
+                              SizedBox(width: 9),
+                              Expanded(
+                                child: Text(
+                                  'Tap Download Report to open the print '
+                                  'window. Select Save as PDF and choose '
+                                  'your preferred location.',
+                                  style: TextStyle(
+                                    color: muted,
+                                    fontSize: 11,
+                                    height: 1.5,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+
+                        const SizedBox(height: 18),
+
+                        SizedBox(
+                          width: double.infinity,
+                          height: 53,
+                          child: ElevatedButton.icon(
+                            onPressed:
+                                generating ? null : downloadReport,
+                            icon: generating
+                                ? const SizedBox(
+                                    height: 19,
+                                    width: 19,
+                                    child: CircularProgressIndicator(
+                                      strokeWidth: 2,
+                                      color: white,
+                                    ),
+                                  )
+                                : const Icon(
+                                    Icons.download_rounded,
+                                  ),
+                            label: Text(
+                              generating
+                                  ? 'Preparing Report...'
+                                  : 'Download Progress Report',
+                              style: const TextStyle(
+                                fontWeight: FontWeight.bold,
+                                fontSize: 14,
+                              ),
+                            ),
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: purple,
+                              foregroundColor: white,
+                              disabledBackgroundColor:
+                                  purple.withValues(alpha: 0.5),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(14),
+                              ),
+                              elevation: 0,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+
+                  const SizedBox(height: 18),
+
+                  if (totalRecords == 0)
+                    emptyState()
+                  else
+                    const Center(
+                      child: Text(
+                        'Your report is generated only when you press '
+                        'the download button.',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          color: muted,
+                          fontSize: 11,
+                        ),
+                      ),
+                    ),
+
+                  const SizedBox(height: 18),
+
+                  // DISCLAIMER
+                  Container(
+                    padding: const EdgeInsets.all(14),
+                    decoration: BoxDecoration(
+                      color: lavender.withValues(alpha: 0.65),
+                      borderRadius: BorderRadius.circular(13),
+                    ),
+                    child: const Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Icon(
+                          Icons.shield_outlined,
+                          color: purple,
+                          size: 19,
+                        ),
+                        SizedBox(width: 10),
+                        Expanded(
+                          child: Text(
+                            'This report is intended for informational '
+                            'and progress-monitoring purposes only. '
+                            'It does not provide a medical diagnosis.',
+                            style: TextStyle(
+                              color: muted,
+                              fontSize: 11,
+                              height: 1.5,
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ],

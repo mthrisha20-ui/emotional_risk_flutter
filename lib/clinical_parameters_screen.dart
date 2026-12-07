@@ -15,13 +15,14 @@ class _ClinicalParametersScreenState
     extends State<ClinicalParametersScreen> {
   static const String _storageKey = 'clinical_parameters_history';
 
-  static const Color background = Color(0xFF0D0E20);
-  static const Color panel = Color(0xFF191A31);
+  // Lavender theme
+  static const Color background = Color(0xFFF7F5FF);
   static const Color purple = Color(0xFF6558D3);
-  static const Color cyan = Color(0xFF08B9E9);
+  static const Color lavender = Color(0xFFEDEAFF);
+  static const Color darkText = Color(0xFF292641);
+  static const Color muted = Color(0xFF85819C);
   static const Color green = Color(0xFF21B99A);
-  static const Color orange = Color(0xFFFF9C25);
-  static const Color muted = Color(0xFF9A9BB5);
+  static const Color white = Colors.white;
 
   final heartRateController = TextEditingController();
   final systolicController = TextEditingController();
@@ -57,8 +58,7 @@ class _ClinicalParametersScreenState
   Future<void> loadRecords() async {
     final prefs = await SharedPreferences.getInstance();
 
-    final savedRecords =
-        prefs.getStringList(_storageKey) ?? [];
+    final savedRecords = prefs.getStringList(_storageKey) ?? [];
 
     final loaded = <Map<String, dynamic>>[];
 
@@ -82,6 +82,43 @@ class _ClinicalParametersScreenState
     });
   }
 
+  void showMessage(String message) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(message),
+        behavior: SnackBarBehavior.floating,
+        backgroundColor: darkText,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
+        ),
+      ),
+    );
+  }
+
+  Widget sectionTitle(String title, String subtitle) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          title,
+          style: const TextStyle(
+            color: darkText,
+            fontSize: 19,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        const SizedBox(height: 6),
+        Text(
+          subtitle,
+          style: const TextStyle(
+            color: muted,
+            fontSize: 12,
+          ),
+        ),
+      ],
+    );
+  }
+
   Widget parameterField({
     required String label,
     required String unit,
@@ -90,26 +127,48 @@ class _ClinicalParametersScreenState
     required String hint,
   }) {
     return Container(
-      margin: const EdgeInsets.only(bottom: 15),
+      margin: const EdgeInsets.only(bottom: 14),
       padding: const EdgeInsets.all(15),
       decoration: BoxDecoration(
-        color: panel,
-        borderRadius: BorderRadius.circular(15),
+        color: white,
+        borderRadius: BorderRadius.circular(17),
+        border: Border.all(
+          color: lavender,
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: purple.withValues(alpha: 0.04),
+            blurRadius: 10,
+            offset: const Offset(0, 4),
+          ),
+        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              Icon(icon, color: cyan, size: 21),
-              const SizedBox(width: 10),
+              Container(
+                height: 38,
+                width: 38,
+                decoration: BoxDecoration(
+                  color: lavender,
+                  borderRadius: BorderRadius.circular(11),
+                ),
+                child: Icon(
+                  icon,
+                  color: purple,
+                  size: 20,
+                ),
+              ),
+              const SizedBox(width: 12),
               Expanded(
                 child: Text(
                   label,
                   style: const TextStyle(
-                    color: Colors.white,
+                    color: darkText,
                     fontSize: 14,
-                    fontWeight: FontWeight.bold,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
               ),
@@ -118,29 +177,51 @@ class _ClinicalParametersScreenState
                 style: const TextStyle(
                   color: muted,
                   fontSize: 11,
+                  fontWeight: FontWeight.w600,
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 13),
           TextField(
             controller: controller,
             keyboardType: const TextInputType.numberWithOptions(
               decimal: true,
             ),
-            style: const TextStyle(color: Colors.white),
+            style: const TextStyle(
+              color: darkText,
+              fontSize: 15,
+              fontWeight: FontWeight.w600,
+            ),
             decoration: InputDecoration(
               hintText: hint,
-              hintStyle: const TextStyle(color: muted),
+              hintStyle: const TextStyle(
+                color: Color(0xFFB8B4C9),
+                fontSize: 13,
+                fontWeight: FontWeight.normal,
+              ),
               filled: true,
               fillColor: background,
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: 15,
+                vertical: 14,
+              ),
               border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(10),
+                borderRadius: BorderRadius.circular(12),
                 borderSide: BorderSide.none,
               ),
-              contentPadding: const EdgeInsets.symmetric(
-                horizontal: 14,
-                vertical: 13,
+              enabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(12),
+                borderSide: BorderSide(
+                  color: lavender,
+                ),
+              ),
+              focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(12),
+                borderSide: const BorderSide(
+                  color: purple,
+                  width: 1.5,
+                ),
               ),
             ),
           ),
@@ -172,21 +253,23 @@ class _ClinicalParametersScreenState
       }
     }
 
-    final heartRate = double.parse(heartRateController.text);
-    final systolic = double.parse(systolicController.text);
-    final diastolic = double.parse(diastolicController.text);
-    final spo2 = double.parse(spo2Controller.text);
-    final sleep = double.parse(sleepController.text);
-    final height = double.parse(heightController.text);
-    final weight = double.parse(weightController.text);
+    final heartRate = double.parse(heartRateController.text.trim());
+    final systolic = double.parse(systolicController.text.trim());
+    final diastolic = double.parse(diastolicController.text.trim());
+    final spo2 = double.parse(spo2Controller.text.trim());
+    final sleep = double.parse(sleepController.text.trim());
+    final height = double.parse(heightController.text.trim());
+    final weight = double.parse(weightController.text.trim());
 
     if (heartRate <= 0 || heartRate > 300) {
       showMessage('Please check the heart rate value.');
       return false;
     }
 
-    if (systolic <= 0 || systolic > 300 ||
-        diastolic <= 0 || diastolic > 200) {
+    if (systolic <= 0 ||
+        systolic > 300 ||
+        diastolic <= 0 ||
+        diastolic > 200) {
       showMessage('Please check the blood pressure values.');
       return false;
     }
@@ -224,9 +307,9 @@ class _ClinicalParametersScreenState
     try {
       final prefs = await SharedPreferences.getInstance();
 
-      final history =
-          prefs.getStringList(_storageKey) ?? [];
+      final history = prefs.getStringList(_storageKey) ?? [];
 
+      // Keep the existing record structure unchanged.
       final record = {
         'date': DateTime.now().toIso8601String(),
         'heartRate': heartRateController.text.trim(),
@@ -270,12 +353,6 @@ class _ClinicalParametersScreenState
     }
   }
 
-  void showMessage(String message) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(message)),
-    );
-  }
-
   String formatDate(dynamic value) {
     try {
       final date = DateTime.parse(value.toString()).toLocal();
@@ -292,46 +369,87 @@ class _ClinicalParametersScreenState
     }
   }
 
+  Widget historyRow(String label, String value) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 7),
+      child: Row(
+        children: [
+          Expanded(
+            child: Text(
+              label,
+              style: const TextStyle(
+                color: muted,
+                fontSize: 12,
+              ),
+            ),
+          ),
+          Text(
+            value,
+            style: const TextStyle(
+              color: darkText,
+              fontSize: 12,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget historyCard(Map<String, dynamic> record) {
     return Container(
       margin: const EdgeInsets.only(bottom: 15),
       padding: const EdgeInsets.all(17),
       decoration: BoxDecoration(
-        color: panel,
-        borderRadius: BorderRadius.circular(16),
+        color: white,
+        borderRadius: BorderRadius.circular(17),
         border: Border.all(
-          color: green.withValues(alpha: 0.25),
+          color: lavender,
         ),
+        boxShadow: [
+          BoxShadow(
+            color: purple.withValues(alpha: 0.04),
+            blurRadius: 10,
+            offset: const Offset(0, 4),
+          ),
+        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              const Icon(
-                Icons.health_and_safety,
-                color: green,
+              Container(
+                height: 40,
+                width: 40,
+                decoration: BoxDecoration(
+                  color: const Color(0xFFE5F8F2),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: const Icon(
+                  Icons.health_and_safety_outlined,
+                  color: green,
+                ),
               ),
-              const SizedBox(width: 10),
+              const SizedBox(width: 11),
               const Expanded(
                 child: Text(
                   'Clinical Assessment',
                   style: TextStyle(
-                    color: Colors.white,
+                    color: darkText,
                     fontWeight: FontWeight.bold,
+                    fontSize: 14,
                   ),
                 ),
               ),
               const Icon(
                 Icons.check_circle,
                 color: green,
-                size: 19,
+                size: 20,
               ),
             ],
           ),
-
-          const SizedBox(height: 8),
-
+          const SizedBox(height: 9),
           Text(
             formatDate(record['date']),
             style: const TextStyle(
@@ -339,9 +457,10 @@ class _ClinicalParametersScreenState
               fontSize: 11,
             ),
           ),
-
-          const Divider(height: 25),
-
+          const Divider(
+            height: 25,
+            color: lavender,
+          ),
           historyRow(
             'Heart Rate',
             '${record['heartRate']} BPM',
@@ -351,7 +470,7 @@ class _ClinicalParametersScreenState
             '${record['systolic']}/${record['diastolic']} mmHg',
           ),
           historyRow(
-            'SpO₂',
+            'Oxygen Saturation',
             '${record['spo2']}%',
           ),
           historyRow(
@@ -371,33 +490,6 @@ class _ClinicalParametersScreenState
     );
   }
 
-  Widget historyRow(String label, String value) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 6),
-      child: Row(
-        children: [
-          Expanded(
-            child: Text(
-              label,
-              style: const TextStyle(
-                color: muted,
-                fontSize: 12,
-              ),
-            ),
-          ),
-          Text(
-            value,
-            style: const TextStyle(
-              color: Colors.white,
-              fontSize: 12,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
   Future<void> clearHistory() async {
     if (records.isEmpty) return;
 
@@ -405,15 +497,28 @@ class _ClinicalParametersScreenState
       context: context,
       builder: (context) {
         return AlertDialog(
-          backgroundColor: panel,
-          title: const Text('Clear History?'),
+          backgroundColor: white,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(18),
+          ),
+          title: const Text(
+            'Clear History?',
+            style: TextStyle(
+              color: darkText,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
           content: const Text(
             'Are you sure you want to delete all clinical records?',
+            style: TextStyle(color: muted),
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context, false),
-              child: const Text('Cancel'),
+              child: const Text(
+                'Cancel',
+                style: TextStyle(color: muted),
+              ),
             ),
             TextButton(
               onPressed: () => Navigator.pop(context, true),
@@ -440,59 +545,123 @@ class _ClinicalParametersScreenState
     showMessage('Clinical history cleared.');
   }
 
+  Widget emptyHistory() {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(28),
+      decoration: BoxDecoration(
+        color: white,
+        borderRadius: BorderRadius.circular(17),
+        border: Border.all(color: lavender),
+      ),
+      child: const Column(
+        children: [
+          Icon(
+            Icons.monitor_heart_outlined,
+            color: purple,
+            size: 42,
+          ),
+          SizedBox(height: 12),
+          Text(
+            'No clinical records yet.',
+            style: TextStyle(
+              color: darkText,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+          SizedBox(height: 5),
+          Text(
+            'Your saved measurements will appear here.',
+            style: TextStyle(
+              color: muted,
+              fontSize: 12,
+            ),
+            textAlign: TextAlign.center,
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: background,
       appBar: AppBar(
         backgroundColor: background,
-        title: const Text('Clinical Parameters'),
+        elevation: 0,
+        centerTitle: false,
+        title: const Text(
+          'Clinical Parameters',
+          style: TextStyle(
+            color: darkText,
+            fontSize: 19,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        iconTheme: const IconThemeData(color: darkText),
         actions: [
           IconButton(
             onPressed: clearHistory,
-            icon: const Icon(Icons.delete_outline),
+            icon: const Icon(
+              Icons.delete_outline,
+              color: Colors.redAccent,
+            ),
             tooltip: 'Clear history',
           ),
         ],
       ),
       body: isLoading
           ? const Center(
-              child: CircularProgressIndicator(color: cyan),
+              child: CircularProgressIndicator(color: purple),
             )
           : SingleChildScrollView(
-              padding: const EdgeInsets.all(20),
+              physics: const BouncingScrollPhysics(),
+              padding: const EdgeInsets.fromLTRB(20, 12, 20, 30),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  // Header card
                   Container(
-                    padding: const EdgeInsets.all(18),
+                    width: double.infinity,
+                    padding: const EdgeInsets.all(20),
                     decoration: BoxDecoration(
                       gradient: const LinearGradient(
                         colors: [
-                          Color(0xFF176B55),
-                          Color(0xFF193C50),
+                          Color(0xFF6558D3),
+                          Color(0xFF9488E9),
                         ],
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
                       ),
-                      borderRadius: BorderRadius.circular(18),
+                      borderRadius: BorderRadius.circular(21),
                     ),
-                    child: const Row(
+                    child: Row(
                       children: [
-                        Icon(
-                          Icons.monitor_heart_outlined,
-                          size: 40,
-                          color: Colors.white,
+                        Container(
+                          height: 55,
+                          width: 55,
+                          decoration: BoxDecoration(
+                            color: Colors.white.withValues(alpha: 0.18),
+                            borderRadius: BorderRadius.circular(16),
+                          ),
+                          child: const Icon(
+                            Icons.monitor_heart_outlined,
+                            size: 31,
+                            color: white,
+                          ),
                         ),
-                        SizedBox(width: 15),
-                        Expanded(
+                        const SizedBox(width: 15),
+                        const Expanded(
                           child: Column(
-                            crossAxisAlignment:
-                                CrossAxisAlignment.start,
+                            crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
                                 'Clinical Data Entry',
                                 style: TextStyle(
                                   fontSize: 18,
                                   fontWeight: FontWeight.bold,
+                                  color: white,
                                 ),
                               ),
                               SizedBox(height: 6),
@@ -502,7 +671,7 @@ class _ClinicalParametersScreenState
                                 style: TextStyle(
                                   color: Colors.white70,
                                   fontSize: 12,
-                                  height: 1.4,
+                                  height: 1.5,
                                 ),
                               ),
                             ],
@@ -512,33 +681,19 @@ class _ClinicalParametersScreenState
                     ),
                   ),
 
-                  const SizedBox(height: 25),
+                  const SizedBox(height: 27),
 
-                  const Text(
+                  sectionTitle(
                     'Enter Clinical Measurements',
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 19,
-                      fontWeight: FontWeight.bold,
-                    ),
+                    'Enter your measured values accurately.',
                   ),
 
-                  const SizedBox(height: 7),
-
-                  const Text(
-                    'Enter measured values accurately.',
-                    style: TextStyle(
-                      color: muted,
-                      fontSize: 12,
-                    ),
-                  ),
-
-                  const SizedBox(height: 20),
+                  const SizedBox(height: 17),
 
                   parameterField(
                     label: 'Heart Rate',
                     unit: 'BPM',
-                    icon: Icons.favorite,
+                    icon: Icons.favorite_outline,
                     controller: heartRateController,
                     hint: 'Example: 75',
                   ),
@@ -546,7 +701,7 @@ class _ClinicalParametersScreenState
                   parameterField(
                     label: 'Systolic Blood Pressure',
                     unit: 'mmHg',
-                    icon: Icons.monitor_heart,
+                    icon: Icons.monitor_heart_outlined,
                     controller: systolicController,
                     hint: 'Example: 120',
                   ),
@@ -554,7 +709,7 @@ class _ClinicalParametersScreenState
                   parameterField(
                     label: 'Diastolic Blood Pressure',
                     unit: 'mmHg',
-                    icon: Icons.monitor_heart_outlined,
+                    icon: Icons.monitor_heart,
                     controller: diastolicController,
                     hint: 'Example: 80',
                   ),
@@ -570,7 +725,7 @@ class _ClinicalParametersScreenState
                   parameterField(
                     label: 'Sleep Duration',
                     unit: 'Hours',
-                    icon: Icons.bedtime,
+                    icon: Icons.bedtime_outlined,
                     controller: sleepController,
                     hint: 'Example: 7.5',
                   ),
@@ -591,21 +746,21 @@ class _ClinicalParametersScreenState
                     hint: 'Example: 60',
                   ),
 
-                  const SizedBox(height: 10),
+                  const SizedBox(height: 7),
 
+                  // Save button
                   SizedBox(
                     width: double.infinity,
-                    height: 53,
+                    height: 55,
                     child: ElevatedButton.icon(
-                      onPressed:
-                          isSaving ? null : saveParameters,
+                      onPressed: isSaving ? null : saveParameters,
                       icon: isSaving
                           ? const SizedBox(
-                              height: 20,
-                              width: 20,
+                              height: 19,
+                              width: 19,
                               child: CircularProgressIndicator(
                                 strokeWidth: 2,
-                                color: Colors.white,
+                                color: white,
                               ),
                             )
                           : const Icon(Icons.save_outlined),
@@ -613,36 +768,56 @@ class _ClinicalParametersScreenState
                         isSaving
                             ? 'Saving...'
                             : 'Save Clinical Parameters',
+                        style: const TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: green,
-                        foregroundColor: Colors.white,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(13),
+                        backgroundColor: purple,
+                        foregroundColor: white,
+                        disabledBackgroundColor: purple.withValues(
+                          alpha: 0.5,
                         ),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(14),
+                        ),
+                        elevation: 0,
                       ),
                     ),
                   ),
 
-                  const SizedBox(height: 35),
+                  const SizedBox(height: 32),
 
+                  // History heading
                   Row(
                     children: [
                       const Expanded(
                         child: Text(
                           'Clinical Measurement History',
                           style: TextStyle(
-                            color: Colors.white,
+                            color: darkText,
                             fontSize: 18,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
                       ),
-                      Text(
-                        '${records.length} Records',
-                        style: const TextStyle(
-                          color: cyan,
-                          fontSize: 12,
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 11,
+                          vertical: 7,
+                        ),
+                        decoration: BoxDecoration(
+                          color: lavender,
+                          borderRadius: BorderRadius.circular(20),
+                        ),
+                        child: Text(
+                          '${records.length} Records',
+                          style: const TextStyle(
+                            color: purple,
+                            fontSize: 11,
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
                       ),
                     ],
@@ -651,41 +826,41 @@ class _ClinicalParametersScreenState
                   const SizedBox(height: 15),
 
                   if (records.isEmpty)
-                    Container(
-                      width: double.infinity,
-                      padding: const EdgeInsets.all(25),
-                      decoration: BoxDecoration(
-                        color: panel,
-                        borderRadius: BorderRadius.circular(15),
-                      ),
-                      child: const Column(
-                        children: [
-                          Icon(
-                            Icons.monitor_heart_outlined,
-                            color: muted,
-                            size: 40,
-                          ),
-                          SizedBox(height: 12),
-                          Text(
-                            'No clinical records yet.',
-                            style: TextStyle(color: muted),
-                          ),
-                        ],
-                      ),
-                    )
+                    emptyHistory()
                   else
                     ...records.map(historyCard),
 
-                  const SizedBox(height: 25),
+                  const SizedBox(height: 20),
 
-                  const Text(
-                    'Note: These measurements are manually entered '
-                    'and are intended for informational purposes. '
-                    'They do not provide a medical diagnosis.',
-                    style: TextStyle(
-                      color: muted,
-                      fontSize: 11,
-                      height: 1.5,
+                  // Disclaimer
+                  Container(
+                    padding: const EdgeInsets.all(14),
+                    decoration: BoxDecoration(
+                      color: lavender.withValues(alpha: 0.65),
+                      borderRadius: BorderRadius.circular(13),
+                    ),
+                    child: const Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Icon(
+                          Icons.info_outline,
+                          color: purple,
+                          size: 19,
+                        ),
+                        SizedBox(width: 10),
+                        Expanded(
+                          child: Text(
+                            'Note: These measurements are manually entered '
+                            'and are intended for informational purposes. '
+                            'They do not provide a medical diagnosis.',
+                            style: TextStyle(
+                              color: muted,
+                              fontSize: 11,
+                              height: 1.5,
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ],

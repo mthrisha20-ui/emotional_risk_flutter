@@ -1,6 +1,8 @@
+import 'dart:convert';
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'dart:convert';
 
 class QuestionnaireScreen extends StatefulWidget {
   const QuestionnaireScreen({super.key});
@@ -13,7 +15,23 @@ class QuestionnaireScreen extends StatefulWidget {
 class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
   final Map<int, int> answers = {};
 
-  final List<Map<String, String>> questions = [
+  int currentQuestion = 0;
+  bool isLoading = true;
+
+  List<Map<String, String>> selectedQuestions = [];
+
+  static const String historyKey = 'questionnaire_history';
+  static const String usedCombinationsKey =
+      'questionnaire_used_combinations';
+
+  static const Color background = Color(0xFFF7F5FF);
+  static const Color purple = Color(0xFF6558D3);
+  static const Color lavender = Color(0xFFEDEAFF);
+  static const Color darkText = Color(0xFF292641);
+  static const Color muted = Color(0xFF85819C);
+  static const Color green = Color(0xFF21B99A);
+
+  final List<Map<String, String>> questionBank = [
     {
       'category': 'Mood',
       'question': 'How often have you felt sad or low recently?',
@@ -54,6 +72,62 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
       'category': 'Emotional Control',
       'question': 'How often have you struggled to manage emotions?',
     },
+    {
+      'category': 'Confidence',
+      'question': 'How often have you doubted your abilities?',
+    },
+    {
+      'category': 'Motivation',
+      'question': 'How often have you struggled to stay motivated?',
+    },
+    {
+      'category': 'Irritability',
+      'question': 'How often have you felt easily irritated?',
+    },
+    {
+      'category': 'Loneliness',
+      'question': 'How often have you experienced feelings of loneliness?',
+    },
+    {
+      'category': 'Decision Making',
+      'question': 'How often have you struggled to make decisions?',
+    },
+    {
+      'category': 'Worry',
+      'question': 'How often have you worried about things beyond your control?',
+    },
+    {
+      'category': 'Physical Tension',
+      'question': 'How often have you experienced physical tension?',
+    },
+    {
+      'category': 'Daily Activities',
+      'question': 'How often have daily activities felt difficult to manage?',
+    },
+    {
+      'category': 'Positive Thinking',
+      'question': 'How often have you struggled to think positively?',
+    },
+    {
+      'category': 'Emotional Balance',
+      'question': 'How often have your emotions felt difficult to balance?',
+    },
+    {
+      'category': 'Rest',
+      'question': 'How often have you felt unable to get proper rest?',
+    },
+    {
+      'category': 'Memory',
+      'question': 'How often have you experienced difficulty remembering things?',
+    },
+    {
+      'category': 'Overthinking',
+      'question': 'How often have you found yourself overthinking situations?',
+    },
+    {
+      'category': 'Well-being',
+      'question': 'How often have you felt emotionally exhausted?',
+    },
   ];
 
   final List<String> options = [
@@ -64,16 +138,61 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
     'Almost Always',
   ];
 
-  static const Color background = Color(0xFF0D0E20);
-  static const Color panel = Color(0xFF191A31);
-  static const Color purple = Color(0xFF6558D3);
-  static const Color cyan = Color(0xFF08B9E9);
+  @override
+  void initState() {
+    super.initState();
+    loadQuestions();
+  }
+
+  Future<void> loadQuestions() async {
+    final prefs = await SharedPreferences.getInstance();
+
+    final usedCombinations =
+        prefs.getStringList(usedCombinationsKey) ?? [];
+
+    final random = Random();
+
+    final indices = List.generate(
+      questionBank.length,
+      (index) => index,
+    );
+
+    List<int> chosenIndices = [];
+
+    for (int attempt = 0; attempt < 500; attempt++) {
+      indices.shuffle(random);
+
+      chosenIndices = indices.take(5).toList();
+
+      final sortedIndices = List<int>.from(chosenIndices)..sort();
+
+      final combination = sortedIndices.join(',');
+
+      if (!usedCombinations.contains(combination)) {
+        break;
+      }
+
+      if (attempt == 499) {
+        usedCombinations.clear();
+      }
+    }
+
+    selectedQuestions = chosenIndices
+        .map((index) => questionBank[index])
+        .toList();
+
+    if (!mounted) return;
+
+    setState(() {
+      isLoading = false;
+    });
+  }
 
   Future<void> submitQuestionnaire() async {
-    if (answers.length != questions.length) {
+    if (answers.length != 5) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('Please answer all questions before submitting.'),
+          content: Text('Please answer all 5 questions.'),
         ),
       );
       return;
@@ -85,16 +204,18 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
       totalScore += score;
     }
 
-    final int maximumScore = questions.length * 4;
-    final double percentage = (totalScore / maximumScore) * 100;
+    const int maximumScore = 20;
+
+    final double percentage =
+        (totalScore / maximumScore) * 100;
 
     String summary;
 
-    if (totalScore <= 10) {
+    if (totalScore <= 5) {
       summary = 'Low frequency of reported difficulties';
-    } else if (totalScore <= 20) {
+    } else if (totalScore <= 10) {
       summary = 'Some emotional difficulties reported';
-    } else if (totalScore <= 30) {
+    } else if (totalScore <= 15) {
       summary = 'Moderate frequency of reported difficulties';
     } else {
       summary = 'High frequency of reported difficulties';
@@ -102,10 +223,10 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
 
     final responses = <Map<String, dynamic>>[];
 
-    for (int i = 0; i < questions.length; i++) {
+    for (int i = 0; i < selectedQuestions.length; i++) {
       responses.add({
-        'category': questions[i]['category'],
-        'question': questions[i]['question'],
+        'category': selectedQuestions[i]['category'],
+        'question': selectedQuestions[i]['question'],
         'answer': options[answers[i]!],
         'score': answers[i],
       });
@@ -123,7 +244,7 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
     final prefs = await SharedPreferences.getInstance();
 
     final savedHistory =
-        prefs.getStringList('questionnaire_history') ?? [];
+        prefs.getStringList(historyKey) ?? [];
 
     savedHistory.insert(0, jsonEncode(record));
 
@@ -131,9 +252,25 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
       savedHistory.removeRange(100, savedHistory.length);
     }
 
+    await prefs.setStringList(historyKey, savedHistory);
+
+    final usedCombinations =
+        prefs.getStringList(usedCombinationsKey) ?? [];
+
+    final selectedIndices = selectedQuestions
+        .map((question) => questionBank.indexOf(question))
+        .toList()
+      ..sort();
+
+    final combination = selectedIndices.join(',');
+
+    if (!usedCombinations.contains(combination)) {
+      usedCombinations.add(combination);
+    }
+
     await prefs.setStringList(
-      'questionnaire_history',
-      savedHistory,
+      usedCombinationsKey,
+      usedCombinations,
     );
 
     if (!mounted) return;
@@ -143,10 +280,16 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
       barrierDismissible: false,
       builder: (dialogContext) {
         return AlertDialog(
-          backgroundColor: panel,
+          backgroundColor: Colors.white,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(22),
+          ),
           title: const Text(
             'Assessment Completed',
-            style: TextStyle(color: Colors.white),
+            style: TextStyle(
+              color: darkText,
+              fontWeight: FontWeight.bold,
+            ),
           ),
           content: Column(
             mainAxisSize: MainAxisSize.min,
@@ -155,37 +298,45 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
               Text(
                 '$totalScore / $maximumScore',
                 style: const TextStyle(
-                  fontSize: 30,
-                  color: cyan,
+                  fontSize: 32,
+                  color: purple,
                   fontWeight: FontWeight.bold,
                 ),
               ),
               const SizedBox(height: 12),
               Text(
                 summary,
-                style: const TextStyle(color: Colors.white70),
+                style: const TextStyle(
+                  color: darkText,
+                  fontSize: 14,
+                ),
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: 14),
               const Text(
                 'This is an informational self-assessment result, '
                 'not a medical diagnosis.',
                 style: TextStyle(
-                  color: Colors.white54,
+                  color: muted,
                   fontSize: 12,
+                  height: 1.4,
                 ),
               ),
             ],
           ),
           actions: [
-            TextButton(
+            ElevatedButton(
               onPressed: () {
                 Navigator.pop(dialogContext);
                 Navigator.pop(context, true);
               },
-              child: const Text(
-                'Done',
-                style: TextStyle(color: cyan),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: purple,
+                foregroundColor: Colors.white,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10),
+                ),
               ),
+              child: const Text('Done'),
             ),
           ],
         );
@@ -193,177 +344,334 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
     );
   }
 
+  void nextQuestion() {
+    if (!answers.containsKey(currentQuestion)) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Please select an answer first.'),
+        ),
+      );
+      return;
+    }
+
+    if (currentQuestion < 4) {
+      setState(() {
+        currentQuestion++;
+      });
+    } else {
+      submitQuestionnaire();
+    }
+  }
+
+  void previousQuestion() {
+    if (currentQuestion > 0) {
+      setState(() {
+        currentQuestion--;
+      });
+    }
+  }
+
+  Widget buildOption(int index) {
+    final bool isSelected =
+        answers[currentQuestion] == index;
+
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 11),
+      child: InkWell(
+        onTap: () {
+          setState(() {
+            answers[currentQuestion] = index;
+          });
+        },
+        borderRadius: BorderRadius.circular(13),
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 180),
+          width: double.infinity,
+          padding: const EdgeInsets.symmetric(
+            horizontal: 15,
+            vertical: 15,
+          ),
+          decoration: BoxDecoration(
+            color: isSelected ? lavender : Colors.white,
+            borderRadius: BorderRadius.circular(13),
+            border: Border.all(
+              color: isSelected ? purple : const Color(0xFFE8E5F1),
+              width: isSelected ? 1.5 : 1,
+            ),
+          ),
+          child: Row(
+            children: [
+              Icon(
+                isSelected
+                    ? Icons.radio_button_checked
+                    : Icons.radio_button_off,
+                color: isSelected ? purple : muted,
+                size: 21,
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(
+                  options[index],
+                  style: TextStyle(
+                    color: darkText,
+                    fontSize: 14,
+                    fontWeight: isSelected
+                        ? FontWeight.w600
+                        : FontWeight.normal,
+                  ),
+                ),
+              ),
+              if (isSelected)
+                const Icon(
+                  Icons.check_circle,
+                  color: purple,
+                  size: 18,
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    final progress = answers.length / questions.length;
+    if (isLoading) {
+      return const Scaffold(
+        backgroundColor: background,
+        body: Center(
+          child: CircularProgressIndicator(color: purple),
+        ),
+      );
+    }
+
+    final question = selectedQuestions[currentQuestion];
+
+    final progress = (currentQuestion + 1) / 5;
 
     return Scaffold(
       backgroundColor: background,
       appBar: AppBar(
         backgroundColor: background,
-        title: const Text('Emotional Self Assessment'),
-      ),
-      body: Column(
-        children: [
-          Padding(
-            padding: const EdgeInsets.all(20),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Text(
-                  'Questionnaire',
-                  style: TextStyle(
-                    fontSize: 23,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.white,
-                  ),
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  '${answers.length} of ${questions.length} questions answered',
-                  style: const TextStyle(color: Colors.white60),
-                ),
-                const SizedBox(height: 12),
-                LinearProgressIndicator(
-                  value: progress,
-                  backgroundColor: panel,
-                  color: cyan,
-                  minHeight: 7,
-                  borderRadius: BorderRadius.circular(10),
-                ),
-              ],
-            ),
+        foregroundColor: darkText,
+        elevation: 0,
+        title: const Text(
+          'Emotional Self Assessment',
+          style: TextStyle(
+            color: darkText,
+            fontWeight: FontWeight.bold,
+            fontSize: 18,
           ),
-
-          Expanded(
-            child: ListView.builder(
-              padding: const EdgeInsets.symmetric(horizontal: 18),
-              itemCount: questions.length,
-              itemBuilder: (context, index) {
-                final question = questions[index];
-
-                return Container(
-                  margin: const EdgeInsets.only(bottom: 16),
-                  padding: const EdgeInsets.all(17),
-                  decoration: BoxDecoration(
-                    color: panel,
-                    borderRadius: BorderRadius.circular(17),
-                    border: Border.all(
-                      color: purple.withValues(alpha: 0.3),
+        ),
+      ),
+      body: SafeArea(
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 18, 20, 15),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    'Questionnaire',
+                    style: TextStyle(
+                      fontSize: 24,
+                      fontWeight: FontWeight.bold,
+                      color: darkText,
                     ),
+                  ),
+                  const SizedBox(height: 7),
+                  const Text(
+                    'Take a moment to reflect on how you feel.',
+                    style: TextStyle(
+                      color: muted,
+                      fontSize: 13,
+                    ),
+                  ),
+                  const SizedBox(height: 18),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        'Question ${currentQuestion + 1} of 5',
+                        style: const TextStyle(
+                          color: purple,
+                          fontWeight: FontWeight.w600,
+                          fontSize: 13,
+                        ),
+                      ),
+                      Text(
+                        '${(progress * 100).toInt()}% completed',
+                        style: const TextStyle(
+                          color: muted,
+                          fontSize: 12,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 10),
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(10),
+                    child: LinearProgressIndicator(
+                      value: progress,
+                      backgroundColor: lavender,
+                      color: purple,
+                      minHeight: 8,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+
+            Expanded(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 18,
+                  vertical: 10,
+                ),
+                child: Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.all(20),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(20),
+                    border: Border.all(
+                      color: purple.withValues(alpha: 0.10),
+                    ),
+                    boxShadow: [
+                      BoxShadow(
+                        color: purple.withValues(alpha: 0.05),
+                        blurRadius: 15,
+                        offset: const Offset(0, 5),
+                      ),
+                    ],
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        'QUESTION ${index + 1}',
-                        style: const TextStyle(
-                          color: cyan,
-                          fontSize: 11,
-                          fontWeight: FontWeight.bold,
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 7,
+                        ),
+                        decoration: BoxDecoration(
+                          color: lavender,
+                          borderRadius: BorderRadius.circular(20),
+                        ),
+                        child: Text(
+                          'QUESTION ${currentQuestion + 1}',
+                          style: const TextStyle(
+                            color: purple,
+                            fontSize: 11,
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
                       ),
-                      const SizedBox(height: 8),
+
+                      const SizedBox(height: 20),
+
                       Text(
                         question['category']!,
                         style: const TextStyle(
-                          color: Colors.white70,
-                          fontSize: 13,
-                        ),
-                      ),
-                      const SizedBox(height: 8),
-                      Text(
-                        question['question']!,
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 15,
+                          color: purple,
+                          fontSize: 14,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
+
+                      const SizedBox(height: 12),
+
+                      Text(
+                        question['question']!,
+                        style: const TextStyle(
+                          color: darkText,
+                          fontSize: 19,
+                          fontWeight: FontWeight.w600,
+                          height: 1.5,
+                        ),
+                      ),
+
+                      const SizedBox(height: 28),
+
+                      const Text(
+                        'Choose your answer',
+                        style: TextStyle(
+                          color: muted,
+                          fontSize: 13,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+
                       const SizedBox(height: 15),
 
-                      ...List.generate(options.length, (optionIndex) {
-                        final isSelected =
-                            answers[index] == optionIndex;
-
-                        return Padding(
-                          padding: const EdgeInsets.only(bottom: 7),
-                          child: InkWell(
-                            onTap: () {
-                              setState(() {
-                                answers[index] = optionIndex;
-                              });
-                            },
-                            borderRadius: BorderRadius.circular(10),
-                            child: Container(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 12,
-                                vertical: 11,
-                              ),
-                              decoration: BoxDecoration(
-                                color: isSelected
-                                    ? purple.withValues(alpha: 0.25)
-                                    : background,
-                                borderRadius: BorderRadius.circular(10),
-                                border: Border.all(
-                                  color: isSelected ? cyan : Colors.white12,
-                                ),
-                              ),
-                              child: Row(
-                                children: [
-                                  Icon(
-                                    isSelected
-                                        ? Icons.radio_button_checked
-                                        : Icons.radio_button_off,
-                                    color: isSelected ? cyan : Colors.white54,
-                                    size: 19,
-                                  ),
-                                  const SizedBox(width: 10),
-                                  Text(
-                                    options[optionIndex],
-                                    style: const TextStyle(
-                                      color: Colors.white,
-                                      fontSize: 13,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                        );
-                      }),
+                      ...List.generate(
+                        options.length,
+                        (index) => buildOption(index),
+                      ),
                     ],
-                  ),
-                );
-              },
-            ),
-          ),
-
-          Padding(
-            padding: const EdgeInsets.all(18),
-            child: SizedBox(
-              width: double.infinity,
-              height: 52,
-              child: ElevatedButton(
-                onPressed: submitQuestionnaire,
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: purple,
-                  foregroundColor: Colors.white,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(13),
-                  ),
-                ),
-                child: const Text(
-                  'Submit Assessment',
-                  style: TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.bold,
                   ),
                 ),
               ),
             ),
-          ),
-        ],
+
+            Padding(
+              padding: const EdgeInsets.fromLTRB(18, 12, 18, 18),
+              child: Row(
+                children: [
+                  if (currentQuestion > 0) ...[
+                    Expanded(
+                      child: OutlinedButton(
+                        onPressed: previousQuestion,
+                        style: OutlinedButton.styleFrom(
+                          foregroundColor: purple,
+                          side: const BorderSide(color: purple),
+                          padding: const EdgeInsets.symmetric(
+                            vertical: 16,
+                          ),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(13),
+                          ),
+                        ),
+                        child: const Text(
+                          'Previous',
+                          style: TextStyle(
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                  ],
+
+                  Expanded(
+                    child: ElevatedButton(
+                      onPressed: nextQuestion,
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: purple,
+                        foregroundColor: Colors.white,
+                        elevation: 0,
+                        padding: const EdgeInsets.symmetric(
+                          vertical: 16,
+                        ),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(13),
+                        ),
+                      ),
+                      child: Text(
+                        currentQuestion == 4
+                            ? 'Submit Assessment'
+                            : 'Next',
+                        style: const TextStyle(
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
