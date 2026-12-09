@@ -349,12 +349,10 @@ class _HomeDashboardState extends State<HomeDashboard> {
       case 0:
         return buildHomePage();
       case 1:
-        return buildAnalysisPage();
+        return buildOverallReportPage();
       case 2:
-        return buildAnalyticsPage();
-      case 3:
         return const PersonalizedSupportPage();
-      case 4:
+      case 3:
         return buildProfilePage();
       default:
         return buildHomePage();
@@ -366,12 +364,10 @@ class _HomeDashboardState extends State<HomeDashboard> {
       case 0:
         return 'MindCare AI';
       case 1:
-        return 'Analysis';
+        return 'Overall Assessment';
       case 2:
-        return 'Analytics';
+        return 'Support';
       case 3:
-        return 'Emotional Support';
-      case 4:
         return 'My Profile';
       default:
         return 'MindCare AI';
@@ -431,7 +427,7 @@ class _HomeDashboardState extends State<HomeDashboard> {
             selectedIndex = index;
           });
 
-          if (index == 2) {
+          if (index == 1) {
             loadHistory();
           }
         },
@@ -445,23 +441,15 @@ class _HomeDashboardState extends State<HomeDashboard> {
             label: 'Home',
           ),
           NavigationDestination(
-            icon: Icon(Icons.analytics_outlined),
+            icon: Icon(Icons.assignment_outlined),
             selectedIcon: Icon(
-              Icons.analytics_rounded,
+              Icons.assignment_rounded,
               color: AppColors.purple,
             ),
-            label: 'Analysis',
+            label: 'Report',
           ),
           NavigationDestination(
-            icon: Icon(Icons.bar_chart_outlined),
-            selectedIcon: Icon(
-              Icons.bar_chart_rounded,
-              color: AppColors.purple,
-            ),
-            label: 'Analytics',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.favorite_outline),
+            icon: Icon(Icons.favorite_border_rounded),
             selectedIcon: Icon(
               Icons.favorite_rounded,
               color: AppColors.purple,
@@ -899,14 +887,6 @@ class _HomeDashboardState extends State<HomeDashboard> {
 
         const SizedBox(height: 27),
 
-        OverallPredictionCard(
-          emotionRecords: emotionRecords,
-          questionnaireRecords: questionnaireRecords,
-          clinicalRecords: clinicalRecords,
-        ),
-
-        const SizedBox(height: 27),
-
         const Text(
           'Your Emotional Status',
           style: TextStyle(
@@ -1160,6 +1140,95 @@ class _HomeDashboardState extends State<HomeDashboard> {
           ),
         ),
         const SizedBox(height: 15),
+      ],
+    );
+  }
+
+  // ==========================================================
+  // OVERALL ASSESSMENT / REPORT PAGE
+  // ==========================================================
+
+  Widget buildOverallReportPage() {
+    return ListView(
+      padding: const EdgeInsets.all(18),
+      children: [
+        sectionHeading(
+          'Your Overall Assessment',
+          subtitle: 'Review the information saved from your assessments.',
+        ),
+        OverallPredictionCard(
+          emotionRecords: emotionRecords,
+          questionnaireRecords: questionnaireRecords,
+          clinicalRecords: clinicalRecords,
+        ),
+        const SizedBox(height: 18),
+        appCard(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Icon(
+                Icons.picture_as_pdf_rounded,
+                color: AppColors.purple,
+                size: 34,
+              ),
+              const SizedBox(height: 12),
+              const Text(
+                'Download Overall Report',
+                style: TextStyle(
+                  color: AppColors.white,
+                  fontSize: 17,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              const SizedBox(height: 7),
+              const Text(
+                'Generate a PDF containing your available assessment records and supportive guidance.',
+                style: TextStyle(
+                  color: AppColors.muted,
+                  fontSize: 12,
+                  height: 1.5,
+                ),
+              ),
+              const SizedBox(height: 16),
+              SizedBox(
+                width: double.infinity,
+                child: ElevatedButton.icon(
+                  onPressed: openProgressReport,
+                  icon: const Icon(Icons.download_rounded),
+                  label: const Text('Generate / Download PDF'),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppColors.purple,
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(vertical: 14),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 20),
+        appCard(
+          child: const Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Icon(Icons.info_outline_rounded, color: AppColors.cyan),
+              SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  'Only completed and saved assessments are included. Missing inputs should be shown as Not Completed.',
+                  style: TextStyle(
+                    color: AppColors.muted,
+                    fontSize: 12,
+                    height: 1.5,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
       ],
     );
   }
