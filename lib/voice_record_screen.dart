@@ -30,7 +30,7 @@ class _VoiceRecordScreenState extends State<VoiceRecordScreen> {
   Duration recordingDuration = Duration.zero;
   Timer? recordingTimer;
 
-  final String apiUrl = 'http://10.0.2.2:5000/predict';
+  final String apiUrl ='http://192.168.10.114:5000/predict';
 
   static const Color background = Color(0xFFF7F5FF);
   static const Color purple = Color(0xFF6558D3);
